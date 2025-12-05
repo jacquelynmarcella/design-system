@@ -1,0 +1,211 @@
+@use "./variables" as v;
+@use "sass:list";
+
+/*************************************************** */
+//
+//  Global grid behavior - for tile-based components
+//
+/* ************************************************* */
+
+// Format: $key = .organism-level selector, $value = .container selector where grid lives
+$grid-components: (
+  // More components could get added here if needed
+  ".global-grid-organism": ".global-grid-container" // Standard global classes used
+);
+
+// Build out full selector list so we can consolidate compiled CSS instead of repeating massive chunk of styles for each component
+// Build out full selector list so we can consolidate compiled CSS instead of repeating massive chunk of styles for each component
+$organisms: (
+);
+$grid-containers: (
+);
+$default-grids: (
+);
+$even-grids: (
+);
+$odd-grids: (
+);
+$single-col-grids: (
+);
+
+@each $organism, $grid-container in $grid-components {
+  $organisms: list.append($organisms, #{$organism}, comma);
+  $grid-containers: list.append($grid-containers, #{$organism} #{$grid-container}, comma);
+  $default-grids: list.append($default-grids, #{$organism} #{$grid-container}, comma);
+  $even-grids: list.append($even-grids, #{$organism}.even-columns #{$grid-container}, comma);
+  $odd-grids: list.append($odd-grids, #{$organism}.odd-columns #{$grid-container}, comma);
+  $single-col-grids: list.append($single-col-grids, #{$organism}.single-column #{$grid-container}, comma);
+}
+
+// Baseline styles for all grid variations - set container name and define smallest grid size behavior
+#{$organisms} {
+  container-type: inline-size;
+  position: relative;
+  container-name: global-grid-default;
+
+  &.even-columns {
+    container-name: global-grid-even;
+  }
+
+  &.odd-columns {
+    container-name: global-grid-odd;
+  }
+
+  &.single-column {
+    // No further @container queries actually exist for this version
+    container-name: global-grid-single-col;
+  }
+}
+
+// All grids start at 1col for narrowest container
+#{$grid-containers} {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-flow: row;
+  grid-gap: var(--cardGap);
+
+  // Some Views and edge cases may have two layers of containers - only use grid on the deepest level container
+  &:has(.tile-container) {
+    display: block;
+  }
+}
+
+// Fallback behavior for all grids - if newer @container queries are not supported, default to instrinsic auto-fit logic
+@media screen and (min-width: v.$break1) {
+  #{$grid-containers} {
+    grid-template-columns: repeat(auto-fit, minmax(28ch, 1fr));
+  }
+
+  // Force single column to stay the same forever
+  #{$single-col-grids} {
+    grid-template-columns: 1fr;
+  }
+}
+
+// In the future, we may be able to remove @supports query wrapper
+// Treating @container queries like a progressive enhancement here 
+@supports (container-name: global-grid-default) {
+
+  /*  DEFAULT GRID - Trying to optimize for best content balance with no authoring setting change needed */
+  // Override fallback intrinsic grid 
+  @container global-grid-default (max-width: 580px) {
+    #{$default-grids} {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Smaller containers and screens, up to 2col */
+  @container global-grid-default (min-width: 580px) and (max-width: 875px) {
+    #{$default-grids} {
+      grid-template-columns: repeat(auto-fit, minmax(47%, 1fr));
+    }
+  }
+
+  /* Medium containers and screens, up to 3col */
+  @container global-grid-default (min-width: 875px) and (max-width: 1275px) {
+    #{$default-grids} {
+      grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+
+      // Some even numbered grids stay 2col longer to prevent orphans
+      &:has(> :last-child:nth-child(4)),
+      &:has(> :last-child:nth-child(8)),
+      &:has(> :last-child:nth-child(10)) {
+        grid-template-columns: repeat(auto-fit, minmax(47%, 1fr));
+      }
+
+    }
+  }
+
+  /* Kick in 4col earlier for grids that skipped the 3col stage  */
+  @container global-grid-default (min-width: 1175px) and (max-width: 1275px) {
+    #{$default-grids} {
+
+      &:has(> :last-child:nth-child(4)),
+      &:has(> :last-child:nth-child(8)),
+      &:has(> :last-child:nth-child(10)) {
+        grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
+      }
+    }
+  }
+
+  /* Larger container and screens, up to 4col */
+  @container global-grid-default (min-width: 1275px) {
+    #{$default-grids} {
+      grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
+
+      // Some tile count grids stay 3col and never go up to 4
+      &:has(> :last-child:nth-child(3)),
+      &:has(> :last-child:nth-child(5)),
+      &:has(> :last-child:nth-child(6)),
+      &:has(> :last-child:nth-child(9)) {
+        grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+      }
+    }
+  }
+
+  /* FORCED GRID COLUMN BEHAVIOR */
+  // If not using the default grid, assume author *really* wants to force even or odd columns
+  // and don't make so many exceptions for nth child scenarios.
+
+  /* EVEN COLUMN BEHAVIOR */
+  // Ignore all the default grid behavior, go from 1 > 2 > 4
+  // Override fallback intrinsic grid 
+  @container global-grid-even (max-width: 580px) {
+    #{$even-grids} {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // Skip 3col entirely
+  @container global-grid-even (min-width: 580px) and (max-width: 1175px) {
+    #{$even-grids} {
+      grid-template-columns: repeat(auto-fit, minmax(47%, 1fr));
+    }
+  }
+
+  @container global-grid-even (min-width: 1175px) {
+    #{$even-grids} {
+      grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
+    }
+  }
+
+  /* ODD COLUMN BEHAVIOR */
+  // Ignore the defaults, go from 1 > 3 only, so make 3col start a little earlier than normal
+  // Override fallback intrinsic grid 
+  @container global-grid-odd (max-width: 750px) {
+    #{$odd-grids} {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // Skip 2col entirely
+  @container global-grid-odd (min-width: 750px) {
+    #{$odd-grids} {
+      grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+
+      &:has(> :nth-child(2):last-child) {
+        grid-template-columns: 1fr;
+
+        // Exception for multi col tiles (Omar) - ".wide" tile spanning 2col would give you column-max--3 class
+        &.column-max--3 {
+          grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+        }
+      }
+    }
+  }
+
+  /* SPECIFIC COMPONENT LEVEL EXCEPTIONS */
+  // Ivans - allow 5col in some content scenarios, due to pre-existing Engage content
+  @container global-grid-default (min-width: 1470px) {
+
+    .event-grid .box-container,
+    .event-grid.default-columns .box-container {
+
+      &:has(> :last-child:nth-child(5)),
+      &:has(> :last-child:nth-child(10)) {
+        grid-template-columns: repeat(auto-fit, minmax(18%, 1fr));
+      }
+    }
+  }
+
+}

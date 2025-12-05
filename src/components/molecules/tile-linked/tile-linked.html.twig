@@ -1,0 +1,24 @@
+{# Sample twig theming for this component #}
+{{ attach_library("theme/molecule--linked-tile") }}
+{% set link = content.link.0['#url'] %}
+
+{% block paragraph %}
+	{% block content %}
+		{% set link = content.link.0['#url'] %}
+		<div{{attributes.addClass("teaser-item")}}>
+			<div class="teaser-content teaser-card {{ tile_media_size }} {{ tile_media_orientation }}" href="{{ link }}">
+				<a
+					class="teaser-card-link" href="{{ link }}" {% if "On" in content.link_target_blank.0 %} target="_blank" {% endif %}>
+					{# Custom media logic allows this variable to have mobile only/no mobile wrappers for mulitple media, so we render it separate from regular content#}
+					{{ media_foreground }}
+					<div
+						class="content-container">
+						{# Render the rest of the text conrent authored in the CMS #}
+						{{ content|without("media_foreground") }}
+					</div>
+					{# SVG arrow here #}
+				</a>
+			</div>
+		</div>
+	{% endblock %}
+{% endblock paragraph %}

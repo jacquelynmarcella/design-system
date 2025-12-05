@@ -1,0 +1,163 @@
+@use "../../base/scss/variables" as v;
+@use "../../base/scss/mixins" as mixin;
+
+.grid-section {
+  // @extend %organism; // leave for coveo and other edge cases
+  flex-direction: column;
+  display: block;
+  position: relative;
+
+  // Heading spanning the width of kevin
+  .intro-copy {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: var(--xl);
+    position: relative;
+    z-index: 1;
+    // @include v.organism-header();
+
+
+    @media screen and (max-width: v.$break1Max) {
+      align-items: flex-start;
+    }
+
+  }
+
+
+
+  h3,
+  .views-row h2 {
+    @include mixin.size-4();
+    margin-bottom: var(--xxs);
+  }
+
+  &.tile--media-left {
+    .tile-container {
+      // Change spacing between tiles due to smaller padding
+      --cardGap: var(--sm);
+    }
+  }
+
+  &.featured {
+
+    h3,
+    .views-row h2 {
+      @include mixin.size-3();
+    }
+
+    .media-left h3 {
+      @include mixin.size-4();
+    }
+  }
+
+  // .container {
+  //   @extend %container;
+  // }
+
+  .tile-container {
+    width: 100%;
+
+    // DO NOT PUT grid-template-columns HERE - see _global-grid.scss
+    @media screen and (max-width: v.$break1Max) {
+      width: 100%;
+      margin: 0;
+    }
+
+    +.more {
+      .tile-content {
+        border: 0.063em solid transparent;
+
+        &:hover {
+          @include mixin.animate-underline($height: 0.250em);
+          border: 0.063em solid var(--cardBorderHover);
+          box-shadow: 0 0.125em 0.375em 0 rgba(0, 0, 0, 0.1);
+          box-shadow: var(--cardShadow);
+        }
+      }
+    }
+
+    .views-row {
+      height: 100%;
+
+      +.more-link {
+        grid-column: 1/-1;
+      }
+    }
+
+    // Nested field divs need to fill full height
+    >.paragraph,
+    .field--type-entity-reference,
+    .field__item {
+      height: 100%;
+    }
+
+    >div {
+      &:only-child {
+        @media screen and (min-width: v.$sizing1) {
+          max-width: 50ch;
+          margin: 0 auto;
+
+          // if there are multiple layers of .tile-container (e.g. a tricky view template),
+          // don't cap the width
+          &.tile-container {
+            max-width: 100%;
+          }
+        }
+      }
+    }
+
+    a {
+      &.teaser-content {
+        &:hover {
+          background: var(--cardHoverBackground);
+        }
+      }
+    }
+
+    .views-element-container {
+      display: contents;
+    }
+  }
+
+  .full-width {
+    grid-column: 1/-1;
+
+    .more-link {
+      width: fit-content;
+      block-size: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+
+      a {
+        max-width: unset;
+        justify-content: center;
+      }
+    }
+  }
+
+  .view-all-link a.text-arrow,
+  .more-link a {
+    @include mixin.size-5();
+    display: flex;
+    margin-top: 0;
+    margin-bottom: 0;
+    color: var(--linkColor);
+  }
+
+  .more-link {
+    grid-column: 1/-1;
+
+    @media screen and (min-width: v.$break1) {
+      text-align: center;
+    }
+
+    a {
+      @include mixin.animate-underline();
+      margin-left: auto;
+      margin-right: auto;
+      width: fit-content;
+    }
+  }
+}

@@ -1,0 +1,226 @@
+/* ************************************ */
+//
+//  Global Background/Font Color Variables
+//
+/* ************************************ */
+
+@use "sass:color";
+@use "./variables" as v;
+@use "./mixins" as mixin;
+@use "./helpers";
+
+@use "schemes/default";
+@use "schemes/dark";
+@use "schemes/engage";
+
+:root {
+
+	/* ************************************ */
+	//
+	//  Global Spacing Variables
+	//
+	/* ************************************ */
+
+	--spacing: #{v.$size-unit-mobile};
+	--xxxl: calc(var(--spacing) * 9);
+	--xxl: calc(var(--spacing) * 6);
+	--xl: calc(var(--spacing) * 4);
+	--lg: calc(var(--spacing) * 3);
+	--md: calc(var(--spacing) * 2);
+	--sm: calc(var(--spacing) * 1.5);
+	--xs: calc(var(--spacing) * 1);
+	--xxs: calc(var(--spacing) * .5);
+	--xxxs: calc(var(--spacing) * .25);
+
+	--organismVerticalPadding: var(--xxl);
+	--organismHorizontalPadding: var(--lg);
+	--organismPadding: var(--xxl) var(--lg);
+	--layoutVerticalPadding: var(--xxl);
+	--layoutPadding: var(--xxl) var(--lg);
+
+	@media screen and (min-width: v.$break1) {
+		--organismVerticalPadding: var(--xxl);
+		--organismHorizontalPadding: var(--xxl);
+		--organismPadding: var(--xxl);
+		--layoutVerticalPadding: calc(var(--xxl) - var(--md));
+		--layoutPadding: var(--xxl) calc(var(--xxl) - var(--md));
+	}
+
+	@media screen and (min-width: v.$sizing1) {
+		--spacing: #{v.$size-unit-variable};
+
+		--xxxl: calc(var(--spacing) * 6);
+		--xxl: calc(var(--spacing) * 4);
+		--xl: calc(var(--spacing) * 3);
+		--lg: calc(var(--spacing) * 2);
+		--md: calc(var(--spacing) * 1.5);
+		--sm: calc(var(--spacing) * 1);
+		--xs: calc(var(--spacing) * .75);
+		--xxs: calc(var(--spacing) * .5);
+		--xxxs: calc(var(--spacing) * .25);
+	}
+
+	@media screen and (min-width: v.$sizing2) {
+
+		--spacing: #{v.$size-unit-max};
+
+	}
+
+	/* ************************************ */
+	//
+	//	Other global sizing variables
+	//
+	/* ************************************ */
+	& {
+
+		--cardRadius: var(--xs); //12px, scales to viewport
+		--cardGap: var(--md); //standard gap on Kevin and card grid components
+
+		--borderRadiusMd: #{v.$borderRadiusMd};
+		--borderRadiusSm: #{v.$borderRadiusSm};
+		--borderRadiusXs: #{v.$borderRadiusXs};
+		--borderRadiusXxs: #{v.$borderRadiusXxs};
+	}
+
+	@media screen and (max-width: v.$break1) {
+		--borderRadiusLg: #{v.$borderRadiusSm};
+		--borderRadiusMd: #{v.$borderRadiusXs};
+		--borderRadiusXs: #{v.$borderRadiusXxs};
+	}
+}
+
+
+/* ************************************ */
+//
+//  Mobile Specific Classes
+//
+/* ************************************ */
+.mobile-only {
+	@media screen and (min-width: v.$break1) {
+		display: none !important;
+	}
+}
+
+.no-mobile {
+	@media screen and (max-width: v.$sizing1) {
+		display: none !important;
+	}
+}
+
+/* ************************************ */
+//
+//  Set Classes to matching size mixins
+//  for the mixins see mixins/_font-sizes.scss
+//
+/* ************************************ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+	margin: 0 0 var(--xs) 0;
+}
+
+h1 {
+	@include mixin.size-1();
+}
+
+h2 {
+	@include mixin.size-2();
+}
+
+h3 {
+	@include mixin.size-3();
+}
+
+h4 {
+	@include mixin.size-4();
+}
+
+h5 {
+	@include mixin.size-5();
+}
+
+p {
+	@include mixin.size-6();
+}
+
+.fine-print,
+small {
+	@include mixin.fine-print();
+}
+
+p.section-title {
+	@include mixin.size-5();
+
+	& {
+		text-transform: uppercase;
+		margin-bottom: var(--xxxs);
+	}
+}
+
+p.subhead {
+	@include mixin.size-4();
+
+	& {
+		font-weight: v.$reg;
+	}
+}
+
+// Base Link styles
+a,
+a:link,
+a:visited,
+a:focus {
+	color: var(--linkColor);
+	font-weight: v.$med;
+}
+
+
+/* ************************************ */
+//
+//  Buttons extended to classes
+//
+/* ************************************ */
+/* ************************************ */
+// .button {
+// 	@include mixin.button();
+
+// 	// HELP TODO - Bring over buttons
+// 	&.primary {
+// 		@extend %primary;
+// 	}
+
+// 	&.secondary,
+// 	&.green {
+// 		@extend %secondary;
+// 	}
+
+// 	&.alternate {
+// 		@extend %alternate;
+// 	}
+// }
+
+/* ************************************ */
+//
+//  Global organism padding and headers
+//
+/* ************************************ */
+.organism {
+	@extend %organism;
+
+	>.container {
+		@extend %container;
+	}
+}
+
+/* ************************************ */
+//
+//  Visibility accessibility extended to classes
+//
+/* ************************************ */
+// .visually-hidden {
+// 	@extend %visually-hidden;
+// }

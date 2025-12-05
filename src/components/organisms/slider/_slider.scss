@@ -1,0 +1,283 @@
+.hotsheet-slider {
+
+    container-type: inline-size;
+    container-name: floyd;
+
+    // Put most padding on .slides so that overflow isn't cut off abruptly
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+
+    .organism {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .intro-copy {
+        flex-direction: column;
+        align-items: flex-start;
+        @include organism-header();
+        margin-bottom: var(--xl);
+
+        // Leaving text alignment breakpoint based for now, since mixin uses breakpoints
+        @media screen and (min-width: v.$break1) {
+            align-items: center;
+            text-align: center;
+        }
+    }
+
+    &.featured {
+
+        // Authorable option: make headlines larger text (like Edna in "Featured" Kevin)
+        .slide-content .copy-container,
+        .teaser-content {
+            h3 {
+                @include size-3();
+            }
+        }
+
+        // Only "card" styled slides/tiles should change to this color
+        .teaser-content .teaser-card,
+        .slide-content .copy-container {
+            h3 {
+                color: var(--cardHeadlineColor);
+            }
+        }
+    }
+
+    // Carousel body
+    .featured-slider {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+
+        .slides {
+            display: flex;
+            gap: var(--cardGap);
+            flex-direction: row;
+
+            // CSS Scroll Snap
+            // https://css-tricks.com/practical-css-scroll-snapping/
+            flex-wrap: nowrap;
+            scroll-snap-type: x mandatory;
+
+            /*  We are putting horizontal and bottom padding at this nested level so that the sides don't get cut
+                off abruptly and that this bleeds to the left/right edges. 
+                If we also put top organismPadding at this nested level, the global collapse top padding logic won't work here.
+            */
+            scroll-padding-left: var(--organismHorizontalPadding);
+            scroll-padding-right: var(--organismHorizontalPadding);
+            padding: 0 var(--organismHorizontalPadding) var(--organismVerticalPadding) var(--organismHorizontalPadding);
+
+            // Leave as scrollable, but hide scrollbars
+            // Want a touch screen user to be able to drag to scroll
+            overflow-x: scroll;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            -ms-overflow-style: none;
+            /* Internet Explorer 10+ */
+            scrollbar-width: none;
+
+            /* Firefox */
+            &::-webkit-scrollbar {
+                display: none;
+                /* Safari and Chrome */
+            }
+
+            // Keep all nested slides spanning full width
+            // Smallest slide on mobile is 85%, to show peekabo of next slides
+            >div {
+                // Default medium slide size flex rules
+                flex: 0 0 85%;
+                height: auto;
+                flex-direction: row;
+                scroll-snap-align: center;
+
+                .field--name-component-lee-referenced-item,
+                .field--name-component-lee-referenced-item>.field__item {
+                    height: 100%;
+                }
+
+                &:first-child {
+                    scroll-snap-align: start;
+                }
+
+                &:last-child {
+                    scroll-snap-align: end;
+                }
+            }
+
+            // Edna
+            .teaser-content {
+                width: 100%;
+                padding: 0;
+
+                p {
+                    max-width: unset !important;
+                }
+
+                .responsive-video {
+                    width: 100%;
+                }
+            }
+
+            // Allow inner Dahlia cards to not get tops cut off
+            &:has(.pricing-card) {
+                padding-top: 3px;
+                //margin-top: -3px;
+            }
+        }
+
+        // XS is the only slide size that shows 2 slides on small widths/mobile 
+        &.slide-size--xs .slides>div {
+            flex: 0 0 45%;
+        }
+
+        // max out pricing cards on medium size
+        &.slide-size--md .pricing-card {
+            max-width: 400px;
+        }
+    }
+
+    // Arrow buttons
+    .flex-direction-nav {
+        z-index: 2;
+        position: absolute;
+        width: 100%;
+        display: flex;
+        align-items: center;
+
+        .slider-nav {
+            display: none;
+            position: absolute;
+            cursor: pointer;
+            height: var(--xl);
+            width: var(--xl);
+            overflow: hidden;
+            border-radius: 50%;
+            transform: rotate(90deg);
+            transition: all 0.75s;
+            animation-timing-function: ease-in-out;
+            margin-bottom: var(--organismVerticalPadding);
+
+            &--prev {
+                left: var(--organismHorizontalPadding);
+                transform: rotate(-270deg);
+            }
+
+            &--next {
+                right: var(--organismHorizontalPadding);
+                transform: rotate(270deg);
+            }
+
+            &.js-enabled {
+                display: block;
+            }
+
+            >svg {
+                height: 55%;
+                width: 38%;
+                display: flex;
+                fill: transparent;
+                position: absolute;
+                top: 53%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                stroke: var(--buttonText);
+                stroke-width: 0.15em;
+                stroke-linecap: round;
+            }
+
+            &:hover {
+                >svg {
+                    stroke: var(--buttonHoverText);
+                }
+            }
+        }
+    }
+}
+
+
+
+// Layout container or breakpoints can add more space for more Floyd Slides (Lee or Edna) to show
+// All slides are the same size on small sections/mobile, but sizes can increase on larger containers
+@container floyd (min-width: 650px) {
+    .featured-slider.carousel {
+        .slides>div {
+            flex: 0 0 45%;
+        }
+
+        &.slide-size {
+
+            &--sm,
+            &--xs {
+                .slides {
+                    --cardGap: var(--sm);
+                }
+            }
+
+            &--xs .slides>div {
+                flex: 0 0 28%;
+            }
+
+            &--sm .slides>div {
+                flex: 0 0 45%;
+            }
+        }
+    }
+}
+
+@container floyd (min-width: 800px) {
+    .featured-slider.carousel {
+        .slides>div {
+            flex: 0 0 30%;
+        }
+
+        &.slide-size {
+            &--xl .slides>div {
+                flex: 0 0 76%;
+            }
+
+            &--lg .slides>div {
+                flex: 0 0 45%;
+            }
+        }
+    }
+
+}
+
+@container floyd (min-width: 950px) {
+    .featured-slider.carousel {
+        &.slide-size {
+            &--xs .slides>div {
+                flex: 0 0 18%;
+            }
+
+            &--sm .slides>div {
+                flex: 0 0 24%;
+            }
+        }
+    }
+}
+
+@container floyd (min-width: 1700px) {
+    .featured-slider.carousel {
+        .slides>div {
+            flex: 0 0 22%;
+        }
+
+        // Not authorable yet, may happen in future
+        &.slide-size {
+            &--xs .slides>div {
+                flex: 0 0 15%;
+            }
+
+            &--sm .slides>div {
+                flex: 0 0 18%;
+            }
+        }
+    }
+}

@@ -1,0 +1,47 @@
+{# Sample twig theming for this component #}
+{{ attach_library("theme/organism--grid-section") }}
+
+{%
+  set classes = [
+    "even-grid",
+    "organism",
+    "global-grid-organism",
+    color_scheme,
+    paragraph.tile_media_orientation.value
+  ]
+%}
+{% set headline = content.headline|render %}
+{% set subhead = content.subhead|render %}
+{% set section_eyebrow = content.section_eyebrow|render %}
+{% set cta_link = content.cta_link|render %}
+
+{% block paragraph %}
+	{# Attach <style> tag if background is used - see media_background project for more info #}
+	{{ media_background_styles }}
+	<div{{attributes.addClass(classes)}}>{{ title_suffix }}
+
+		{# See media background project for more info #}
+		{{ media_background }}
+		{% block content %}
+
+			{% block intro %}
+				{% if headline or subhead or eyebrow  %}
+					<div class="organism--intro">
+						{{ section_eyebrow }}
+						{{ headline }}
+						{{ subhead }}
+					</div>
+				{% endif %}
+			{% endblock intro %}
+
+			{% block tile_content %}
+				<div class="container">
+					<div class="tile-container global-grid-container">
+						{{ content|without('headline', 'subhead', 'eyebrow', 'media_background', 'media_background_mobile') }}
+					</div>
+				</div>
+			{% endblock tile_content %}
+
+		{% endblock content %}
+	</div>
+{% endblock paragraph %}

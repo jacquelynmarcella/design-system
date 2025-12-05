@@ -1,0 +1,40 @@
+// These are specifically for reusable global layouts within the "Brick" layouts module
+// This module is enabled on Flex Page and PPC Page Content Types
+
+.layout {
+
+
+
+/*** ONE COLUMN CATEGORY ***/
+
+
+
+/*** TWO COLUMN CATEGORY ***/
+
+	//Simple two column that turns to 1 on mobile - no special grid rules
+	&-two-column {
+
+		display: flex;
+		flex-wrap: wrap;
+
+		>* {
+			flex: 1 1 35ch;
+		}
+
+	} 
+
+
+/*** THREE COLUMN CATEGORY ***/
+
+	//Simple three column that turns to 1 on mobile - no special grid rules
+	&-three-column {
+
+		display: flex;
+		flex-wrap: wrap;
+
+		>* {
+			flex: 1 1 35ch;
+		}
+	}
+
+}

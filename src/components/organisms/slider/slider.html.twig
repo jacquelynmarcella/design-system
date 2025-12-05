@@ -1,0 +1,51 @@
+{# Sample twig theming for this component #}
+
+{{ attach_library("theme/organism--slider") }}
+
+{%
+  set classes = [
+    "slider",
+    "organism",
+    color_scheme
+  ]
+%}
+{% set slide_size = paragraph.slide_size.value ?: "slide-size--md" %}
+
+{% block paragraph %}
+	<div{{attributes.addClass(classes).setAttribute('role','region').setAttribute('aria-roledescription','Carousel'|t)}}>
+		{{ title_suffix }}
+		{% block content %}
+
+			{% if content.headline|render or content.wysiwyg|render %}
+				<div class="organism">
+					<div class="container intro-copy">
+						{{ content.headline }}
+						{{ content.wysiwyg }}
+					</div>
+				</div>
+			{% endif %}
+
+			<div class="featured-slider carousel {{ slide_size }}">
+				{% block slide_content %}
+					<div class="slides" id="slide-container--{{ paragraph.id() }}" role="group" aria-roledescription="{{ 'Slides'|t }}">
+						{{ content.slides }}
+					</div>
+				{% endblock %}
+
+				<div class="flex-direction-nav" role="group" aria-roledescription="{{ "Slide controls"|t }}">
+					<button
+						class="primary button slider-nav slider-nav--prev" data-direction="left" aria-hidden="true" aria-controls="slide-container--{{ paragraph.id() }}">
+						{# SVG arrow here #}
+						<span class="visually-hidden">{{ "Show previous slide"|t}}</span>
+					</button>
+					<button
+						class="primary button slider-nav slider-nav--next js-enabled" data-direction="right" aria-controls="slide-container--{{ paragraph.id() }}">
+						{# SVG arrow here #}
+						<span class="visually-hidden">{{ "Show next slide"|t}}</span>
+					</button>
+				</div>
+
+			</div>
+		{% endblock content %}
+	</div>
+{% endblock paragraph %}

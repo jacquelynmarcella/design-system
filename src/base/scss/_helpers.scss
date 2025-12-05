@@ -1,0 +1,103 @@
+@use "./variables" as v;
+
+/* ************************************ */
+//
+//  Standard Organism Padding
+//
+/* ************************************ */
+
+%organism {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: var(--organismPadding);
+}
+
+/* ************************************ */
+//
+//  Standard Organism Header/Subhead Spacing
+//  Not used on all organisms
+//
+/* ************************************ */
+
+@mixin organism-header($container: false, $align: center) {
+
+  >h1,
+  >h2,
+  >p,
+  >.page-headline__cta,
+  >.header-cta,
+  >.button {
+
+    //width: 100%;
+    @if $align =="center" {
+      text-align: center;
+      margin: 0 auto var(--xs) auto;
+
+      // max-widths from global, or new ones here?
+      @media screen and (max-width: v.$break1Max) {
+        text-align: left;
+        margin-left: 0;
+      }
+    }
+
+    @if $align =="left" {
+      text-align: left;
+      margin: 0 auto var(--xs) 0;
+    }
+  }
+
+  >.page-headline__cta>.button,
+  >.links .button,
+  >.header-cta .button {
+    margin: var(--xs) var(--xs) 0 0;
+
+    &:last-of-type {
+      margin-right: 0;
+    }
+  }
+
+  // TODO - section title spacing scenarios
+  >p.section-title,
+  >p.eyebrow {
+    margin-bottom: var(--xxxs);
+
+    &+.subhead {
+      margin-top: var(--xs);
+    }
+  }
+
+  // If heading or other elements above container, add consistent margin
+  >h1,
+  >h2,
+  >p,
+  >.page-headline__cta,
+  >.header-cta,
+  >.button {
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    @if $container {
+      &~.container {
+        margin-top: calc(var(--xl) - var(--xs));
+      }
+    }
+  }
+}
+
+
+/* ************************************ */
+//
+//  Global Max-Width Container
+//
+/* ************************************ */
+
+%container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: v.$sizing2;
+  margin: 0 auto;
+}

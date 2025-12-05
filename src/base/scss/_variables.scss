@@ -1,0 +1,395 @@
+// // =============================================================================
+// // Breakpoint Variables
+// //
+// // =============================================================================
+$break1: 31.250em; //500pixel
+$break2: 120em; //1920pixel
+$break3: 3000em;
+$break4: 3000em;
+
+$break1Max: 31.188em; //499 pixel for use in max-width media queries
+$break2Max: 56.25em; //900px
+
+$sizing1: 73.813em; //1181pixel --13.46 min body copy
+$sizing-mid: 85.375em; //1366pixel
+$sizing2: 96.625em; //1545pixel --17pt max body copy
+
+
+/* ************************************ */
+//
+// 	Typography - see font size mixins and type
+//
+/* ************************************ */
+
+// Primary site font
+// Not using TT Norms here due to licensing issues
+$tt-norms: 'Work Sans', Arial, sans-serif;
+$base-font-family: $tt-norms;
+$base-font-size: 16px;
+$base-line-height: 1.500em; // This line-height determines the basic unit of vertical rhythm.
+
+// Font weights
+$reg: 400;
+$med: 500;
+$bold: 600;
+
+// Icon and secondary fonts
+$icon: 'SmartsheetIcons';
+$fa-icon: 'icomoon';
+$courier: 'DroidSansMono', monospace;
+
+$mono-stack: $courier;
+
+/* ************************************ */
+//
+// 	Declare brand colors as SCSS variables
+//
+/* ************************************ */
+
+// B&W
+$max: #FFFFFF;
+$min: #000000;
+$transparent: transparent;
+
+// Neutral scale 
+$neutral_25: #F5F6FA;
+$neutral_35: #EEF0F6;
+$neutral_50: #E5E7F0;
+$neutral_60: #DCDEEA;
+$neutral_75: #D0D3E2;
+$neutral_100: #B8BDD1;
+$neutral_200: #A6ACC4;
+$neutral_300: #8D94B0;
+$neutral_350: #7E85A3;
+$neutral_400: #6B7394;
+$neutral_500: #5F6786;
+$neutral_600: #4C5470;
+$neutral_700: #363C54;
+$neutral_800: #212536;
+$neutral_900: #11131D;
+
+// Red scale 
+$red_25: #FFF5F6;
+$red_35: #FFEBED;
+$red_50: #FFE0E3;
+$red_60: #FED7DA;
+$red_75: #FBC6C9;
+$red_100: #F7ABB0;
+$red_200: #F28D93;
+$red_300: #ED666F;
+$red_350: #E64852;
+$red_400: #DF2A36;
+$red_500: #CE1723;
+$red_600: #AB0D17;
+$red_700: #7F050D;
+$red_800: #570006;
+$red_900: #330003;
+
+// Orange scale 
+$orange_25: #FFF6F5;
+$orange_35: #FFEEEB;
+$orange_50: #FFE1DC;
+$orange_50: #FED5CD;
+$orange_75: #FEC8BE;
+$orange_100: #FDA796;
+$orange_200: #FB8F79;
+$orange_300: #ED6E55;
+$orange_350: #E25A3F;
+$orange_400: #D64529;
+$orange_500: #B84028;
+$orange_600: #973421;
+$orange_700: #732111;
+$orange_800: #4C1106;
+$orange_900: #2D0800;
+
+// Yellow scale 
+$yellow_25: #FFF6E0;
+$yellow_35: #FFF0CC;
+$yellow_50: #FDE6AF;
+$yellow_60: #FBDA8D;
+$yellow_75: #F9CD67;
+$yellow_100: #F5BB36;
+$yellow_200: #EBAD1C;
+$yellow_300: #C79010;
+$yellow_350: #AE7F11;
+$yellow_400: #966E13;
+$yellow_500: #88620C;
+$yellow_600: #705006;
+$yellow_700: #543B03;
+$yellow_800: #322301;
+$yellow_900: #1A1200;
+
+// Green
+$green_25: #E8FCEC;
+$green_35: #D0F5D6;
+$green_50: #B8EFC2;
+$green_60: #A2E6AD;
+$green_75: #91DE9E;
+$green_100: #79D087;
+$green_200: #5CC16E;
+$green_300: #3CAF50;
+$green_350: #2D9B40;
+$green_400: #228733;
+$green_500: #177227;
+$green_600: #155C20;
+$green_700: #0D4417;
+$green_800: #072C0C;
+$green_900: #081801;
+
+// Teal
+$teal_25: #E9FCF8;
+$teal_35: #D5F6EF;
+$teal_50: #BAEEE3;
+$teal_60: #A2E6D9;
+$teal_75: #8DDDCD;
+$teal_100: #62D9C1;
+$teal_200: #31CCAD;
+$teal_300: #1FB899;
+$teal_350: #189D81;
+$teal_400: #10826A;
+$teal_500: #05705A;
+$teal_600: #055C4B;
+$teal_700: #0C4036;
+$teal_800: #062822;
+$teal_900: #011916;
+
+// Azure
+$azure_25: #EBFAFF;
+$azure_35: #D8F5FD;
+$azure_50: #C6EFFA;
+$azure_60: #B6E8F7;
+$azure_75: #98DCF1;
+$azure_100: #6ACDEB;
+$azure_200: #46BCE0;
+$azure_300: #15A7D4;
+$azure_350: #0B94BD;
+$azure_400: #0080A6;
+$azure_500: #007091;
+$azure_600: #055B75;
+$azure_700: #064355;
+$azure_800: #022A36;
+$azure_900: #001F33;
+
+// Blue 
+$blue_25: #F5F8FF;
+$blue_35: #EBF1FF;
+$blue_50: #DBE6FF;
+$blue_60: #C7D8FF;
+$blue_75: #B8CDFF;
+$blue_100: #9EBBFF;
+$blue_200: #80A6FF;
+$blue_300: #6692FA;
+$blue_350: #5081F2;
+$blue_400: #3A6FE9;
+$blue_500: #2D60D7;
+$blue_600: #184BC3;
+$blue_700: #0D3491;
+$blue_800: #031C59;
+$blue_900: #000F33;
+
+// Violet
+$violet_25: #F8F5FF;
+$violet_35: #F5F0FF;
+$violet_50: #EBE0FF;
+$violet_60: #E0D1FF;
+$violet_75: #D6C2FF;
+$violet_100: #C9ADFF;
+$violet_200: #BB99FF;
+$violet_300: #A87EFB;
+$violet_350: #986CF2;
+$violet_400: #8959E8;
+$violet_500: #7847DC;
+$violet_600: #6329D6;
+$violet_700: #440FAE;
+$violet_800: #26026E;
+$violet_900: #160042;
+
+// Orchid
+$orchid_25: #FDF5FF;
+$orchid_35: #FCEBFF;
+$orchid_50: #F8DDFD;
+$orchid_60: #F5D0FB;
+$orchid_75: #F0C3F8;
+$orchid_100: #E5A7F1;
+$orchid_200: #DB91E8;
+$orchid_300: #CE73DE;
+$orchid_350: #C158D5;
+$orchid_400: #B53DCC;
+$orchid_500: #A531B9;
+$orchid_600: #8B259D;
+$orchid_700: #661575;
+$orchid_800: #41064B;
+$orchid_900: #27002D;
+
+// Pink 
+$pink_25: #FFF5FA;
+$pink_35: #FFEBF6;
+$pink_50: #FEE1F2;
+$pink_60: #FDD3EC;
+$pink_75: #FDC4E4;
+$pink_100: #F9A4D6;
+$pink_200: #F589C8;
+$pink_300: #E76AB3;
+$pink_350: #DB53A2;
+$pink_400: #CE3B91;
+$pink_500: #B53680;
+$pink_600: #992468;
+$pink_700: #73114A;
+$pink_800: #4C062F;
+$pink_900: #2E001C;
+
+
+/* Legacy color scales - may be sparingly used to support older designed site sections */
+// Gray scale, warm
+$gray_warm_25: #F8F7F5;
+$gray_warm_50: #F2F0EE;
+$gray_warm_75: #E8E6E3;
+$gray_warm_100: #D7D5D0;
+$gray_warm_200: #BAB8B5;
+$gray_warm_300: #91908D;
+$gray_warm_400: #73716E;
+$gray_warm_500: #5D5C5B;
+$gray_warm_600: #4B4949;
+$gray_warm_700: #363636;
+$gray_warm_800: #242424;
+$gray_warm_900: #121212;
+
+// Gray scale, cool 
+$gray_cool_25: #F5F6FA;
+$gray_cool_35: #EEF0F6;
+$gray_cool_50: #E6E8EF;
+$gray_cool_60: #DCDEE8;
+$gray_cool_75: #D0D3E0;
+$gray_cool_100: #B9BDCC;
+$gray_cool_200: #A8ACBD;
+$gray_cool_300: #9094A7;
+$gray_cool_400: #71768A;
+$gray_cool_500: #63687D;
+$gray_cool_600: #4E5366;
+$gray_cool_700: #393D4C;
+$gray_cool_800: #242732;
+$gray_cool_900: #11131C;
+
+// Rose scale
+$rose_25: #FBF4F7;
+$rose_50: #F6E7EE;
+$rose_60: #F2DCE8;
+$rose_75: #F0D6E3;
+$rose_100: #E5B8CF;
+$rose_200: #DD9BBC;
+$rose_300: #D171A1;
+$rose_400: #C14E87;
+$rose_500: #B12F70;
+$rose_600: #A12161;
+$rose_700: #830C47;
+$rose_800: #5C0530;
+$rose_900: #280114;
+
+// $body_copy: #{transparentize($blue_900, .25)}; //75%
+$body_copy: $blue_900;
+$link: $blue_500;
+
+/* ************************************ */
+//
+//  Global Spacing Variables
+//
+/* ************************************ */
+
+//base elements for calculating spacing
+$size-unit-mobile: 0.5rem;
+$size-unit-variable: 1.1713vw;
+$size-unit-max: 1.125rem;
+
+//base unit for Ie11
+$sm: 1rem;
+
+//calculations for Ie11
+$xxxl: $sm * 6;
+$xxl: $sm * 4;
+$xl: $sm * 3;
+$lg: $sm * 2;
+$md: $sm * 1.5;
+$xs: $sm * .75;
+$xxs: $sm * .5;
+$xxxs: $sm * .25;
+
+/* ************************************ */
+//
+//  Global Flex Layout Ratios
+//
+/* ************************************ */
+
+// 50/50 children
+$flex-50-50: 1 1 22.75em;
+
+// 1/3 based children
+$flex-one-third: 1 1 13.33em;
+$flex-two-third: 2 1 26.66em;
+
+// 1/4 based children
+$flex-one-fourth: 1 1 13.33em;
+$flex-two-fourth: 2 1 26.66em;
+$flex-three-fourth: 3 1 39.99em;
+
+
+/* ************************************ */
+//
+//  Nav Breakpoint Variables
+//
+/* ************************************ */
+$navBreak1: 750px;
+$navBreak2: 1200px;
+//for use in max-width queries
+$navBreak1Max: 749px;
+$navBreak2Max: 1199px;
+// Set base height so that if nav is fixed or has a button removed it doesn't jump
+$navMobileHeight: var(--xxl);
+$navHeight: calc(var(--xxl) + var(--xxs));
+
+/* ************************************ */
+//
+//  Border Radius Sizing
+//
+/* ************************************ */
+$borderRadiusMd: 10px;
+$borderRadiusSm: 8px;
+$borderRadiusXs: 6px;
+$borderRadiusXxs: 4px;
+
+
+/* ************************************ */
+//
+//  Shadows and Elevations 
+//  Baseline values we can pull into color schemes
+//
+/* ************************************ */
+
+// Light tone shadow (shadows on light backgrounds)
+$shadowLowLight: 0px 2px 4px rgb(0, 0, 0, .12),
+    0px 6px 16px rgb(0, 0, 0, .10);
+
+$shadowMainLight: 0px 4px 6px rgb(0, 0, 0, .08),
+    0px 6px 20px rgb(0, 0, 0, .14);
+
+$shadowHighLight: 0px 2px 4px rgb(0, 0, 0, .08),
+    0px 15px 28px rgb(0, 0, 0, .18);
+
+// Midtone shadow (shadows on medium to dark blue backgrounds) 
+$shadowLowMidtone: 0px 2px 4px rgb(0, 0, 0, .20),
+    0px 6px 16px rgb(0, 0, 0, .24);
+
+$shadowMainMidtone: 0px 4px 6px rgb(0, 0, 0, .20),
+    0px 6px 20px rgb(0, 0, 0, .32);
+
+$shadowHighMidtone: 0px 2px 4px rgb(0, 0, 0, .32),
+    0px 15px 28px rgb(0, 0, 0, .48);
+
+// Dark tone shadow (shadows on the darkest backgrounds)
+$shadowLowDark: 0px 2px 4px rgb(0, 0, 0, .20),
+    0px 6px 16px rgb(0, 0, 0, .32);
+
+$shadowMainDark: 0px 4px 6px rgb(0, 0, 0, .20),
+    0px 6px 20px rgb(0, 0, 0, .48);
+
+$shadowHighDark: 0px 2px 4px rgb(0, 0, 0, .32),
+    0px 15px 28px rgb(0, 0, 0, .64);

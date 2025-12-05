@@ -1,0 +1,861 @@
+@use "sass:color";
+@use "../variables" as v;
+:root {
+  body.scheme-engage {
+
+    /* ************************************ */
+    //
+    //  Engage - base color patterns
+    //
+    /* ************************************ */
+
+    // Colors based off Default Scheme - Dark
+    /** Main colors **/
+    --backgroundColor: transparent;
+    --backgroundTransparent: transparent;
+
+    --headlineColor: #{v.$max};
+    --headlineLinkColor: #{v.$blue_300};
+    --copyColor: #{color.change(v.$max, $alpha: 0.8)}; //80%
+    --linkColor: #{v.$blue_300};
+
+    --disabled: #{color.change(v.$max, $alpha: 0.6)}; //60%
+    --error: #{v.$red_300};
+
+    --border1: #{color.change(v.$max, $alpha: 0.08)}; //8%
+    --border2: #{color.change(v.$max, $alpha: 0.15)}; //15%
+    --border3: #{color.change(v.$max, $alpha: 0.2)}; //20%
+
+    // Accent colors
+    --accentColor: #{v.$red_400};
+    --accentBorder: #{v.$red_300};
+    --accentIcon: #{v.$violet_300};
+    --accentIconBg: #{color.change(v.$violet_200, $alpha: 0.28)}; //28%
+
+    /** Form inputs **/
+    --inputTextColor: #{v.$blue_900};
+    --inputPlaceholder: #{color.change(v.$blue_900, $alpha: 0.6)}; //60%
+    --inputBackground: #{v.$max};
+    --inputBorderColor: #{v.$neutral_200};
+    --inputError: #{v.$red_600};
+    // TODO: new input selectorBackground, Border, backgroundPressed, indicator
+
+    /** Buttons and tags **/
+    --primaryButtonBg: #{v.$blue_500};
+    --primaryButtonBorder: #{v.$blue_500};
+    --primaryButtonText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+    --primaryButtonHoverBg: #{v.$blue_400};
+    --primaryButtonHoverBorder: #{v.$blue_400};
+    --primaryButtonHoverText: #{v.$max};
+
+    --secondaryButtonBg: #{v.$rose_500};
+    --secondaryButtonBorder: #{v.$rose_400};
+    --secondaryButtonText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+    --secondaryButtonHoverBg: #{v.$rose_600};
+    --secondaryButtonHoverBorder: #{v.$rose_400};
+    --secondaryButtonHoverText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+
+    --alternateButtonBg: #{color.change(v.$max, $alpha: 0.87)}; //87%
+    --alternateButtonBorder: #{v.$rose_600};
+    --alternateButtonText: #{v.$rose_600};
+    --alternateButtonHoverBg: #{v.$max};
+    --alternateButtonHoverBorder: #{v.$rose_500};
+    --alternateButtonHoverText: #{v.$rose_500};  
+
+    // Tags (clickable "pill" links)
+    --tagBg: #{color.change(v.$neutral_700, $alpha: 0.6)}; //60%
+    --tagText: var(--copyColor);
+    --tagHoverBg: #{color.change(v.$neutral_700, $alpha: 0.9)}; //90%
+    --tagHoverText: var(--copyColor);
+
+    // Badges (non-clickable "pills")
+    --badgeBg: linear-gradient(130deg, #{color.change(v.$blue_400, $alpha: 0.7)} 0%, #{color.change(v.$blue_600, $alpha: 0.7)} 66%, #{color.change(v.$rose_700, $alpha: 0.7)} 100%);
+    --badgeText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+    // Not currently in use
+    --badgeBgInactive: linear-gradient(130deg, #{color.change(v.$neutral_600, $alpha: 0.7)} 0%, #{color.change(v.$neutral_800, $alpha: 0)} 85%);
+    --badgeTextInactive: #{color.change(v.$max, $alpha: 0.9)}; //90%
+    --badgeBgPrimary: linear-gradient(130deg, #{color.change(v.$rose_500, $alpha: 0.9)} 0%, #{color.change(v.$rose_500, $alpha: 0.6)} 85%);
+    --badgeBgPrimary: #{color.change(v.$max, $alpha: 0.95)}; //95%
+
+    /** Cards **/
+    --cardBackground: #{color.change(v.$max, $alpha: 0.06)}; //6%
+    --cardBorder: #{color.change(v.$max, $alpha: 0.12)}; //12%
+    --cardHoverBackground: #{color.change(v.$max, $alpha: 0.12)}; //12%
+    --cardHoverBorder: #{color.change(v.$max, $alpha: 0.12)}; //12%
+    --cardFocusBackground: #{color.change(v.$max, $alpha: 0.12)}; //12%
+    --cardFocusBorder: #{v.$blue_300}; //TODO - actually use this on cards
+
+    --cardHeadlineColor: #{v.$max};
+    --cardHeadlineLinkColor: #{v.$blue_200};
+    --cardCopyColor: #{color.change(v.$max, $alpha: 0.8)}; //80%
+    --cardLinkColor: #{v.$blue_200};
+    --cardInnerBorder:  #{v.$rose_600};
+
+    --cardTagBg: #{v.$blue_100};
+    --cardTagText: #{v.$blue_700};
+    --cardTagHoverBg: #{v.$blue_60};
+    --cardTagHoverText: #{v.$blue_700};
+
+    /** Drawers **/
+    --drawerBackground: #{color.change(v.$max, $alpha: 0.08)}; //8%
+
+    /** Shadows **/
+    --cardShadow: #{v.$shadowLowDark}; //shadowLow
+    --cardHoverShadow: #{v.$shadowMainDark}; //shadowMain
+    --shadowHigh: #{v.$shadowHighDark};
+
+    /** Gradients and treatments **/
+    --textShadow: 0.125em 0.125em 0.375em #{color.change(v.$blue_900, $alpha: 0.5)}; //50%
+    --gradientBase: #{v.$blue_900}; 
+    --gradientStart: #{color.change(v.$blue_900, $alpha: 0)}; //0%
+    --gradientMid: #{color.change(v.$blue_900, $alpha: 0)}; //0%
+    --gradientEnd: #{v.$blue_900};
+    --gradientFlat: #{v.$blue_900};
+
+    .brick--type--ivan-event-grid {
+        .chris-box {
+        .headline {
+          --headlineColor: #{v.$max};
+          background-color: v.$rose_600;
+          color: var(--headlineColor);
+          h4, p{
+            color: var(--headlineColor);
+          }
+          }
+          .content-field-item {
+            border-bottom: unset;
+          }
+        }
+      }
+
+    // Light/white variation
+    // Colors based off Default Scheme - Light
+    .light,
+    .Light,
+    .white,
+    .White {
+
+      /** Main colors **/
+      --backgroundColor: #{v.$max};
+      --backgroundTransparent: transparent;
+
+      --headlineColor: #{v.$blue_900};
+      --headlineLinkColor: #{v.$blue_500};
+      --copyColor: #{color.change(v.$blue_900, $alpha: 0.75)}; //75%
+      --linkColor: #{v.$blue_500};
+    
+      --disabled: #{color.change(v.$blue_900, $alpha: 0.6)}; //60%
+      --error: #{v.$red_500};
+    
+      --border1: #{color.change(v.$blue_900, $alpha: 0.07)}; //7%
+      --border2: #{color.change(v.$blue_900, $alpha: 0.13)}; //13%
+      --border3: #{color.change(v.$blue_900, $alpha: 0.18)}; //18%
+
+      // Accent colors
+      --accentColor: #{v.$red_500};
+      --accentBorder: #{v.$red_400};
+      --accentIcon: #{v.$violet_400};
+      --accentIconBg: #{color.change(v.$violet_200, $alpha: 0.25)}; //25%
+    
+      /** Form inputs **/
+      --inputTextColor: #{v.$blue_900};
+      --inputPlaceholder: #{color.change(v.$blue_900, $alpha: 0.6)}; //60%
+      --inputBackground: #{v.$max};
+      --inputBorderColor: #{color.change(v.$blue_900, $alpha: 0.46)}; //46%
+      --inputError: #{v.$red_500};
+      // TODO: new input selectorBackground, Border, backgroundPressed, indicator
+
+      /** Buttons and tags **/
+      --primaryButtonBg: #{v.$blue_500};
+      --primaryButtonBorder: #{v.$blue_500};
+      --primaryButtonText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+      --primaryButtonHoverBg: #{v.$blue_600};
+      --primaryButtonHoverBorder: #{v.$blue_600};
+      --primaryButtonHoverText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+
+      --secondaryButtonBg: #{v.$rose_500};
+      --secondaryButtonBorder: #{v.$rose_500};
+      --secondaryButtonText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+      --secondaryButtonHoverBg: #{v.$rose_600};
+      --secondaryButtonHoverBorder: #{v.$rose_600};
+      --secondaryButtonHoverText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+
+      --alternateButtonBg: #{v.$blue_35};
+      --alternateButtonBorder: #{v.$blue_400};
+      --alternateButtonText: #{v.$blue_500};
+      --alternateButtonHoverBg: #{v.$blue_60};
+      --alternateButtonHoverBorder: #{v.$blue_500};
+      --alternateButtonHoverText: #{v.$blue_600};
+
+      // Tags (clickable "pill" links)
+      --tagBg: #{v.$neutral_50};
+      --tagText: var(--copyColor);
+      --tagHoverBg: #{v.$neutral_75};
+      --tagHoverText: var(--copyColor);
+    
+      // Badges (non-clickable "pills")
+      --badgeBg: linear-gradient(130deg, #{color.change(v.$azure_25, $alpha: 0.7)} 0%, #{color.change(v.$blue_100, $alpha: 0.7)} 69%, #{color.change(v.$rose_200, $alpha: 0.7)} 100%);
+      --badgeText: #{v.$blue_900};
+      // Not currently in use
+      --badgeBgInactive: linear-gradient(130deg, #{color.change(v.$neutral_35, $alpha: 0.7)} 0%, #{color.change(v.$neutral_100, $alpha: 0.7)} 85%);
+      --badgeTextInactive: #{v.$neutral_800};
+      --badgeBgPrimary: linear-gradient(130deg, #{color.change(v.$rose_60, $alpha: 0.8)} 33%, #{color.change(v.$rose_200, $alpha: 0.8)} 100%);
+      --badgeTextPrimary: #{v.$rose_800};
+    
+      /** Cards **/
+      --cardBackground: #{color.change(v.$neutral_25, $alpha: 0.4)}; //40%
+      --cardBorder: #{color.change(v.$neutral_25, $alpha: 0.4)}; //40%
+      --cardHoverBackground: #{color.change(v.$neutral_25, $alpha: 0.4)}; //40%
+      --cardHoverBorder: #{color.change(v.$neutral_25, $alpha: 0.4)}; //40%
+      --cardFocusBackground: #{v.$max};
+      --cardFocusBorder: #{v.$blue_400}; //TODO - actually use this on cards
+    
+      --cardHeadlineColor: #{v.$blue_900};
+      --cardHeadlineLinkColor: #{v.$blue_500};
+      --cardCopyColor: #{color.change(v.$blue_900, $alpha: 0.75)}; //75%
+      --cardLinkColor: #{v.$blue_500};
+      --cardInnerBorder: var(--border2);
+    
+      --cardTagBg: #{v.$blue_50};
+      --cardTagText: #{v.$blue_600};
+      --cardTagHoverBg: #{v.$blue_60};
+      --cardTagHoverText: #{v.$blue_600};
+    
+      /** Drawers **/
+      --drawerBackground: #{v.$neutral_25};
+
+      /** Shadows **/
+      --cardShadow: #{v.$shadowLowLight}; //shadowLow
+      --cardHoverShadow: #{v.$shadowMainLight}; //shadowMain
+      --shadowHigh: #{v.$shadowHighLight};
+
+      /** Gradients and treatments **/
+      --textShadow: 0.125em 0.125em 0.375em #{color.change(v.$max, $alpha: 0.5)}; //50%
+      --gradientBase: #{v.$max}; 
+      --gradientStart: #{color.change(v.$max, $alpha: 0)}; //0%
+      --gradientMid: #{color.change(v.$max, $alpha: 0)}; //0%
+      --gradientEnd: #{v.$max};
+      --gradientFlat: #{v.$max};
+        // Note: default scheme doesn't use gradientMid currently, for now var value is dupe of gradientStart
+
+    }
+
+    // Light gray variation
+    // Colors based off Default Scheme - Gray
+    .gray,
+    .Gray {
+      /** Main colors **/
+      --backgroundColor: #{v.$neutral_25};
+      --backgroundTransparent: transparent;
+
+      --headlineColor: #{v.$blue_900};
+      --headlineLinkColor: #{v.$blue_500};
+      --copyColor: #{color.change(v.$blue_900, $alpha: 0.75)}; //75%
+      --linkColor: #{v.$blue_500};
+    
+      --disabled: #{color.change(v.$blue_900, $alpha: 0.6)}; //60%
+      --error: #{v.$red_500};
+    
+      --border1: #{color.change(v.$blue_900, $alpha: 0.07)}; //7%
+      --border2: #{color.change(v.$blue_900, $alpha: 0.13)}; //13%
+      --border3: #{color.change(v.$blue_900, $alpha: 0.18)}; //18%
+
+      // Accent colors
+      --accentColor: #{v.$red_500};
+      --accentBorder: #{v.$red_400};
+      --accentIcon: #{v.$violet_400};
+      --accentIconBg: #{color.change(v.$violet_200, $alpha: 0.25)}; //25%
+
+      /** Form inputs **/
+      --inputTextColor: #{v.$blue_900};
+      --inputPlaceholder: #{color.change(v.$blue_900, $alpha: 0.6)}; //60%
+      --inputBackground: #{v.$max};
+      --inputBorderColor: #{color.change(v.$blue_900, $alpha: 0.46)}; //46%
+      --inputError: #{v.$red_500};
+      // TODO: new input selectorBackground, Border, backgroundPressed, indicator
+  
+      /** Buttons and tags **/
+      --primaryButtonBg: #{v.$blue_500};
+      --primaryButtonBorder: #{v.$blue_500};
+      --primaryButtonText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+      --primaryButtonHoverBg: #{v.$blue_600};
+      --primaryButtonHoverBorder: #{v.$blue_600};
+      --primaryButtonHoverText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+  
+      --secondaryButtonBg: #{v.$rose_500};
+      --secondaryButtonBorder: #{v.$rose_500};
+      --secondaryButtonText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+      --secondaryButtonHoverBg: #{v.$rose_600};
+      --secondaryButtonHoverBorder: #{v.$rose_600};
+      --secondaryButtonHoverText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+  
+      --alternateButtonBg: #{v.$blue_50};
+      --alternateButtonBorder: #{v.$blue_400};
+      --alternateButtonText: #{v.$blue_600};
+      --alternateButtonHoverBg: #{v.$blue_60};
+      --alternateButtonHoverBorder: #{v.$blue_500};
+      --alternateButtonHoverText: #{v.$blue_600};
+  
+      // Tags (clickable "pill" links)
+      --tagBg: #{color.change(v.$neutral_100, $alpha: 0.41)}; //41%
+      --tagText: var(--copyColor);
+      --tagHoverBg: #{color.change(v.$neutral_100, $alpha: 0.73)}; //73%
+      --tagHoverText: var(--copyColor);
+    
+      // Badges (non-clickable "pills")
+      --badgeBg: linear-gradient(130deg, #{color.change(v.$azure_35, $alpha: 0.75)} 0%, #{color.change(v.$blue_100, $alpha: 0.7)} 69%, #{color.change(v.$rose_200, $alpha: 0.7)} 100%);
+      --badgeText: #{v.$blue_900};
+      // Not currently in use
+      --badgeBgInactive: linear-gradient(130deg, #{color.change(v.$neutral_50, $alpha: 0.7)} 0%, #{color.change(v.$neutral_100, $alpha: 0.7)} 85%);
+      --badgeTextInactive: #{v.$neutral_800};
+      --badgeBgPrimary: linear-gradient(130deg, #{color.change(v.$rose_75, $alpha: 0.8)} 33%, #{color.change(v.$rose_200, $alpha: 0.8)} 100%);
+      --badgeTextPrimary: #{v.$rose_800};
+    
+      /** Cards **/
+      --cardBackground: #{color.change(v.$neutral_25, $alpha: 0.4)}; //40%
+      --cardBorder: #{color.change(v.$neutral_25, $alpha: 0.4)}; //40%
+      --cardHoverBackground: #{color.change(v.$neutral_25, $alpha: 0.4)}; //40%
+      --cardHoverBorder: #{color.change(v.$neutral_25, $alpha: 0.4)}; //40%
+      --cardFocusBackground: #{v.$max};
+      --cardFocusBorder: #{v.$blue_400}; //TODO - actually use this on cards
+    
+      --cardHeadlineColor: #{v.$blue_900};
+      --cardHeadlineLinkColor: #{v.$blue_500};
+      --cardCopyColor: #{color.change(v.$blue_900, $alpha: 0.75)}; //75%
+      --cardLinkColor: #{v.$blue_500};
+      --cardInnerBorder: var(--border2);
+    
+      --cardTagBg: #{v.$blue_50};
+      --cardTagText: #{v.$blue_600};
+      --cardTagHoverBg: #{v.$blue_60};
+      --cardTagHoverText: #{v.$blue_600};
+    
+      /** Drawers **/
+      --drawerBackground: #{v.$max};
+      
+      /** Shadows **/
+      --cardShadow: #{v.$shadowLowLight}; //shadowLow
+      --cardHoverShadow: #{v.$shadowMainLight}; //shadowMain
+      --shadowHigh: #{v.$shadowHighLight};
+
+      /** Gradients and treatments **/
+      --textShadow: 0.125em 0.125em 0.375em #{color.change(v.$neutral_25, $alpha: 0.5)}; //50%
+      --gradientBase: #{v.$neutral_25}; 
+      --gradientStart: #{color.change(v.$neutral_25, $alpha: 0)}; //0%
+      --gradientMid: #{color.change(v.$neutral_25, $alpha: 0)}; //0%
+      --gradientEnd: #{v.$neutral_25};
+      --gradientFlat: #{v.$neutral_25};
+    }
+
+    // Darkest blue variation
+    // Colors based off Default Scheme - Dark
+    .dark,
+    .Dark {
+      /** Main colors **/
+      --backgroundColor: #{v.$blue_900};
+      --backgroundTransparent: transparent;
+
+      --headlineColor: #{v.$max};
+      --headlineLinkColor: #{v.$blue_300};
+      --copyColor: #{color.change(v.$max, $alpha: 0.8)}; //80%
+      --linkColor: #{v.$blue_300};
+  
+      --disabled: #{color.change(v.$max, $alpha: 0.6)}; //60%
+      --error: #{v.$red_300};
+  
+      --border1: #{color.change(v.$max, $alpha: 0.08)}; //8%
+      --border2: #{color.change(v.$max, $alpha: 0.15)}; //15%
+      --border3: #{color.change(v.$max, $alpha: 0.2)}; //20%
+
+      // Accent colors 
+      --accentColor: #{v.$red_400};
+      --accentBorder: #{v.$red_300};
+      --accentIcon: #{v.$violet_300};
+      --accentIconBg: #{color.change(v.$violet_200, $alpha: 0.28)}; //28%
+
+      /** Form inputs **/
+      --inputTextColor: #{v.$blue_900};
+      --inputPlaceholder: #{color.change(v.$blue_900, $alpha: 0.6)}; //60%
+      --inputBackground: #{v.$max};
+      --inputBorderColor: #{v.$neutral_200};
+      --inputError: #{v.$red_600};
+      // TODO: new input selectorBackground, Border, backgroundPressed, indicator
+  
+      /** Buttons and tags **/
+      --primaryButtonBg: #{v.$blue_500};
+      --primaryButtonBorder: #{v.$blue_500};
+      --primaryButtonText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+      --primaryButtonHoverBg: #{v.$blue_400};
+      --primaryButtonHoverBorder: #{v.$blue_400};
+      --primaryButtonHoverText: #{v.$max};
+  
+      --secondaryButtonBg: #{v.$rose_500};
+      --secondaryButtonBorder: #{v.$rose_400};
+      --secondaryButtonText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+      --secondaryButtonHoverBg: #{v.$rose_600};
+      --secondaryButtonHoverBorder: #{v.$rose_400};
+      --secondaryButtonHoverText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+  
+      --alternateButtonBg: #{color.change(v.$max, $alpha: 0.87)}; //87%
+      --alternateButtonBorder: #{v.$rose_600};
+      --alternateButtonText: #{v.$rose_600};
+      --alternateButtonHoverBg: #{v.$max};
+      --alternateButtonHoverBorder: #{v.$rose_500};
+      --alternateButtonHoverText: #{v.$rose_500};  
+  
+      // Tags (clickable "pill" links)
+      --tagBg: #{color.change(v.$neutral_700, $alpha: 0.6)}; //60%
+      --tagText: var(--copyColor);
+      --tagHoverBg: #{color.change(v.$neutral_700, $alpha: 0.9)}; //90%
+      --tagHoverText: var(--copyColor);
+  
+      // Badges (non-clickable "pills")
+      --badgeBg: linear-gradient(130deg, #{color.change(v.$blue_400, $alpha: 0.7)} 0%, #{color.change(v.$blue_600, $alpha: 0.7)} 66%, #{color.change(v.$rose_700, $alpha: 0.7)} 100%);
+      --badgeText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+        // Not currently in use
+      --badgeBgInactive: linear-gradient(130deg, #{color.change(v.$neutral_600, $alpha: 0.7)} 0%, #{color.change(v.$neutral_800, $alpha: 0)} 85%);
+      --badgeTextInactive: #{color.change(v.$max, $alpha: 0.9)}; //90%
+      --badgeBgPrimary: linear-gradient(130deg, #{color.change(v.$rose_500, $alpha: 0.9)} 0%, #{color.change(v.$rose_500, $alpha: 0.6)} 85%);
+      --badgeBgPrimary: #{color.change(v.$max, $alpha: 0.95)}; //95%
+  
+      /** Cards **/
+      --cardBackground: #{color.change(v.$max, $alpha: 0.06)}; //6%
+      --cardBorder: #{color.change(v.$max, $alpha: 0.12)}; //12%
+      --cardHoverBackground: #{color.change(v.$max, $alpha: 0.12)}; //12%
+      --cardHoverBorder: #{color.change(v.$max, $alpha: 0.12)}; //12%
+      --cardFocusBackground: #{color.change(v.$max, $alpha: 0.12)}; //12%
+      --cardFocusBorder: #{v.$blue_300}; //TODO - actually use this on cards
+  
+      --cardHeadlineColor: #{v.$max};
+      --cardHeadlineLinkColor: #{v.$blue_200};
+      --cardCopyColor: #{color.change(v.$max, $alpha: 0.8)}; //80%
+      --cardLinkColor: #{v.$blue_200};
+      --cardInnerBorder:  #{v.$rose_600};
+  
+      --cardTagBg: #{v.$blue_100};
+      --cardTagText: #{v.$blue_700};
+      --cardTagHoverBg: #{v.$blue_60};
+      --cardTagHoverText: #{v.$blue_700};
+  
+      /** Drawers **/
+      --drawerBackground: #{color.change(v.$max, $alpha: 0.08)}; //8%
+
+      /** Shadows **/
+      --cardShadow: #{v.$shadowLowDark}; //shadowLow
+      --cardHoverShadow: #{v.$shadowMainDark}; //shadowMain
+      --shadowHigh: #{v.$shadowHighDark};
+
+      /** Gradients and treatments **/
+      --textShadow: 0.125em 0.125em 0.375em #{color.change(v.$blue_900, $alpha: 0.5)}; //50%
+      --gradientBase: #{v.$blue_900}; 
+      --gradientStart: #{color.change(v.$blue_900, $alpha: 0)}; //0%
+      --gradientMid: #{color.change(v.$blue_900, $alpha: 0)}; //0%
+      --gradientEnd: #{v.$blue_900};
+      --gradientFlat: #{v.$blue_900};
+      // Note: default scheme doesn't use gradientMid currently, for now var value is dupe of gradientStart
+  
+      background: var(--backgroundColor);
+
+      .chris-box {
+        --cardInnerBorder:var(--backgroundTransparent);
+      }
+    }
+
+    /* ************************************ */
+    //
+    //  Engage - Brand color patterns
+    //
+    /* ************************************ */
+
+    // Dark blue variation
+    // Colors based off Default Scheme - Dark
+    .honest,
+    .Honest {
+      /** Main colors **/
+      --backgroundColor: #{v.$neutral_60};
+      --backgroundTransparent: transparent;
+
+      --headlineColor: #{v.$blue_900};
+      --headlineLinkColor: #{v.$blue_600};
+      --copyColor: #{color.change(v.$blue_900, $alpha: 0.75)}; //75%
+      --linkColor: #{v.$blue_600};
+    
+      --disabled: #{color.change(v.$blue_900, $alpha: 0.6)}; //60%
+      --error: #{v.$red_600};
+    
+      --border1: #{color.change(v.$blue_900, $alpha: 0.07)}; //7%
+      --border2: #{color.change(v.$blue_900, $alpha: 0.13)}; //13%
+      --border3: #{color.change(v.$blue_900, $alpha: 0.18)}; //18%
+
+      // Accent colors
+      --accentColor: #{v.$red_500};
+      --accentBorder: #{v.$red_400};
+      --accentIcon: #{v.$violet_500};
+      --accentIconBg: #{color.change(v.$violet_200, $alpha: 0.34)}; //33%
+
+      /** Form inputs **/
+      --inputTextColor: #{v.$blue_900};
+      --inputPlaceholder: #{color.change(v.$blue_900, $alpha: 0.61)}; //61%
+      --inputBackground: #{v.$max};
+      --inputBorderColor: #{color.change(v.$blue_900, $alpha: 0.47)}; //47%
+      --inputError: #{v.$red_600};
+      // TODO: new input selectorBackground, Border, backgroundPressed, indicator
+  
+      /** Buttons and tags **/
+      --primaryButtonBg: #{v.$blue_500};
+      --primaryButtonBorder: #{v.$blue_500};
+      --primaryButtonText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+      --primaryButtonHoverBg: #{v.$blue_600};
+      --primaryButtonHoverBorder: #{v.$blue_600};
+      --primaryButtonHoverText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+  
+      --secondaryButtonBg: #{v.$rose_500};
+      --secondaryButtonBorder: #{v.$rose_500};
+      --secondaryButtonText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+      --secondaryButtonHoverBg: #{v.$rose_600};
+      --secondaryButtonHoverBorder: #{v.$rose_600};
+      --secondaryButtonHoverText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+  
+      --alternateButtonBg: #{v.$neutral_50};
+      --alternateButtonBorder: #{v.$neutral_400};
+      --alternateButtonText: #{v.$blue_800};
+      --alternateButtonHoverBg: #{v.$neutral_35};
+      --alternateButtonHoverBorder: #{v.$neutral_400};
+      --alternateButtonHoverText: #{v.$blue_600};
+  
+      // Tags (clickable "pill" links)
+      --tagBg: #{color.change(v.$neutral_200, $alpha: 0.42)}; //42%
+      --tagText: var(--copyColor);
+      --tagHoverBg: #{color.change(v.$neutral_200, $alpha: 0.78)}; //78%
+      --tagHoverText: var(--copyColor);
+
+      // Badges (non-clickable "pills")
+      --badgeBg: linear-gradient(130deg, #{color.change(v.$azure_100, $alpha: 0.3)} 0%, #{color.change(v.$blue_300, $alpha: 0.5)} 69%, #{color.change(v.$rose_400, $alpha: 0.6)} 100%);
+      --badgeText: #{v.$blue_900};
+      // Not currently in use
+      --badgeBgInactive: linear-gradient(130deg, #{color.change(v.$neutral_100, $alpha: 0.7)} 0%, #{color.change(v.$neutral_300, $alpha: 0.5)} 85%);
+      --badgeTextInactive: #{v.$neutral_800};
+      --badgeBgPrimary: linear-gradient(130deg, #{color.change(v.$rose_100, $alpha: 0.7)} 33%, #{color.change(v.$rose_300, $alpha: 0.7)} 100%);
+      --badgeTextPrimary: #{v.$rose_800};
+    
+      /** Cards **/
+      --cardBackground: #{color.change(v.$max, $alpha: 0.9)}; //90%
+      --cardBorder: #{max};
+      --cardHoverBackground: #{v.$max};
+      --cardHoverBorder:  #{v.$max};
+      --cardFocusBackground: #{v.$max};
+      --cardFocusBorder: #{v.$blue_400}; //TODO - actually use this on cards
+    
+      --cardHeadlineColor: #{v.$blue_900};
+      --cardHeadlineLinkColor: #{v.$blue_500};
+      --cardCopyColor: #{color.change(v.$blue_900, $alpha: 0.75)}; //75%
+      --cardLinkColor: #{v.$blue_500};
+      --cardInnerBorder: var(--border2);
+    
+      --cardTagBg: #{v.$blue_50};
+      --cardTagText: #{v.$blue_600};
+      --cardTagHoverBg: #{v.$blue_60};
+      --cardTagHoverText: #{v.$blue_600};
+    
+      /** Drawers **/
+      --drawerBackground: #{color.change(v.$max, $alpha: 0.3)}; //30%
+
+      /** Shadows **/
+      --cardShadow: #{v.$shadowLowLight}; //shadowLow
+      --cardHoverShadow: #{v.$shadowMainLight}; //shadowMain
+      --shadowHigh: #{v.$shadowHighLight};
+
+      /** Gradients and treatments **/
+      --textShadow: 0.125em 0.125em 0.375em #{color.change(v.$neutral_60, $alpha: 0.5)}; //50%
+      --gradientBase: #{v.$neutral_60}; 
+      --gradientStart: #{color.change(v.$neutral_60, $alpha: 0)}; //0%
+      --gradientMid: #{color.change(v.$neutral_60, $alpha: 0)}; //0%
+      --gradientEnd: #{v.$neutral_60};
+      --gradientFlat: #{v.$neutral_60};
+
+    }
+
+    // Light red variation
+    // Colors based off Default Scheme - Innovative
+    .supportive,
+    .Supportive {
+      /** Main colors **/
+      --backgroundColor: #{v.$rose_600};
+      --backgroundTransparent: transparent;
+
+      --headlineColor: #{v.$max};
+      --headlineLinkColor: #{v.$max};
+      --copyColor: #{v.$max};
+      --linkColor: #{v.$max};
+
+      --disabled: #{color.change(v.$max, $alpha: 0.73)}; //73%
+      --error: #{v.$red_75};
+
+      --border1: #{color.change(v.$max, $alpha: 0.08)}; //8%
+      --border2: #{color.change(v.$max, $alpha: 0.15)}; //15%
+      --border3: #{color.change(v.$max, $alpha: 0.2)}; //20%
+
+      // Accent colors
+      --accentColor: #{v.$red_200};
+      --accentBorder: #{v.$red_200};
+      --accentIcon: #{v.$max};
+      --accentIconBg: #{color.change(v.$max, $alpha: 0.2)}; //20%
+
+      /** Form inputs **/
+      --inputTextColor: #{v.$max};
+      --inputPlaceholder: #{color.change(v.$max, $alpha: 0.64)}; //64%
+      --inputBackground:  #{color.change(v.$rose_900, $alpha: 0.6)}; //60%
+      --inputBorderColor: #{color.change(v.$max, $alpha: 0.53)}; //53%
+      --inputError: #{v.$red_200};
+      // TODO: new input selectorBackground, Border, backgroundPressed, indicator
+
+      /** Buttons and tags **/
+      --primaryButtonBg: #{v.$blue_200};
+      --primaryButtonBorder: #{v.$blue_75};
+      --primaryButtonText: #{v.$blue_900};
+      --primaryButtonHoverBg: #{v.$blue_75};
+      --primaryButtonHoverBorder: #{v.$blue_75};
+      --primaryButtonHoverText: #{v.$blue_900};
+
+      --secondaryButtonBg: #{v.$rose_200};
+      --secondaryButtonBorder: #{v.$rose_75};
+      --secondaryButtonText: #{v.$blue_900};
+      --secondaryButtonHoverBg: #{v.$rose_75};
+      --secondaryButtonHoverBorder: #{v.$rose_75};
+      --secondaryButtonHoverText: #{v.$blue_900};
+
+      --alternateButtonBg: #{color.change(v.$max, $alpha: 0.87)}; //87%
+      --alternateButtonBorder: #{v.$rose_400};
+      --alternateButtonText: #{v.$rose_600};
+      --alternateButtonHoverBg: #{v.$max};
+      --alternateButtonHoverBorder: #{v.$rose_300};
+      --alternateButtonHoverText: #{v.$rose_500};
+
+      // Tags (clickable "pill" links)
+      --tagBg: #{color.change(v.$max, $alpha: 0.15)}; //15%
+      --tagText: var(--copyColor);
+      --tagHoverBg: #{color.change(v.$max, $alpha: 0.23)}; //23%
+      --tagHoverText: var(--copyColor);
+
+      // Badges (non-clickable "pills")
+      --badgeBg: linear-gradient(130deg, #{color.change(v.$blue_400, $alpha: 0.7)} 0%, #{color.change(v.$blue_600, $alpha: 0.7)} 66%, #{color.change(v.$rose_700, $alpha: 0.7)} 100%);
+      --badgeText: #{color.change(v.$max, $alpha: 0.9)}; //90%
+        // Not currently in use
+      --badgeBgInactive: linear-gradient(130deg, #{color.change(v.$rose_700, $alpha: 0.4)} 0%, #{color.change(v.$rose_700, $alpha: 0.85)} 100%);
+      --badgeTextInactive: #{color.change(v.$max, $alpha: 0.9)}; //90%
+      --badgeBgPrimary: linear-gradient(130deg, #{color.change(v.$rose_300, $alpha: 0.5)} 0%, #{color.change(v.$rose_500, $alpha: 0.7)} 100%);
+      --badgeTextPrimary: #{color.change(v.$max, $alpha: 0.9)}; //90%
+
+
+      /** Cards **/
+      --cardBackground: #{color.change(v.$max, $alpha: 0.9)}; //90%
+      --cardBorder: #{v.$max};
+      --cardHoverBackground:#{v.$max};
+      --cardHoverBorder: #{v.$max};
+      --cardFocusBackground: #{v.$max};
+      --cardFocusBorder: #{v.$blue_300}; //TODO - actually use this on cards
+
+      --cardHeadlineColor: #{v.$blue_900};
+      --cardHeadlineLinkColor: #{v.$blue_600};
+      --cardCopyColor: #{color.change(v.$blue_900, $alpha: 0.75)}; //75%
+      --cardLinkColor: #{v.$blue_600};
+      --cardInnerBorder:  #{color.change(v.$blue_900, $alpha: 0.13)}; //13%
+
+      --cardTagBg: #{v.$blue_75};
+      --cardTagText: #{v.$blue_600};
+      --cardTagHoverBg: #{v.$blue_100};
+      --cardTagHoverText: #{v.$blue_700};
+
+      /** Drawers **/
+      --drawerBackground: #{color.change(v.$max, $alpha: 0.08)}; //8%
+
+      /** Shadows **/
+      --cardShadow: #{v.$shadowLowMidtone}; //shadowLow
+      --cardHoverShadow: #{v.$shadowMainMidtone}; //shadowMain
+      --shadowHigh: #{v.$shadowHighMidtone};
+
+      /** Gradients and treatments **/
+      --textShadow: 0.125em 0.125em 0.375em #{color.change(v.$rose_600, $alpha: 0.5)}; //50%
+      --gradientBase: #{v.$rose_600}; 
+      --gradientStart: #{color.change(v.$rose_600, $alpha: 0)}; //0%
+      --gradientMid: #{color.change(v.$rose_600, $alpha: 0)}; //0%
+      --gradientEnd: #{v.$rose_600};
+      --gradientFlat: #{v.$rose_600};
+      // Note: default scheme doesn't use gradientMid currently, for now var value is dupe of gradientStart
+    }
+
+    // Medium rose variation
+    // Colors based off Default Scheme - Innovative
+    .innovative,
+    .Innovative {
+
+      /** Main colors **/
+      --backgroundColor: #{v.$blue_800};
+      --backgroundTransparent: transparent;
+
+      --headlineColor: #{v.$max};
+      --headlineLinkColor: #{v.$max};
+      --copyColor: #{color.change(v.$max, $alpha: 0.8)}; //80%
+      --linkColor: #{v.$max};
+
+      --disabled: #{color.change(v.$max, $alpha: 0.64)}; //64%
+      --error: #{v.$red_200};
+
+      --border1: #{color.change(v.$max, $alpha: 0.08)}; //8%
+      --border2: #{color.change(v.$max, $alpha: 0.15)}; //15%
+      --border3: #{color.change(v.$max, $alpha: 0.2)}; //20%
+
+      // Accent colors
+      --accentColor: #{v.$red_400};
+      --accentBorder: #{v.$red_300};
+
+      /** Form inputs **/
+      --inputTextColor: #{v.$max};
+      --inputPlaceholder: #{color.change(v.$max, $alpha: 0.64)}; //64%
+      --inputBackground:  #{color.change(v.$blue_900, $alpha: 0.6)}; //60%
+      --inputBorderColor: #{color.change(v.$max, $alpha: 0.36)}; //36%
+      --inputError: #{v.$red_300};
+      // TODO: new input selectorBackground, Border, backgroundPressed, indicator
+
+      /** Buttons and tags **/
+      --primaryButtonBg: #{v.$blue_400};
+      --primaryButtonBorder: #{v.$blue_400};
+      --primaryButtonText: #{v.$max};
+      --primaryButtonHoverBg: #{v.$blue_600};
+      --primaryButtonHoverBorder: #{v.$blue_400};
+      --primaryButtonHoverText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+
+      --secondaryButtonBg: #{v.$rose_500};
+      --secondaryButtonBorder: #{v.$rose_400};
+      --secondaryButtonText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+      --secondaryButtonHoverBg: #{v.$rose_600};
+      --secondaryButtonHoverBorder: #{v.$rose_400};
+      --secondaryButtonHoverText: #{color.change(v.$max, $alpha: 0.95)}; //95%
+
+      --alternateButtonBg: #{color.change(v.$max, $alpha: 0.87)}; //87%
+      --alternateButtonBorder: #{v.$rose_600};
+      --alternateButtonText: #{v.$rose_600};
+      --alternateButtonHoverBg: #{v.$max};
+      --alternateButtonHoverBorder: #{v.$rose_500};
+      --alternateButtonHoverText: #{v.$rose_500};
+
+      // Tags (clickable "pill" links)
+      --tagBg: #{color.change(v.$max, $alpha: 0.11)}; //11%
+      --tagText: var(--copyColor);
+      --tagHoverBg: #{color.change(v.$max, $alpha: 0.16)}; //16%
+      --tagHoverText: var(--copyColor);
+
+      // Badges (non-clickable "pills")
+      --badgeBg: linear-gradient(130deg, #{color.change(v.$blue_400, $alpha: 0.7)} 0%, #{color.change(v.$blue_600, $alpha: 0.7)} 66%, #{color.change(v.$rose_700, $alpha: 0.7)} 100%);
+      --badgeText: #{color.change(v.$max, $alpha: 0.9)}; //90%
+        // Not currently in use
+      --badgeBgInactive: linear-gradient(130deg, #{color.change(v.$neutral_500, $alpha: 0.7)} 0%, #{color.change(v.$blue_700, $alpha: 0.7)} 100%);
+      --badgeTextInactive: #{color.change(v.$max, $alpha: 0.9)}; //90%
+      --badgeBgPrimary: linear-gradient(130deg, #{color.change(v.$rose_500, $alpha: 0)} 0%, #{color.change(v.$rose_500, $alpha: 0.7)} 85%);
+      --badgeTextPrimary: #{color.change(v.$max, $alpha: 0.95)}; //95%
+
+      /** Cards **/
+      --cardBackground: #{color.change(v.$max, $alpha: 0.9)}; //90%
+      --cardBorder: #{v.$max};
+      --cardHoverBackground:#{v.$max};
+      --cardHoverBorder: #{v.$max};
+      --cardFocusBackground: #{v.$max};
+      --cardFocusBorder: #{v.$blue_300}; //TODO - actually use this on cards
+
+      --cardHeadlineColor: #{v.$blue_900};
+      --cardHeadlineLinkColor: #{v.$blue_600};
+      --cardCopyColor: #{color.change(v.$blue_900, $alpha: 0.75)}; //75%
+      --cardLinkColor: #{v.$blue_600};
+      --cardInnerBorder: linear-gradient(90deg, #{v.$rose_300} 0%, #{v.$rose_400} 100%);
+
+      --cardTagBg: #{v.$blue_75};
+      --cardTagText: #{v.$blue_600};
+      --cardTagHoverBg: #{v.$blue_100};
+      --cardTagHoverText: #{v.$blue_700};
+
+      /** Drawers **/
+      --drawerBackground: #{color.change(v.$max, $alpha: 0.08)}; //8%
+
+      /** Shadows **/
+      --cardShadow: #{v.$shadowLowMidtone}; //shadowLow
+      --cardHoverShadow: #{v.$shadowMainMidtone}; //shadowMain
+      --shadowHigh: #{v.$shadowHighMidtone};
+
+      /** Gradients and treatments **/
+      --textShadow: 0.125em 0.125em 0.375em #{color.change(v.$blue_800, $alpha: 0.5)}; //50%
+      --gradientBase: #{v.$blue_800}; 
+      --gradientStart: #{color.change(v.$blue_800, $alpha: 0)}; //0%
+      --gradientMid: #{color.change(v.$blue_800, $alpha: 0)}; //0%
+      --gradientEnd: #{v.$blue_800};
+      --gradientFlat: #{v.$blue_800};
+      // Note: default scheme doesn't use gradientMid currently, for now var value is dupe of gradientStart
+
+    }
+
+    /* ************************************ */
+    //
+    //  Global Nav Unique Variables
+    //
+    /* ************************************ */
+
+    // The "overlay" colors stay the same on all schemes
+    // Only the top nav bar color can be changed
+    --headerOverlayHeadlineColor: #{color.change(v.$blue_900, $alpha: 0.6)}; //60%
+    --headerOverlayBorder2: #{color.change(v.$blue_900, $alpha: 0.13)}; //13%
+    --headerOverlayBackgroundColor: #{v.$max};
+    --headerOverlayShadow: 0 30px 50px 0 rgba(0, 0, 0, 0.3);
+
+    --headerOverlayLinkColor: #{v.$blue_900};
+    --headerOverlayCopyColor: #{color.change(v.$blue_900, $alpha: 0.75)}; //75%
+    --headerOverlayLinkBackground: #{v.$max};
+    --headerOverlayLinkBorder: #{v.$max};
+    --headerOverlayLinkShadow: none;
+
+    --headerOverlayLinkHoverColor: #{v.$blue_600};
+    --headerOverlayLinkHoverBackground: #{v.$blue_50};
+    --headerOverlayLinkHoverBorder: #{v.$blue_50};
+    --headerOverlayLinkHoverShadow: none;
+
+  }
+}
+
+body.scheme-engage {
+
+  // Page-level background color
+  --pageBodyBackground: #{v.$blue_900};
+
+  // Footer variables
+  --footerLogoColor: #{v.$max};
+
+  [data-filters] {
+    background-color: #041C4E;
+  }
+
+  .engage-session--page .speaker-blade-container {
+
+    .cta-snipe {
+      margin-top: 2em;
+
+      &:nth-child(-n+2) {
+        margin-top: unset;
+      }
+
+      .container {
+        gap: var(--xs) var(--md);
+        align-items: flex-start;
+      }
+
+      >div img {
+        max-height: unset;
+      }
+
+    }
+
+    @media (max-width: 31.188em) {
+      .container {
+        display: block
+      }
+    }
+  }
+
+}

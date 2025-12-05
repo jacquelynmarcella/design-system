@@ -1,0 +1,20 @@
+@use "./variables" as v;
+
+@use "./reset";
+@use "./root";
+// @use "./type";
+
+// // layout
+// @use "./layout";
+@use "./global-grid";
+
+/* In this abbreviated version of the system, we will just compile all components together */
+
+// // // components
+@use "../../components/molecules/tile-linked/_tile-linked";
+@use "../../components/organisms/grid-section/_grid-section";
+
+
+
+// // pages
+// @use "./article";

@@ -1,0 +1,3482 @@
+@charset "UTF-8";
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* Legacy color scales - may be sparingly used to support older designed site sections */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+p,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  vertical-align: baseline;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: "Work Sans", Arial, sans-serif;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-size: 16px;
+  color: #000F33;
+  font-family: "Work Sans", Arial, sans-serif;
+}
+body:lang(de), body:lang(es), body:lang(pt), body:lang(fr), body:lang(ru), body:lang(it), body:lang(ja) {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  -webkit-hyphens: auto;
+  -webkit-hyphenate-limit-before: 5;
+  -webkit-hyphenate-limit-after: 5;
+  -webkit-hyphenate-limit-chars: 15 5 5;
+  -webkit-hyphenate-limit-lines: 2;
+  -webkit-hyphenate-limit-last: always;
+  -webkit-hyphenate-limit-zone: 8%;
+  -moz-hyphens: auto;
+  -moz-hyphenate-limit-chars: 15 3 3;
+  -moz-hyphenate-limit-lines: 2;
+  -moz-hyphenate-limit-last: always;
+  -moz-hyphenate-limit-zone: 8%;
+  -ms-hyphens: auto;
+  -ms-hyphenate-limit-chars: 15 5 5;
+  -ms-hyphenate-limit-lines: 2;
+  -ms-hyphenate-limit-last: always;
+  -ms-hyphenate-limit-zone: 8%;
+  hyphens: auto;
+  hyphenate-limit-chars: 15 5 5;
+  hyphenate-limit-lines: 2;
+  hyphenate-limit-last: always;
+  hyphenate-limit-zone: 8%;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+.organism {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: var(--organismPadding);
+}
+
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+.organism > .container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 96.625em;
+  margin: 0 auto;
+}
+
+body {
+  /* ************************************ */
+  /* ************************************ */
+  /** Main colors **/
+  --backgroundColor: transparent;
+  --backgroundTransparent: transparent;
+  --headlineColor: #000F33;
+  --headlineLinkColor: #2D60D7;
+  --copyColor: rgba(0, 15, 51, 0.75);
+  --linkColor: #2D60D7;
+  --disabled: rgba(0, 15, 51, 0.6);
+  --error: #CE1723;
+  --border1: rgba(0, 15, 51, 0.07);
+  --border2: rgba(0, 15, 51, 0.13);
+  --border3: rgba(0, 15, 51, 0.18);
+  --accentColor: #3A6FE9;
+  --accentBorder: #6692FA;
+  --accentIcon: #8959E8;
+  --accentIconBg: rgba(187, 153, 255, 0.25);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.6);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: rgba(0, 15, 51, 0.46);
+  --inputError: #CE1723;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #184BC3;
+  --primaryButtonHoverBorder: #184BC3;
+  --primaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonBg: #05705A;
+  --secondaryButtonBorder: #05705A;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #055C4B;
+  --secondaryButtonHoverBorder: #055C4B;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: #EBF1FF;
+  --alternateButtonBorder: #3A6FE9;
+  --alternateButtonText: #2D60D7;
+  --alternateButtonHoverBg: #C7D8FF;
+  --alternateButtonHoverBorder: #2D60D7;
+  --alternateButtonHoverText: #184BC3;
+  --tagBg: #E5E7F0;
+  --tagText: var(--copyColor);
+  --tagHoverBg: #D0D3E2;
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(233, 252, 248, 0.7) 8%, rgba(141, 221, 205, 0.7) 69%, rgba(128, 166, 255, 0.7) 100%);
+  --badgeText: #062822;
+  --badgeBgInactive: linear-gradient(130deg, rgba(238, 240, 246, 0.7) 0%, rgba(184, 189, 209, 0.7) 85%);
+  --badgeTextInactive: #212536;
+  --badgeBgPrimary: linear-gradient(130deg, rgba(235, 250, 255, 0.7) 0%, rgba(158, 187, 255, 0.7) 69%, rgba(187, 153, 255, 0.7) 100%);
+  --badgeTextPrimary: #000F33;
+  /** Cards **/
+  --cardBackground: rgba(245, 246, 250, 0.4);
+  --cardBorder: rgba(245, 246, 250, 0.4);
+  --cardHoverBackground: rgba(245, 246, 250, 0.4);
+  --cardHoverBorder: rgba(245, 246, 250, 0.4);
+  --cardFocusBackground: #FFFFFF;
+  --cardFocusBorder: #3A6FE9;
+  --cardHeadlineColor: #000F33;
+  --cardHeadlineLinkColor: #2D60D7;
+  --cardCopyColor: rgba(0, 15, 51, 0.75);
+  --cardLinkColor: #2D60D7;
+  --cardInnerBorder: var(--border2);
+  --cardTagBg: #DBE6FF;
+  --cardTagText: #184BC3;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #184BC3;
+  /** Drawers **/
+  --drawerBackground: #F5F6FA;
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.12), 0px 6px 16px rgba(0, 0, 0, 0.1);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.08), 0px 6px 20px rgba(0, 0, 0, 0.14);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.08), 0px 15px 28px rgba(0, 0, 0, 0.18);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(255, 255, 255, 0.5);
+  --gradientBase: #FFFFFF;
+  --gradientStart: rgba(255, 255, 255, 0);
+  --gradientMid: rgba(255, 255, 255, 0);
+  --gradientEnd: #FFFFFF;
+  --gradientFlat: #FFFFFF;
+  background: var(--backgroundColor);
+  color: var(--copyColor);
+}
+body a {
+  color: var(--linkColor);
+}
+body .light,
+body .Light,
+body .white,
+body .White {
+  /** Main colors **/
+  --backgroundColor: #FFFFFF;
+  --backgroundTransparent: transparent;
+  --headlineColor: #000F33;
+  --headlineLinkColor: #2D60D7;
+  --copyColor: rgba(0, 15, 51, 0.75);
+  --linkColor: #2D60D7;
+  --disabled: rgba(0, 15, 51, 0.6);
+  --error: #CE1723;
+  --border1: rgba(0, 15, 51, 0.07);
+  --border2: rgba(0, 15, 51, 0.13);
+  --border3: rgba(0, 15, 51, 0.18);
+  --accentColor: #3A6FE9;
+  --accentBorder: #6692FA;
+  --accentIcon: #8959E8;
+  --accentIconBg: rgba(187, 153, 255, 0.25);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.6);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: rgba(0, 15, 51, 0.46);
+  --inputError: #CE1723;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #184BC3;
+  --primaryButtonHoverBorder: #184BC3;
+  --primaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonBg: #05705A;
+  --secondaryButtonBorder: #05705A;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #055C4B;
+  --secondaryButtonHoverBorder: #055C4B;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: #EBF1FF;
+  --alternateButtonBorder: #3A6FE9;
+  --alternateButtonText: #2D60D7;
+  --alternateButtonHoverBg: #C7D8FF;
+  --alternateButtonHoverBorder: #2D60D7;
+  --alternateButtonHoverText: #184BC3;
+  --tagBg: #E5E7F0;
+  --tagText: var(--copyColor);
+  --tagHoverBg: #D0D3E2;
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(233, 252, 248, 0.7) 8%, rgba(141, 221, 205, 0.7) 69%, rgba(128, 166, 255, 0.7) 100%);
+  --badgeText: #062822;
+  --badgeBgInactive: linear-gradient(130deg, rgba(238, 240, 246, 0.7) 0%, rgba(184, 189, 209, 0.7) 85%);
+  --badgeTextInactive: #212536;
+  --badgeBgPrimary: linear-gradient(130deg, rgba(235, 250, 255, 0.7) 0%, rgba(158, 187, 255, 0.7) 69%, rgba(187, 153, 255, 0.7) 100%);
+  --badgeTextPrimary: #000F33;
+  /** Cards **/
+  --cardBackground: rgba(245, 246, 250, 0.4);
+  --cardBorder: rgba(245, 246, 250, 0.4);
+  --cardHoverBackground: rgba(245, 246, 250, 0.4);
+  --cardHoverBorder: rgba(245, 246, 250, 0.4);
+  --cardFocusBackground: #FFFFFF;
+  --cardFocusBorder: #3A6FE9;
+  --cardHeadlineColor: #000F33;
+  --cardHeadlineLinkColor: #2D60D7;
+  --cardCopyColor: rgba(0, 15, 51, 0.75);
+  --cardLinkColor: #2D60D7;
+  --cardInnerBorder: var(--border2);
+  --cardTagBg: #DBE6FF;
+  --cardTagText: #184BC3;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #184BC3;
+  /** Drawers **/
+  --drawerBackground: #F5F6FA;
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.12), 0px 6px 16px rgba(0, 0, 0, 0.1);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.08), 0px 6px 20px rgba(0, 0, 0, 0.14);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.08), 0px 15px 28px rgba(0, 0, 0, 0.18);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(255, 255, 255, 0.5);
+  --gradientBase: #FFFFFF;
+  --gradientStart: rgba(255, 255, 255, 0);
+  --gradientMid: rgba(255, 255, 255, 0);
+  --gradientEnd: #FFFFFF;
+  --gradientFlat: #FFFFFF;
+  background: var(--backgroundColor);
+}
+body .gray,
+body .Gray {
+  /** Main colors **/
+  --backgroundColor: #F5F6FA;
+  --backgroundTransparent: transparent;
+  --headlineColor: #000F33;
+  --headlineLinkColor: #2D60D7;
+  --copyColor: rgba(0, 15, 51, 0.75);
+  --linkColor: #2D60D7;
+  --disabled: rgba(0, 15, 51, 0.6);
+  --error: #CE1723;
+  --border1: rgba(0, 15, 51, 0.07);
+  --border2: rgba(0, 15, 51, 0.13);
+  --border3: rgba(0, 15, 51, 0.18);
+  --accentColor: #3A6FE9;
+  --accentBorder: #6692FA;
+  --accentIcon: #8959E8;
+  --accentIconBg: rgba(187, 153, 255, 0.25);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.6);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: rgba(0, 15, 51, 0.46);
+  --inputError: #CE1723;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #184BC3;
+  --primaryButtonHoverBorder: #184BC3;
+  --primaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonBg: #05705A;
+  --secondaryButtonBorder: #05705A;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #055C4B;
+  --secondaryButtonHoverBorder: #055C4B;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: #DBE6FF;
+  --alternateButtonBorder: #3A6FE9;
+  --alternateButtonText: #184BC3;
+  --alternateButtonHoverBg: #C7D8FF;
+  --alternateButtonHoverBorder: #2D60D7;
+  --alternateButtonHoverText: #184BC3;
+  --tagBg: rgba(184, 189, 209, 0.41);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(184, 189, 209, 0.73);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(213, 246, 239, 0.7) 8%, rgba(141, 221, 205, 0.7) 69%, rgba(128, 166, 255, 0.7) 100%);
+  --badgeText: #062822;
+  --badgeBgInactive: linear-gradient(130deg, rgba(229, 231, 240, 0.7) 0%, rgba(184, 189, 209, 0.7) 85%);
+  --badgeTextInactive: #212536;
+  --badgeBgPrimary: linear-gradient(130deg, rgba(216, 245, 253, 0.75) 0%, rgba(158, 187, 255, 0.7) 69%, rgba(187, 153, 255, 0.7) 100%);
+  --badgeTextPrimary: #000F33;
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.9);
+  --cardBorder: #FFFFFF;
+  --cardHoverBackground: #FFFFFF;
+  --cardHoverBorder: #FFFFFF;
+  --cardFocusBackground: #FFFFFF;
+  --cardFocusBorder: #3A6FE9;
+  --cardHeadlineColor: #000F33;
+  --cardHeadlineLinkColor: #2D60D7;
+  --cardCopyColor: rgba(0, 15, 51, 0.75);
+  --cardLinkColor: #2D60D7;
+  --cardInnerBorder: var(--border2);
+  --cardTagBg: #DBE6FF;
+  --cardTagText: #184BC3;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #184BC3;
+  /** Drawers **/
+  --drawerBackground: #FFFFFF;
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.12), 0px 6px 16px rgba(0, 0, 0, 0.1);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.08), 0px 6px 20px rgba(0, 0, 0, 0.14);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.08), 0px 15px 28px rgba(0, 0, 0, 0.18);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(245, 246, 250, 0.5);
+  --gradientBase: #F5F6FA;
+  --gradientStart: rgba(245, 246, 250, 0);
+  --gradientMid: rgba(245, 246, 250, 0);
+  --gradientEnd: #F5F6FA;
+  --gradientFlat: #F5F6FA;
+  background: var(--backgroundColor);
+}
+body .dark,
+body .Dark {
+  /** Main colors **/
+  --backgroundColor: #000F33;
+  --backgroundTransparent: transparent;
+  --headlineColor: #FFFFFF;
+  --headlineLinkColor: #6692FA;
+  --copyColor: rgba(255, 255, 255, 0.8);
+  --linkColor: #6692FA;
+  --disabled: rgba(255, 255, 255, 0.6);
+  --error: #ED666F;
+  --border1: rgba(255, 255, 255, 0.08);
+  --border2: rgba(255, 255, 255, 0.15);
+  --border3: rgba(255, 255, 255, 0.2);
+  --accentColor: #6692FA;
+  --accentBorder: #6692FA;
+  --accentIcon: #A87EFB;
+  --accentIconBg: rgba(187, 153, 255, 0.28);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.6);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: #F5F6FA;
+  --inputError: #AB0D17;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #3A6FE9;
+  --primaryButtonHoverBorder: #3A6FE9;
+  --primaryButtonHoverText: #FFFFFF;
+  --secondaryButtonBg: #05705A;
+  --secondaryButtonBorder: #05705A;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #10826A;
+  --secondaryButtonHoverBorder: #10826A;
+  --secondaryButtonHoverText: #FFFFFF;
+  --alternateButtonBg: rgba(0, 15, 51, 0.2);
+  --alternateButtonBorder: rgba(255, 255, 255, 0.9);
+  --alternateButtonText: rgba(255, 255, 255, 0.95);
+  --alternateButtonHoverBg: rgba(255, 255, 255, 0.11);
+  --alternateButtonHoverBorder: #FFFFFF;
+  --alternateButtonHoverText: #FFFFFF;
+  --tagBg: rgba(54, 60, 84, 0.6);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(54, 60, 84, 0.9);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(16, 130, 106, 0.77) 12%, rgba(13, 52, 145, 0.77) 100%);
+  --badgeText: rgba(255, 255, 255, 0.95);
+  --badgeBgInactive: linear-gradient(130deg, rgba(76, 84, 112, 0.7) 0%, rgba(33, 37, 54, 0) 85%);
+  --badgeTextInactive: rgba(255, 255, 255, 0.9);
+  --badgeBgPrimary: linear-gradient(130deg, rgba(0, 128, 166, 0.9) 0%, rgba(13, 52, 145, 0.9) 69%, rgba(38, 2, 110, 0.9) 100%);
+  --badgeTextPrimary: rgba(255, 255, 255, 0.95);
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.06);
+  --cardBorder: rgba(255, 255, 255, 0.12);
+  --cardHoverBackground: rgba(255, 255, 255, 0.12);
+  --cardHoverBorder: rgba(255, 255, 255, 0.12);
+  --cardFocusBackground: rgba(255, 255, 255, 0.12);
+  --cardFocusBorder: #6692FA;
+  --cardHeadlineColor: #FFFFFF;
+  --cardHeadlineLinkColor: #80A6FF;
+  --cardCopyColor: rgba(255, 255, 255, 0.8);
+  --cardLinkColor: #80A6FF;
+  --cardInnerBorder: rgba(255, 255, 255, 0.15);
+  --cardTagBg: #9EBBFF;
+  --cardTagText: #0D3491;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #0D3491;
+  /** Drawers **/
+  --drawerBackground: rgba(255, 255, 255, 0.08);
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.2), 0px 6px 16px rgba(0, 0, 0, 0.32);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.2), 0px 6px 20px rgba(0, 0, 0, 0.48);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.32), 0px 15px 28px rgba(0, 0, 0, 0.64);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(0, 15, 51, 0.5);
+  --gradientBase: #000F33;
+  --gradientStart: rgba(0, 15, 51, 0);
+  --gradientMid: rgba(0, 15, 51, 0);
+  --gradientEnd: #000F33;
+  --gradientFlat: #000F33;
+  background: var(--backgroundColor);
+}
+body {
+  /* ************************************ */
+  /* ************************************ */
+}
+body .honest,
+body .Honest {
+  /** Main colors **/
+  --backgroundColor: #C7D8FF;
+  --backgroundTransparent: transparent;
+  --headlineColor: #000F33;
+  --headlineLinkColor: #184BC3;
+  --copyColor: rgba(0, 15, 51, 0.75);
+  --linkColor: #184BC3;
+  --disabled: rgba(0, 15, 51, 0.61);
+  --error: #AB0D17;
+  --border1: rgba(45, 96, 215, 0.18);
+  --border2: rgba(45, 96, 215, 0.25);
+  --border3: rgba(45, 96, 215, 0.42);
+  --accentColor: #2D60D7;
+  --accentBorder: #3A6FE9;
+  --accentIcon: #7847DC;
+  --accentIconBg: rgba(187, 153, 255, 0.34);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.61);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: rgba(0, 15, 51, 0.48);
+  --inputError: #AB0D17;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #184BC3;
+  --primaryButtonHoverBorder: #184BC3;
+  --primaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonBg: #05705A;
+  --secondaryButtonBorder: #05705A;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #055C4B;
+  --secondaryButtonHoverBorder: #055C4B;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: #DBE6FF;
+  --alternateButtonBorder: #3A6FE9;
+  --alternateButtonText: #184BC3;
+  --alternateButtonHoverBg: #EBF1FF;
+  --alternateButtonHoverBorder: #3A6FE9;
+  --alternateButtonHoverText: #184BC3;
+  --tagBg: rgba(128, 166, 255, 0.42);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(128, 166, 255, 0.77);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(141, 221, 205, 0.5) 8%, rgba(49, 204, 173, 0.5) 69%, rgba(58, 111, 233, 0.6) 100%);
+  --badgeText: #062822;
+  --badgeBgInactive: linear-gradient(130deg, rgba(184, 189, 209, 0.7) 0%, rgba(141, 148, 176, 0.5) 85%);
+  --badgeTextInactive: #212536;
+  --badgeBgPrimary: linear-gradient(130deg, rgba(106, 205, 235, 0.3) 0%, rgba(102, 146, 250, 0.5) 69%, rgba(137, 89, 232, 0.6) 100%);
+  --badgeTextPrimary: #000F33;
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.9);
+  --cardBorder: #FFFFFF;
+  --cardHoverBackground: #FFFFFF;
+  --cardHoverBorder: #FFFFFF;
+  --cardFocusBackground: #FFFFFF;
+  --cardFocusBorder: #3A6FE9;
+  --cardHeadlineColor: #000F33;
+  --cardHeadlineLinkColor: #2D60D7;
+  --cardCopyColor: rgba(0, 15, 51, 0.75);
+  --cardLinkColor: #2D60D7;
+  --cardInnerBorder: rgba(0, 15, 51, 0.13);
+  --cardTagBg: #DBE6FF;
+  --cardTagText: #184BC3;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #184BC3;
+  /** Drawers **/
+  --drawerBackground: rgba(255, 255, 255, 0.3);
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.12), 0px 6px 16px rgba(0, 0, 0, 0.1);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.08), 0px 6px 20px rgba(0, 0, 0, 0.14);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.08), 0px 15px 28px rgba(0, 0, 0, 0.18);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(199, 216, 255, 0.5);
+  --gradientBase: #C7D8FF;
+  --gradientStart: rgba(199, 216, 255, 0);
+  --gradientMid: rgba(199, 216, 255, 0);
+  --gradientEnd: #C7D8FF;
+  --gradientFlat: #C7D8FF;
+  background: var(--backgroundColor);
+}
+body .supportive,
+body .Supportive {
+  /** Main colors **/
+  --backgroundColor: #F8F7F5;
+  --backgroundTransparent: transparent;
+  --headlineColor: #000F33;
+  --headlineLinkColor: #2D60D7;
+  --copyColor: rgba(0, 15, 51, 0.75);
+  --linkColor: #2D60D7;
+  --disabled: rgba(0, 15, 51, 0.6);
+  --error: #CE1723;
+  --border1: rgba(0, 15, 51, 0.07);
+  --border2: rgba(0, 15, 51, 0.13);
+  --border3: rgba(0, 15, 51, 0.18);
+  --accentColor: #3A6FE9;
+  --accentBorder: #6692FA;
+  --accentIcon: #8959E8;
+  --accentIconBg: rgba(187, 153, 255, 0.25);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.6);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: rgba(0, 15, 51, 0.46);
+  --inputError: #CE1723;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #184BC3;
+  --primaryButtonHoverBorder: #184BC3;
+  --primaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonBg: #05705A;
+  --secondaryButtonBorder: #05705A;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #055C4B;
+  --secondaryButtonHoverBorder: #055C4B;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: #DBE6FF;
+  --alternateButtonBorder: #3A6FE9;
+  --alternateButtonText: #184BC3;
+  --alternateButtonHoverBg: #C7D8FF;
+  --alternateButtonHoverBorder: #2D60D7;
+  --alternateButtonHoverText: #184BC3;
+  --tagBg: rgba(0, 15, 51, 0.1);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(0, 15, 51, 0.57);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(213, 246, 239, 0.7) 8%, rgba(141, 221, 205, 0.7) 69%, rgba(128, 166, 255, 0.7) 100%);
+  --badgeText: #062822;
+  --badgeBgInactive: linear-gradient(130deg, rgba(229, 231, 240, 0.7) 0%, rgba(184, 189, 209, 0.7) 85%);
+  --badgeTextInactive: #212536;
+  --badgeBgPrimary: linear-gradient(130deg, rgba(216, 245, 253, 0.7) 0%, rgba(158, 187, 255, 0.7) 69%, rgba(187, 153, 255, 0.7) 100%);
+  --badgeTextPrimary: #000F33;
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.9);
+  --cardBorder: #FFFFFF;
+  --cardHoverBackground: #FFFFFF;
+  --cardHoverBorder: #FFFFFF;
+  --cardFocusBackground: #FFFFFF;
+  --cardFocusBorder: #3A6FE9;
+  --cardHeadlineColor: #000F33;
+  --cardHeadlineLinkColor: #2D60D7;
+  --cardCopyColor: rgba(0, 15, 51, 0.75);
+  --cardLinkColor: #2D60D7;
+  --cardInnerBorder: var(--border2);
+  --cardTagBg: #DBE6FF;
+  --cardTagText: #184BC3;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #184BC3;
+  /** Drawers **/
+  --drawerBackground: #FFFFFF;
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.12), 0px 6px 16px rgba(0, 0, 0, 0.1);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.08), 0px 6px 20px rgba(0, 0, 0, 0.14);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.08), 0px 15px 28px rgba(0, 0, 0, 0.18);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(248, 247, 245, 0.5);
+  --gradientBase: #F8F7F5;
+  --gradientStart: rgba(248, 247, 245, 0);
+  --gradientMid: rgba(248, 247, 245, 0);
+  --gradientEnd: #F8F7F5;
+  --gradientFlat: #F8F7F5;
+  background: var(--backgroundColor);
+}
+body .innovative,
+body .Innovative {
+  /** Main colors **/
+  --backgroundColor: #031C59;
+  --backgroundTransparent: transparent;
+  --headlineColor: #FFFFFF;
+  --headlineLinkColor: #FFFFFF;
+  --copyColor: rgba(255, 255, 255, 0.8);
+  --linkColor: #FFFFFF;
+  --disabled: rgba(255, 255, 255, 0.64);
+  --error: #F28D93;
+  --border1: rgba(255, 255, 255, 0.08);
+  --border2: rgba(255, 255, 255, 0.15);
+  --border3: rgba(255, 255, 255, 0.2);
+  --accentColor: #3A6FE9;
+  --accentBorder: #6692FA;
+  --accentIcon: #A87EFB;
+  --accentIconBg: rgba(187, 153, 255, 0.23);
+  /** Form inputs **/
+  --inputTextColor: #FFFFFF;
+  --inputPlaceholder: rgba(255, 255, 255, 0.64);
+  --inputBackground: rgba(0, 15, 51, 0.6);
+  --inputBorderColor: rgba(255, 255, 255, 0.36);
+  --inputError: #ED666F;
+  /** Buttons and tags **/
+  --primaryButtonBg: #3A6FE9;
+  --primaryButtonBorder: #3A6FE9;
+  --primaryButtonText: #FFFFFF;
+  --primaryButtonHoverBg: #184BC3;
+  --primaryButtonHoverBorder: #3A6FE9;
+  --primaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonBg: #10826A;
+  --secondaryButtonBorder: #10826A;
+  --secondaryButtonText: #FFFFFF;
+  --secondaryButtonHoverBg: #055C4B;
+  --secondaryButtonHoverBorder: #10826A;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: rgba(255, 255, 255, 0.87);
+  --alternateButtonBorder: #184BC3;
+  --alternateButtonText: #184BC3;
+  --alternateButtonHoverBg: #FFFFFF;
+  --alternateButtonHoverBorder: #2D60D7;
+  --alternateButtonHoverText: #2D60D7;
+  --tagBg: rgba(255, 255, 255, 0.11);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(255, 255, 255, 0.16);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(31, 184, 153, 0.63) 33%, rgba(24, 75, 195, 0.63) 100%);
+  --badgeText: rgba(255, 255, 255, 0.95);
+  --badgeBgInactive: linear-gradient(130deg, rgba(95, 103, 134, 0.7) 0%, rgba(13, 52, 145, 0.7) 100%);
+  --badgeTextInactive: rgba(255, 255, 255, 0.9);
+  --badgeBgPrimary: linear-gradient(130deg, rgba(21, 167, 212, 0.73) 0%, rgba(45, 96, 215, 0.73) 69%, rgba(68, 15, 174, 0.73) 100%);
+  --badgeTextPrimary: rgba(255, 255, 255, 0.95);
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.9);
+  --cardBorder: #FFFFFF;
+  --cardHoverBackground:#FFFFFF;
+  --cardHoverBorder: #FFFFFF;
+  --cardFocusBackground: #FFFFFF;
+  --cardFocusBorder: #6692FA;
+  --cardHeadlineColor: #000F33;
+  --cardHeadlineLinkColor: #2D60D7;
+  --cardCopyColor: rgba(0, 15, 51, 0.75);
+  --cardLinkColor: #2D60D7;
+  --cardInnerBorder: rgba(0, 15, 51, 0.13);
+  --cardTagBg: #B8CDFF;
+  --cardTagText: #184BC3;
+  --cardTagHoverBg: #9EBBFF;
+  --cardTagHoverText: #0D3491;
+  /** Drawers **/
+  --drawerBackground: rgba(255, 255, 255, 0.08);
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.2), 0px 6px 16px rgba(0, 0, 0, 0.24);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.2), 0px 6px 20px rgba(0, 0, 0, 0.32);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.32), 0px 15px 28px rgba(0, 0, 0, 0.48);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(3, 28, 89, 0.5);
+  --gradientBase: #031C59;
+  --gradientStart: rgba(3, 28, 89, 0);
+  --gradientMid: rgba(3, 28, 89, 0);
+  --gradientEnd: #031C59;
+  --gradientFlat: #031C59;
+  background: var(--backgroundColor);
+}
+body {
+  --pageBodyBackground: #FFFFFF;
+  background: var(--pageBodyBackground);
+  --footerLogoColor: #031C59;
+  /* Variables that currently don't change per scheme/variation */
+  --transparent: transparent;
+  --dialogBackground: #000F33;
+  --dialogCopy: #FFFFFF;
+  /* ************************************ */
+  /* ************************************ */
+  --headerOverlayHeadlineColor: rgba(0, 15, 51, 0.6);
+  --headerOverlayBorder2: rgba(0, 15, 51, 0.13);
+  --headerOverlayBackgroundColor: #FFFFFF;
+  --headerOverlayShadow: 0 30px 50px 0 rgba(0, 0, 0, 0.3);
+  --headerOverlayLinkColor: #000F33;
+  --headerOverlayCopyColor: rgba(0, 15, 51, 0.75);
+  --headerOverlayCTAColor: #2D60D7;
+  --headerOverlayLinkBackground: #FFFFFF;
+  --headerOverlayLinkBorder: #FFFFFF;
+  --headerOverlayLinkShadow: none;
+  --headerOverlayLinkHoverColor: #184BC3;
+  --headerOverlayLinkHoverBackground: #DBE6FF;
+  --headerOverlayLinkHoverBorder: #DBE6FF;
+  --headerOverlayLinkHoverShadow: none;
+}
+
+body.scheme-dark {
+  /* ************************************ */
+  /* ************************************ */
+  /** Main colors **/
+  --backgroundColor: transparent;
+  --backgroundTransparent: transparent;
+  --headlineColor: #FFFFFF;
+  --headlineLinkColor: #6692FA;
+  --copyColor: rgba(255, 255, 255, 0.8);
+  --linkColor: #6692FA;
+  --disabled: rgba(255, 255, 255, 0.6);
+  --error: #ED666F;
+  --border1: rgba(255, 255, 255, 0.08);
+  --border2: rgba(255, 255, 255, 0.15);
+  --border3: rgba(255, 255, 255, 0.2);
+  --accentColor: #6692FA;
+  --accentBorder: #6692FA;
+  --accentIcon: #A87EFB;
+  --accentIconBg: rgba(187, 153, 255, 0.28);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.6);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: #F5F6FA;
+  --inputError: #AB0D17;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #3A6FE9;
+  --primaryButtonHoverBorder: #3A6FE9;
+  --primaryButtonHoverText: #FFFFFF;
+  --secondaryButtonBg: #05705A;
+  --secondaryButtonBorder: #05705A;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #10826A;
+  --secondaryButtonHoverBorder: #10826A;
+  --secondaryButtonHoverText: #FFFFFF;
+  --alternateButtonBg: rgba(17, 19, 29, 0.2);
+  --alternateButtonBorder: rgba(255, 255, 255, 0.9);
+  --alternateButtonText: rgba(255, 255, 255, 0.95);
+  --alternateButtonHoverBg: rgba(255, 255, 255, 0.11);
+  --alternateButtonHoverBorder: #FFFFFF;
+  --alternateButtonHoverText: #FFFFFF;
+  --tagBg: rgba(54, 60, 84, 0.6);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(54, 60, 84, 0.9);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(16, 130, 106, 0.77) 12%, rgba(13, 52, 145, 0.77) 100%);
+  --badgeText: rgba(255, 255, 255, 0.95);
+  --badgeBgInactive: linear-gradient(130deg, rgba(76, 84, 112, 0.7) 0%, rgba(33, 37, 54, 0) 85%);
+  --badgeTextInactive: rgba(255, 255, 255, 0.9);
+  --badgeBgPrimary: linear-gradient(130deg, rgba(0, 128, 166, 0.9) 0%, rgba(13, 52, 145, 0.9) 69%, rgba(38, 2, 110, 0.9) 100%);
+  --badgeTextPrimary: rgba(255, 255, 255, 0.95);
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.06);
+  --cardBorder: rgba(255, 255, 255, 0.12);
+  --cardHoverBackground: rgba(255, 255, 255, 0.12);
+  --cardHoverBorder: rgba(255, 255, 255, 0.12);
+  --cardFocusBackground: rgba(255, 255, 255, 0.12);
+  --cardFocusBorder: #6692FA;
+  --cardHeadlineColor: #FFFFFF;
+  --cardHeadlineLinkColor: #80A6FF;
+  --cardCopyColor: rgba(255, 255, 255, 0.8);
+  --cardLinkColor: #80A6FF;
+  --cardInnerBorder: rgba(255, 255, 255, 0.15);
+  --cardTagBg: #9EBBFF;
+  --cardTagText: #0D3491;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #0D3491;
+  /** Drawers **/
+  --drawerBackground: rgba(255, 255, 255, 0.08);
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.2), 0px 6px 16px rgba(0, 0, 0, 0.32);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.2), 0px 6px 20px rgba(0, 0, 0, 0.48);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.32), 0px 15px 28px rgba(0, 0, 0, 0.64);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(17, 19, 29, 0.5);
+  --gradientBase: #11131D;
+  --gradientStart: rgba(17, 19, 29, 0);
+  --gradientMid: rgba(17, 19, 29, 0);
+  --gradientEnd: #11131D;
+  --gradientFlat: #11131D;
+}
+body.scheme-dark .light,
+body.scheme-dark .Light,
+body.scheme-dark .white,
+body.scheme-dark .White {
+  /** Main colors **/
+  --backgroundColor: #FFFFFF;
+  --backgroundTransparent: transparent;
+  --headlineColor: #000F33;
+  --headlineLinkColor: #2D60D7;
+  --copyColor: rgba(0, 15, 51, 0.75);
+  --linkColor: #2D60D7;
+  --disabled: rgba(0, 15, 51, 0.6);
+  --error: #CE1723;
+  --border1: rgba(0, 15, 51, 0.07);
+  --border2: rgba(0, 15, 51, 0.13);
+  --border3: rgba(0, 15, 51, 0.18);
+  --accentColor: #3A6FE9;
+  --accentBorder: #6692FA;
+  --accentIcon: #8959E8;
+  --accentIconBg: rgba(187, 153, 255, 0.25);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.6);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: rgba(0, 15, 51, 0.46);
+  --inputError: #CE1723;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #184BC3;
+  --primaryButtonHoverBorder: #184BC3;
+  --primaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonBg: #05705A;
+  --secondaryButtonBorder: #05705A;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #055C4B;
+  --secondaryButtonHoverBorder: #055C4B;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: #EBF1FF;
+  --alternateButtonBorder: #3A6FE9;
+  --alternateButtonText: #2D60D7;
+  --alternateButtonHoverBg: #C7D8FF;
+  --alternateButtonHoverBorder: #2D60D7;
+  --alternateButtonHoverText: #184BC3;
+  --tagBg: #E5E7F0;
+  --tagText: var(--copyColor);
+  --tagHoverBg: #D0D3E2;
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(233, 252, 248, 0.7) 8%, rgba(141, 221, 205, 0.7) 69%, rgba(128, 166, 255, 0.7) 100%);
+  --badgeText: #062822;
+  --badgeBgInactive: linear-gradient(130deg, rgba(238, 240, 246, 0.7) 0%, rgba(184, 189, 209, 0.7) 85%);
+  --badgeTextInactive: #212536;
+  --badgeBgPrimary: linear-gradient(130deg, rgba(235, 250, 255, 0.7) 0%, rgba(158, 187, 255, 0.7) 69%, rgba(187, 153, 255, 0.7) 100%);
+  --badgeTextPrimary: #000F33;
+  /** Cards **/
+  --cardBackground: rgba(245, 246, 250, 0.4);
+  --cardBorder: rgba(245, 246, 250, 0.4);
+  --cardHoverBackground: rgba(245, 246, 250, 0.4);
+  --cardHoverBorder: rgba(245, 246, 250, 0.4);
+  --cardFocusBackground: #FFFFFF;
+  --cardFocusBorder: #3A6FE9;
+  --cardHeadlineColor: #000F33;
+  --cardHeadlineLinkColor: #2D60D7;
+  --cardCopyColor: rgba(0, 15, 51, 0.75);
+  --cardLinkColor: #2D60D7;
+  --cardInnerBorder: var(--border2);
+  --cardTagBg: #DBE6FF;
+  --cardTagText: #184BC3;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #184BC3;
+  /** Drawers **/
+  --drawerBackground: #F5F6FA;
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.12), 0px 6px 16px rgba(0, 0, 0, 0.1);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.08), 0px 6px 20px rgba(0, 0, 0, 0.14);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.08), 0px 15px 28px rgba(0, 0, 0, 0.18);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(255, 255, 255, 0.5);
+  --gradientBase: #FFFFFF;
+  --gradientStart: rgba(255, 255, 255, 0);
+  --gradientMid: rgba(255, 255, 255, 0);
+  --gradientEnd: #FFFFFF;
+  --gradientFlat: #FFFFFF;
+  background: var(--backgroundColor);
+}
+body.scheme-dark .gray,
+body.scheme-dark .Gray {
+  /** Main colors **/
+  --backgroundColor: #212536;
+  --backgroundTransparent: transparent;
+  --headlineColor: #FFFFFF;
+  --headlineLinkColor: #FFFFFF;
+  --copyColor: rgba(255, 255, 255, 0.8);
+  --linkColor: #FFFFFF;
+  --disabled: rgba(255, 255, 255, 0.64);
+  --error: #F28D93;
+  --border1: rgba(255, 255, 255, 0.08);
+  --border2: rgba(255, 255, 255, 0.15);
+  --border3: rgba(255, 255, 255, 0.2);
+  --accentColor: #3A6FE9;
+  --accentBorder: #6692FA;
+  --accentIcon: #A87EFB;
+  --accentIconBg: rgba(187, 153, 255, 0.23);
+  /** Form inputs **/
+  --inputTextColor: #FFFFFF;
+  --inputPlaceholder: rgba(255, 255, 255, 0.64);
+  --inputBackground: rgba(17, 19, 29, 0.8);
+  --inputBorderColor: rgba(255, 255, 255, 0.36);
+  --inputError: #ED666F;
+  /** Buttons and tags **/
+  --primaryButtonBg: #3A6FE9;
+  --primaryButtonBorder: #3A6FE9;
+  --primaryButtonText: #FFFFFF;
+  --primaryButtonHoverBg: #184BC3;
+  --primaryButtonHoverBorder: #3A6FE9;
+  --primaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonBg: #10826A;
+  --secondaryButtonBorder: #10826A;
+  --secondaryButtonText: #FFFFFF;
+  --secondaryButtonHoverBg: #055C4B;
+  --secondaryButtonHoverBorder: #10826A;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: rgba(255, 255, 255, 0.87);
+  --alternateButtonBorder: #184BC3;
+  --alternateButtonText: #184BC3;
+  --alternateButtonHoverBg: #FFFFFF;
+  --alternateButtonHoverBorder: #2D60D7;
+  --alternateButtonHoverText: #2D60D7;
+  --tagBg: rgba(255, 255, 255, 0.11);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(255, 255, 255, 0.16);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(31, 184, 153, 0.6) 12%, rgba(24, 75, 195, 0.6) 100%);
+  --badgeText: rgba(255, 255, 255, 0.9);
+  --badgeBgInactive: linear-gradient(130deg, rgba(95, 103, 134, 0.7) 0%, rgba(13, 52, 145, 0.7) 100%);
+  --badgeTextInactive: rgba(255, 255, 255, 0.9);
+  --badgeBgPrimary: linear-gradient(130deg, rgba(21, 167, 212, 0.3) 0%, rgba(45, 96, 215, 0.3) 69%, rgba(68, 15, 174, 0.3) 100%);
+  --badgeTextPrimary: rgba(255, 255, 255, 0.9);
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.9);
+  --cardBorder: #FFFFFF;
+  --cardHoverBackground: #FFFFFF;
+  --cardHoverBorder: #FFFFFF;
+  --cardFocusBackground: #FFFFFF;
+  --cardFocusBorder: #6692FA;
+  --cardHeadlineColor: #000F33;
+  --cardHeadlineLinkColor: #2D60D7;
+  --cardCopyColor: rgba(0, 15, 51, 0.75);
+  --cardLinkColor: #2D60D7;
+  --cardInnerBorder: rgba(0, 15, 51, 0.13);
+  --cardTagBg: #B8CDFF;
+  --cardTagText: #184BC3;
+  --cardTagHoverBg: #9EBBFF;
+  --cardTagHoverText: #0D3491;
+  /** Drawers **/
+  --drawerBackground: rgba(255, 255, 255, 0.08);
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.2), 0px 6px 16px rgba(0, 0, 0, 0.24);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.2), 0px 6px 20px rgba(0, 0, 0, 0.32);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.32), 0px 15px 28px rgba(0, 0, 0, 0.48);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(33, 37, 54, 0.5);
+  --gradientBase: #212536;
+  --gradientStart: rgba(33, 37, 54, 0);
+  --gradientMid: rgba(33, 37, 54, 0);
+  --gradientEnd: #212536;
+  --gradientFlat: #212536;
+  background: var(--backgroundColor);
+}
+body.scheme-dark .dark,
+body.scheme-dark .Dark {
+  /** Main colors **/
+  --backgroundColor: #11131D;
+  --backgroundTransparent: transparent;
+  --headlineColor: #FFFFFF;
+  --headlineLinkColor: #6692FA;
+  --copyColor: rgba(255, 255, 255, 0.8);
+  --linkColor: #6692FA;
+  --disabled: rgba(255, 255, 255, 0.6);
+  --error: #ED666F;
+  --border1: rgba(255, 255, 255, 0.08);
+  --border2: rgba(255, 255, 255, 0.15);
+  --border3: rgba(255, 255, 255, 0.2);
+  --accentColor: #6692FA;
+  --accentBorder: #6692FA;
+  --accentIcon: #A87EFB;
+  --accentIconBg: rgba(187, 153, 255, 0.28);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.6);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: #F5F6FA;
+  --inputError: #AB0D17;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #3A6FE9;
+  --primaryButtonHoverBorder: #3A6FE9;
+  --primaryButtonHoverText: #FFFFFF;
+  --secondaryButtonBg: #05705A;
+  --secondaryButtonBorder: #05705A;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #10826A;
+  --secondaryButtonHoverBorder: #10826A;
+  --secondaryButtonHoverText: #FFFFFF;
+  --alternateButtonBg: rgba(17, 19, 29, 0.2);
+  --alternateButtonBorder: rgba(255, 255, 255, 0.9);
+  --alternateButtonText: rgba(255, 255, 255, 0.95);
+  --alternateButtonHoverBg: rgba(255, 255, 255, 0.11);
+  --alternateButtonHoverBorder: #FFFFFF;
+  --alternateButtonHoverText: #FFFFFF;
+  --tagBg: rgba(54, 60, 84, 0.6);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(54, 60, 84, 0.9);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(16, 130, 106, 0.77) 12%, rgba(13, 52, 145, 0.77) 100%);
+  --badgeText: rgba(255, 255, 255, 0.95);
+  --badgeBgInactive: linear-gradient(130deg, rgba(76, 84, 112, 0.7) 0%, rgba(33, 37, 54, 0) 85%);
+  --badgeTextInactive: rgba(255, 255, 255, 0.9);
+  --badgeBgPrimary: linear-gradient(130deg, rgba(0, 128, 166, 0.9) 0%, rgba(13, 52, 145, 0.9) 69%, rgba(38, 2, 110, 0.9) 100%);
+  --badgeTextPrimary: rgba(255, 255, 255, 0.95);
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.06);
+  --cardBorder: rgba(255, 255, 255, 0.12);
+  --cardHoverBackground: rgba(255, 255, 255, 0.12);
+  --cardHoverBorder: rgba(255, 255, 255, 0.12);
+  --cardFocusBackground: rgba(255, 255, 255, 0.12);
+  --cardFocusBorder: #6692FA;
+  --cardHeadlineColor: #FFFFFF;
+  --cardHeadlineLinkColor: #80A6FF;
+  --cardCopyColor: rgba(255, 255, 255, 0.8);
+  --cardLinkColor: #80A6FF;
+  --cardInnerBorder: rgba(255, 255, 255, 0.15);
+  --cardTagBg: #9EBBFF;
+  --cardTagText: #0D3491;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #0D3491;
+  /** Drawers **/
+  --drawerBackground: rgba(255, 255, 255, 0.08);
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.2), 0px 6px 16px rgba(0, 0, 0, 0.32);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.2), 0px 6px 20px rgba(0, 0, 0, 0.48);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.32), 0px 15px 28px rgba(0, 0, 0, 0.64);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(17, 19, 29, 0.5);
+  --gradientBase: #11131D;
+  --gradientStart: rgba(17, 19, 29, 0);
+  --gradientMid: rgba(17, 19, 29, 0);
+  --gradientEnd: #11131D;
+  --gradientFlat: #11131D;
+  background: var(--backgroundColor);
+}
+body.scheme-dark {
+  /* ************************************ */
+  /* ************************************ */
+}
+body.scheme-dark .honest,
+body.scheme-dark .Honest {
+  /** Main colors **/
+  --backgroundColor: #C7D8FF;
+  --backgroundTransparent: transparent;
+  --headlineColor: #000F33;
+  --headlineLinkColor: #184BC3;
+  --copyColor: rgba(0, 15, 51, 0.75);
+  --linkColor: #184BC3;
+  --disabled: rgba(0, 15, 51, 0.61);
+  --error: #AB0D17;
+  --border1: rgba(45, 96, 215, 0.18);
+  --border2: rgba(45, 96, 215, 0.25);
+  --border3: rgba(45, 96, 215, 0.42);
+  --accentColor: #2D60D7;
+  --accentBorder: #3A6FE9;
+  --accentIcon: #7847DC;
+  --accentIconBg: rgba(187, 153, 255, 0.34);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.61);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: rgba(0, 15, 51, 0.48);
+  --inputError: #AB0D17;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #184BC3;
+  --primaryButtonHoverBorder: #184BC3;
+  --primaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonBg: #05705A;
+  --secondaryButtonBorder: #05705A;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #055C4B;
+  --secondaryButtonHoverBorder: #055C4B;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: #DBE6FF;
+  --alternateButtonBorder: #3A6FE9;
+  --alternateButtonText: #184BC3;
+  --alternateButtonHoverBg: #EBF1FF;
+  --alternateButtonHoverBorder: #3A6FE9;
+  --alternateButtonHoverText: #184BC3;
+  --tagBg: rgba(128, 166, 255, 0.42);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(128, 166, 255, 0.77);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(141, 221, 205, 0.5) 8%, rgba(49, 204, 173, 0.5) 69%, rgba(58, 111, 233, 0.6) 100%);
+  --badgeText: #062822;
+  --badgeBgInactive: linear-gradient(130deg, rgba(184, 189, 209, 0.7) 0%, rgba(141, 148, 176, 0.5) 85%);
+  --badgeTextInactive: #212536;
+  --badgeBgPrimary: linear-gradient(130deg, rgba(106, 205, 235, 0.3) 0%, rgba(102, 146, 250, 0.5) 69%, rgba(137, 89, 232, 0.6) 100%);
+  --badgeTextPrimary: #000F33;
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.9);
+  --cardBorder: #FFFFFF;
+  --cardHoverBackground: #FFFFFF;
+  --cardHoverBorder: #FFFFFF;
+  --cardFocusBackground: #FFFFFF;
+  --cardFocusBorder: #3A6FE9;
+  --cardHeadlineColor: #000F33;
+  --cardHeadlineLinkColor: #2D60D7;
+  --cardCopyColor: rgba(0, 15, 51, 0.75);
+  --cardLinkColor: #2D60D7;
+  --cardInnerBorder: rgba(0, 15, 51, 0.13);
+  --cardTagBg: #DBE6FF;
+  --cardTagText: #184BC3;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #184BC3;
+  /** Drawers **/
+  --drawerBackground: rgba(255, 255, 255, 0.3);
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.12), 0px 6px 16px rgba(0, 0, 0, 0.1);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.08), 0px 6px 20px rgba(0, 0, 0, 0.14);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.08), 0px 15px 28px rgba(0, 0, 0, 0.18);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(199, 216, 255, 0.5);
+  --gradientBase: #C7D8FF;
+  --gradientStart: rgba(199, 216, 255, 0);
+  --gradientMid: rgba(199, 216, 255, 0);
+  --gradientEnd: #C7D8FF;
+  --gradientFlat: #C7D8FF;
+  background: var(--backgroundColor);
+}
+body.scheme-dark .supportive,
+body.scheme-dark .Supportive {
+  /** Main colors **/
+  --backgroundColor: #000F33;
+  --backgroundTransparent: transparent;
+  --headlineColor: #FFFFFF;
+  --headlineLinkColor: #6692FA;
+  --copyColor: rgba(255, 255, 255, 0.8);
+  --linkColor: #6692FA;
+  --disabled: rgba(255, 255, 255, 0.6);
+  --error: #ED666F;
+  --border1: rgba(255, 255, 255, 0.08);
+  --border2: rgba(255, 255, 255, 0.15);
+  --border3: rgba(255, 255, 255, 0.2);
+  --accentColor: #6692FA;
+  --accentBorder: #6692FA;
+  --accentIcon: #A87EFB;
+  --accentIconBg: rgba(187, 153, 255, 0.23);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.6);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: #A6ACC4;
+  --inputError: #AB0D17;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #3A6FE9;
+  --primaryButtonHoverBorder: #3A6FE9;
+  --primaryButtonHoverText: #FFFFFF;
+  --secondaryButtonBg: #05705A;
+  --secondaryButtonBorder: #05705A;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #10826A;
+  --secondaryButtonHoverBorder: #10826A;
+  --secondaryButtonHoverText: #FFFFFF;
+  --alternateButtonBg: rgba(0, 15, 51, 0.2);
+  --alternateButtonBorder: rgba(255, 255, 255, 0.9);
+  --alternateButtonText: rgba(255, 255, 255, 0.95);
+  --alternateButtonHoverBg: rgba(255, 255, 255, 0.11);
+  --alternateButtonHoverBorder: #FFFFFF;
+  --alternateButtonHoverText: #FFFFFF;
+  --tagBg: rgba(54, 60, 84, 0.6);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(54, 60, 84, 0.9);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(16, 130, 106, 0.77) 12%, rgba(13, 52, 145, 0.77) 100%);
+  --badgeText: rgba(255, 255, 255, 0.95);
+  --badgeBgInactive: linear-gradient(130deg, rgba(76, 84, 112, 0.7) 0%, rgba(33, 37, 54, 0) 85%);
+  --badgeTextInactive: rgba(255, 255, 255, 0.9);
+  --badgeBgPrimary: linear-gradient(130deg, rgba(0, 128, 166, 0.9) 0%, rgba(13, 52, 145, 0.9) 69%, rgba(38, 2, 110, 0.9) 100%);
+  --badgeTextPrimary: rgba(255, 255, 255, 0.95);
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.06);
+  --cardBorder: rgba(255, 255, 255, 0.12);
+  --cardHoverBackground: rgba(255, 255, 255, 0.12);
+  --cardHoverBorder: rgba(255, 255, 255, 0.12);
+  --cardFocusBackground: rgba(255, 255, 255, 0.12);
+  --cardFocusBorder: #6692FA;
+  --cardHeadlineColor: #FFFFFF;
+  --cardHeadlineLinkColor: #80A6FF;
+  --cardCopyColor: rgba(255, 255, 255, 0.8);
+  --cardLinkColor: #80A6FF;
+  --cardInnerBorder: rgba(255, 255, 255, 0.15);
+  --cardTagBg: #9EBBFF;
+  --cardTagText: #0D3491;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #0D3491;
+  /** Drawers **/
+  --drawerBackground: rgba(255, 255, 255, 0.08);
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.2), 0px 6px 16px rgba(0, 0, 0, 0.32);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.2), 0px 6px 20px rgba(0, 0, 0, 0.48);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.32), 0px 15px 28px rgba(0, 0, 0, 0.64);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(0, 15, 51, 0.5);
+  --gradientBase: #000F33;
+  --gradientStart: rgba(0, 15, 51, 0);
+  --gradientMid: rgba(0, 15, 51, 0);
+  --gradientEnd: #000F33;
+  --gradientFlat: #000F33;
+  background: var(--backgroundColor);
+}
+body.scheme-dark .innovative,
+body.scheme-dark .Innovative {
+  /** Main colors **/
+  --backgroundColor: #031C59;
+  --backgroundTransparent: transparent;
+  --headlineColor: #FFFFFF;
+  --headlineLinkColor: #FFFFFF;
+  --copyColor: rgba(255, 255, 255, 0.8);
+  --linkColor: #FFFFFF;
+  --disabled: rgba(255, 255, 255, 0.64);
+  --error: #F28D93;
+  --border1: rgba(255, 255, 255, 0.08);
+  --border2: rgba(255, 255, 255, 0.15);
+  --border3: rgba(255, 255, 255, 0.2);
+  --accentColor: #3A6FE9;
+  --accentBorder: #6692FA;
+  --accentIcon: #A87EFB;
+  --accentIconBg: rgba(187, 153, 255, 0.23);
+  /** Form inputs **/
+  --inputTextColor: #FFFFFF;
+  --inputPlaceholder: rgba(255, 255, 255, 0.64);
+  --inputBackground: rgba(0, 15, 51, 0.6);
+  --inputBorderColor: rgba(255, 255, 255, 0.36);
+  --inputError: #ED666F;
+  /** Buttons and tags **/
+  --primaryButtonBg: #3A6FE9;
+  --primaryButtonBorder: #3A6FE9;
+  --primaryButtonText: #FFFFFF;
+  --primaryButtonHoverBg: #184BC3;
+  --primaryButtonHoverBorder: #3A6FE9;
+  --primaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonBg: #10826A;
+  --secondaryButtonBorder: #10826A;
+  --secondaryButtonText: #FFFFFF;
+  --secondaryButtonHoverBg: #055C4B;
+  --secondaryButtonHoverBorder: #10826A;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: rgba(255, 255, 255, 0.87);
+  --alternateButtonBorder: #184BC3;
+  --alternateButtonText: #184BC3;
+  --alternateButtonHoverBg: #FFFFFF;
+  --alternateButtonHoverBorder: #2D60D7;
+  --alternateButtonHoverText: #2D60D7;
+  --tagBg: rgba(255, 255, 255, 0.11);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(255, 255, 255, 0.16);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(31, 184, 153, 0.63) 33%, rgba(24, 75, 195, 0.63) 100%);
+  --badgeText: rgba(255, 255, 255, 0.95);
+  --badgeBgInactive: linear-gradient(130deg, rgba(95, 103, 134, 0.7) 0%, rgba(13, 52, 145, 0.7) 100%);
+  --badgeTextInactive: rgba(255, 255, 255, 0.9);
+  --badgeBgPrimary: linear-gradient(130deg, rgba(21, 167, 212, 0.73) 0%, rgba(45, 96, 215, 0.73) 69%, rgba(68, 15, 174, 0.73) 100%);
+  --badgeTextPrimary: rgba(255, 255, 255, 0.95);
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.9);
+  --cardBorder: #FFFFFF;
+  --cardHoverBackground:#FFFFFF;
+  --cardHoverBorder: #FFFFFF;
+  --cardFocusBackground: #FFFFFF;
+  --cardFocusBorder: #6692FA;
+  --cardHeadlineColor: #000F33;
+  --cardHeadlineLinkColor: #2D60D7;
+  --cardCopyColor: rgba(0, 15, 51, 0.75);
+  --cardLinkColor: #2D60D7;
+  --cardInnerBorder: rgba(0, 15, 51, 0.13);
+  --cardTagBg: #B8CDFF;
+  --cardTagText: #184BC3;
+  --cardTagHoverBg: #9EBBFF;
+  --cardTagHoverText: #0D3491;
+  /** Drawers **/
+  --drawerBackground: rgba(255, 255, 255, 0.08);
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.2), 0px 6px 16px rgba(0, 0, 0, 0.24);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.2), 0px 6px 20px rgba(0, 0, 0, 0.32);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.32), 0px 15px 28px rgba(0, 0, 0, 0.48);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(3, 28, 89, 0.5);
+  --gradientBase: #031C59;
+  --gradientStart: rgba(3, 28, 89, 0);
+  --gradientMid: rgba(3, 28, 89, 0);
+  --gradientEnd: #031C59;
+  --gradientFlat: #031C59;
+  background: var(--backgroundColor);
+}
+body.scheme-dark {
+  /* ************************************ */
+  /* ************************************ */
+  --pageBodyBackground: #11131D;
+  --footerLogoColor: #FFFFFF;
+}
+
+:root body.scheme-engage {
+  /* ************************************ */
+  /* ************************************ */
+  /** Main colors **/
+  --backgroundColor: transparent;
+  --backgroundTransparent: transparent;
+  --headlineColor: #FFFFFF;
+  --headlineLinkColor: #6692FA;
+  --copyColor: rgba(255, 255, 255, 0.8);
+  --linkColor: #6692FA;
+  --disabled: rgba(255, 255, 255, 0.6);
+  --error: #ED666F;
+  --border1: rgba(255, 255, 255, 0.08);
+  --border2: rgba(255, 255, 255, 0.15);
+  --border3: rgba(255, 255, 255, 0.2);
+  --accentColor: #DF2A36;
+  --accentBorder: #ED666F;
+  --accentIcon: #A87EFB;
+  --accentIconBg: rgba(187, 153, 255, 0.28);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.6);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: #A6ACC4;
+  --inputError: #AB0D17;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #3A6FE9;
+  --primaryButtonHoverBorder: #3A6FE9;
+  --primaryButtonHoverText: #FFFFFF;
+  --secondaryButtonBg: #B12F70;
+  --secondaryButtonBorder: #C14E87;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #A12161;
+  --secondaryButtonHoverBorder: #C14E87;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: rgba(255, 255, 255, 0.87);
+  --alternateButtonBorder: #A12161;
+  --alternateButtonText: #A12161;
+  --alternateButtonHoverBg: #FFFFFF;
+  --alternateButtonHoverBorder: #B12F70;
+  --alternateButtonHoverText: #B12F70;
+  --tagBg: rgba(54, 60, 84, 0.6);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(54, 60, 84, 0.9);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(58, 111, 233, 0.7) 0%, rgba(24, 75, 195, 0.7) 66%, rgba(131, 12, 71, 0.7) 100%);
+  --badgeText: rgba(255, 255, 255, 0.95);
+  --badgeBgInactive: linear-gradient(130deg, rgba(76, 84, 112, 0.7) 0%, rgba(33, 37, 54, 0) 85%);
+  --badgeTextInactive: rgba(255, 255, 255, 0.9);
+  --badgeBgPrimary: linear-gradient(130deg, rgba(177, 47, 112, 0.9) 0%, rgba(177, 47, 112, 0.6) 85%);
+  --badgeBgPrimary: rgba(255, 255, 255, 0.95);
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.06);
+  --cardBorder: rgba(255, 255, 255, 0.12);
+  --cardHoverBackground: rgba(255, 255, 255, 0.12);
+  --cardHoverBorder: rgba(255, 255, 255, 0.12);
+  --cardFocusBackground: rgba(255, 255, 255, 0.12);
+  --cardFocusBorder: #6692FA;
+  --cardHeadlineColor: #FFFFFF;
+  --cardHeadlineLinkColor: #80A6FF;
+  --cardCopyColor: rgba(255, 255, 255, 0.8);
+  --cardLinkColor: #80A6FF;
+  --cardInnerBorder: #A12161;
+  --cardTagBg: #9EBBFF;
+  --cardTagText: #0D3491;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #0D3491;
+  /** Drawers **/
+  --drawerBackground: rgba(255, 255, 255, 0.08);
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.2), 0px 6px 16px rgba(0, 0, 0, 0.32);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.2), 0px 6px 20px rgba(0, 0, 0, 0.48);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.32), 0px 15px 28px rgba(0, 0, 0, 0.64);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(0, 15, 51, 0.5);
+  --gradientBase: #000F33;
+  --gradientStart: rgba(0, 15, 51, 0);
+  --gradientMid: rgba(0, 15, 51, 0);
+  --gradientEnd: #000F33;
+  --gradientFlat: #000F33;
+}
+:root body.scheme-engage .brick--type--ivan-event-grid .chris-box .headline {
+  --headlineColor: #FFFFFF;
+  background-color: #A12161;
+  color: var(--headlineColor);
+}
+:root body.scheme-engage .brick--type--ivan-event-grid .chris-box .headline h4, :root body.scheme-engage .brick--type--ivan-event-grid .chris-box .headline p {
+  color: var(--headlineColor);
+}
+:root body.scheme-engage .brick--type--ivan-event-grid .chris-box .content-field-item {
+  border-bottom: unset;
+}
+:root body.scheme-engage .light,
+:root body.scheme-engage .Light,
+:root body.scheme-engage .white,
+:root body.scheme-engage .White {
+  /** Main colors **/
+  --backgroundColor: #FFFFFF;
+  --backgroundTransparent: transparent;
+  --headlineColor: #000F33;
+  --headlineLinkColor: #2D60D7;
+  --copyColor: rgba(0, 15, 51, 0.75);
+  --linkColor: #2D60D7;
+  --disabled: rgba(0, 15, 51, 0.6);
+  --error: #CE1723;
+  --border1: rgba(0, 15, 51, 0.07);
+  --border2: rgba(0, 15, 51, 0.13);
+  --border3: rgba(0, 15, 51, 0.18);
+  --accentColor: #CE1723;
+  --accentBorder: #DF2A36;
+  --accentIcon: #8959E8;
+  --accentIconBg: rgba(187, 153, 255, 0.25);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.6);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: rgba(0, 15, 51, 0.46);
+  --inputError: #CE1723;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #184BC3;
+  --primaryButtonHoverBorder: #184BC3;
+  --primaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonBg: #B12F70;
+  --secondaryButtonBorder: #B12F70;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #A12161;
+  --secondaryButtonHoverBorder: #A12161;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: #EBF1FF;
+  --alternateButtonBorder: #3A6FE9;
+  --alternateButtonText: #2D60D7;
+  --alternateButtonHoverBg: #C7D8FF;
+  --alternateButtonHoverBorder: #2D60D7;
+  --alternateButtonHoverText: #184BC3;
+  --tagBg: #E5E7F0;
+  --tagText: var(--copyColor);
+  --tagHoverBg: #D0D3E2;
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(235, 250, 255, 0.7) 0%, rgba(158, 187, 255, 0.7) 69%, rgba(221, 155, 188, 0.7) 100%);
+  --badgeText: #000F33;
+  --badgeBgInactive: linear-gradient(130deg, rgba(238, 240, 246, 0.7) 0%, rgba(184, 189, 209, 0.7) 85%);
+  --badgeTextInactive: #212536;
+  --badgeBgPrimary: linear-gradient(130deg, rgba(242, 220, 232, 0.8) 33%, rgba(221, 155, 188, 0.8) 100%);
+  --badgeTextPrimary: #5C0530;
+  /** Cards **/
+  --cardBackground: rgba(245, 246, 250, 0.4);
+  --cardBorder: rgba(245, 246, 250, 0.4);
+  --cardHoverBackground: rgba(245, 246, 250, 0.4);
+  --cardHoverBorder: rgba(245, 246, 250, 0.4);
+  --cardFocusBackground: #FFFFFF;
+  --cardFocusBorder: #3A6FE9;
+  --cardHeadlineColor: #000F33;
+  --cardHeadlineLinkColor: #2D60D7;
+  --cardCopyColor: rgba(0, 15, 51, 0.75);
+  --cardLinkColor: #2D60D7;
+  --cardInnerBorder: var(--border2);
+  --cardTagBg: #DBE6FF;
+  --cardTagText: #184BC3;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #184BC3;
+  /** Drawers **/
+  --drawerBackground: #F5F6FA;
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.12), 0px 6px 16px rgba(0, 0, 0, 0.1);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.08), 0px 6px 20px rgba(0, 0, 0, 0.14);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.08), 0px 15px 28px rgba(0, 0, 0, 0.18);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(255, 255, 255, 0.5);
+  --gradientBase: #FFFFFF;
+  --gradientStart: rgba(255, 255, 255, 0);
+  --gradientMid: rgba(255, 255, 255, 0);
+  --gradientEnd: #FFFFFF;
+  --gradientFlat: #FFFFFF;
+}
+:root body.scheme-engage .gray,
+:root body.scheme-engage .Gray {
+  /** Main colors **/
+  --backgroundColor: #F5F6FA;
+  --backgroundTransparent: transparent;
+  --headlineColor: #000F33;
+  --headlineLinkColor: #2D60D7;
+  --copyColor: rgba(0, 15, 51, 0.75);
+  --linkColor: #2D60D7;
+  --disabled: rgba(0, 15, 51, 0.6);
+  --error: #CE1723;
+  --border1: rgba(0, 15, 51, 0.07);
+  --border2: rgba(0, 15, 51, 0.13);
+  --border3: rgba(0, 15, 51, 0.18);
+  --accentColor: #CE1723;
+  --accentBorder: #DF2A36;
+  --accentIcon: #8959E8;
+  --accentIconBg: rgba(187, 153, 255, 0.25);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.6);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: rgba(0, 15, 51, 0.46);
+  --inputError: #CE1723;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #184BC3;
+  --primaryButtonHoverBorder: #184BC3;
+  --primaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonBg: #B12F70;
+  --secondaryButtonBorder: #B12F70;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #A12161;
+  --secondaryButtonHoverBorder: #A12161;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: #DBE6FF;
+  --alternateButtonBorder: #3A6FE9;
+  --alternateButtonText: #184BC3;
+  --alternateButtonHoverBg: #C7D8FF;
+  --alternateButtonHoverBorder: #2D60D7;
+  --alternateButtonHoverText: #184BC3;
+  --tagBg: rgba(184, 189, 209, 0.41);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(184, 189, 209, 0.73);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(216, 245, 253, 0.75) 0%, rgba(158, 187, 255, 0.7) 69%, rgba(221, 155, 188, 0.7) 100%);
+  --badgeText: #000F33;
+  --badgeBgInactive: linear-gradient(130deg, rgba(229, 231, 240, 0.7) 0%, rgba(184, 189, 209, 0.7) 85%);
+  --badgeTextInactive: #212536;
+  --badgeBgPrimary: linear-gradient(130deg, rgba(240, 214, 227, 0.8) 33%, rgba(221, 155, 188, 0.8) 100%);
+  --badgeTextPrimary: #5C0530;
+  /** Cards **/
+  --cardBackground: rgba(245, 246, 250, 0.4);
+  --cardBorder: rgba(245, 246, 250, 0.4);
+  --cardHoverBackground: rgba(245, 246, 250, 0.4);
+  --cardHoverBorder: rgba(245, 246, 250, 0.4);
+  --cardFocusBackground: #FFFFFF;
+  --cardFocusBorder: #3A6FE9;
+  --cardHeadlineColor: #000F33;
+  --cardHeadlineLinkColor: #2D60D7;
+  --cardCopyColor: rgba(0, 15, 51, 0.75);
+  --cardLinkColor: #2D60D7;
+  --cardInnerBorder: var(--border2);
+  --cardTagBg: #DBE6FF;
+  --cardTagText: #184BC3;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #184BC3;
+  /** Drawers **/
+  --drawerBackground: #FFFFFF;
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.12), 0px 6px 16px rgba(0, 0, 0, 0.1);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.08), 0px 6px 20px rgba(0, 0, 0, 0.14);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.08), 0px 15px 28px rgba(0, 0, 0, 0.18);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(245, 246, 250, 0.5);
+  --gradientBase: #F5F6FA;
+  --gradientStart: rgba(245, 246, 250, 0);
+  --gradientMid: rgba(245, 246, 250, 0);
+  --gradientEnd: #F5F6FA;
+  --gradientFlat: #F5F6FA;
+}
+:root body.scheme-engage .dark,
+:root body.scheme-engage .Dark {
+  /** Main colors **/
+  --backgroundColor: #000F33;
+  --backgroundTransparent: transparent;
+  --headlineColor: #FFFFFF;
+  --headlineLinkColor: #6692FA;
+  --copyColor: rgba(255, 255, 255, 0.8);
+  --linkColor: #6692FA;
+  --disabled: rgba(255, 255, 255, 0.6);
+  --error: #ED666F;
+  --border1: rgba(255, 255, 255, 0.08);
+  --border2: rgba(255, 255, 255, 0.15);
+  --border3: rgba(255, 255, 255, 0.2);
+  --accentColor: #DF2A36;
+  --accentBorder: #ED666F;
+  --accentIcon: #A87EFB;
+  --accentIconBg: rgba(187, 153, 255, 0.28);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.6);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: #A6ACC4;
+  --inputError: #AB0D17;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #3A6FE9;
+  --primaryButtonHoverBorder: #3A6FE9;
+  --primaryButtonHoverText: #FFFFFF;
+  --secondaryButtonBg: #B12F70;
+  --secondaryButtonBorder: #C14E87;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #A12161;
+  --secondaryButtonHoverBorder: #C14E87;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: rgba(255, 255, 255, 0.87);
+  --alternateButtonBorder: #A12161;
+  --alternateButtonText: #A12161;
+  --alternateButtonHoverBg: #FFFFFF;
+  --alternateButtonHoverBorder: #B12F70;
+  --alternateButtonHoverText: #B12F70;
+  --tagBg: rgba(54, 60, 84, 0.6);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(54, 60, 84, 0.9);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(58, 111, 233, 0.7) 0%, rgba(24, 75, 195, 0.7) 66%, rgba(131, 12, 71, 0.7) 100%);
+  --badgeText: rgba(255, 255, 255, 0.95);
+  --badgeBgInactive: linear-gradient(130deg, rgba(76, 84, 112, 0.7) 0%, rgba(33, 37, 54, 0) 85%);
+  --badgeTextInactive: rgba(255, 255, 255, 0.9);
+  --badgeBgPrimary: linear-gradient(130deg, rgba(177, 47, 112, 0.9) 0%, rgba(177, 47, 112, 0.6) 85%);
+  --badgeBgPrimary: rgba(255, 255, 255, 0.95);
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.06);
+  --cardBorder: rgba(255, 255, 255, 0.12);
+  --cardHoverBackground: rgba(255, 255, 255, 0.12);
+  --cardHoverBorder: rgba(255, 255, 255, 0.12);
+  --cardFocusBackground: rgba(255, 255, 255, 0.12);
+  --cardFocusBorder: #6692FA;
+  --cardHeadlineColor: #FFFFFF;
+  --cardHeadlineLinkColor: #80A6FF;
+  --cardCopyColor: rgba(255, 255, 255, 0.8);
+  --cardLinkColor: #80A6FF;
+  --cardInnerBorder: #A12161;
+  --cardTagBg: #9EBBFF;
+  --cardTagText: #0D3491;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #0D3491;
+  /** Drawers **/
+  --drawerBackground: rgba(255, 255, 255, 0.08);
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.2), 0px 6px 16px rgba(0, 0, 0, 0.32);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.2), 0px 6px 20px rgba(0, 0, 0, 0.48);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.32), 0px 15px 28px rgba(0, 0, 0, 0.64);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(0, 15, 51, 0.5);
+  --gradientBase: #000F33;
+  --gradientStart: rgba(0, 15, 51, 0);
+  --gradientMid: rgba(0, 15, 51, 0);
+  --gradientEnd: #000F33;
+  --gradientFlat: #000F33;
+  background: var(--backgroundColor);
+}
+:root body.scheme-engage .dark .chris-box,
+:root body.scheme-engage .Dark .chris-box {
+  --cardInnerBorder:var(--backgroundTransparent);
+}
+:root body.scheme-engage {
+  /* ************************************ */
+  /* ************************************ */
+}
+:root body.scheme-engage .honest,
+:root body.scheme-engage .Honest {
+  /** Main colors **/
+  --backgroundColor: #DCDEEA;
+  --backgroundTransparent: transparent;
+  --headlineColor: #000F33;
+  --headlineLinkColor: #184BC3;
+  --copyColor: rgba(0, 15, 51, 0.75);
+  --linkColor: #184BC3;
+  --disabled: rgba(0, 15, 51, 0.6);
+  --error: #AB0D17;
+  --border1: rgba(0, 15, 51, 0.07);
+  --border2: rgba(0, 15, 51, 0.13);
+  --border3: rgba(0, 15, 51, 0.18);
+  --accentColor: #CE1723;
+  --accentBorder: #DF2A36;
+  --accentIcon: #7847DC;
+  --accentIconBg: rgba(187, 153, 255, 0.34);
+  /** Form inputs **/
+  --inputTextColor: #000F33;
+  --inputPlaceholder: rgba(0, 15, 51, 0.61);
+  --inputBackground: #FFFFFF;
+  --inputBorderColor: rgba(0, 15, 51, 0.47);
+  --inputError: #AB0D17;
+  /** Buttons and tags **/
+  --primaryButtonBg: #2D60D7;
+  --primaryButtonBorder: #2D60D7;
+  --primaryButtonText: rgba(255, 255, 255, 0.95);
+  --primaryButtonHoverBg: #184BC3;
+  --primaryButtonHoverBorder: #184BC3;
+  --primaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonBg: #B12F70;
+  --secondaryButtonBorder: #B12F70;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #A12161;
+  --secondaryButtonHoverBorder: #A12161;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: #E5E7F0;
+  --alternateButtonBorder: #6B7394;
+  --alternateButtonText: #031C59;
+  --alternateButtonHoverBg: #EEF0F6;
+  --alternateButtonHoverBorder: #6B7394;
+  --alternateButtonHoverText: #184BC3;
+  --tagBg: rgba(166, 172, 196, 0.42);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(166, 172, 196, 0.78);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(106, 205, 235, 0.3) 0%, rgba(102, 146, 250, 0.5) 69%, rgba(193, 78, 135, 0.6) 100%);
+  --badgeText: #000F33;
+  --badgeBgInactive: linear-gradient(130deg, rgba(184, 189, 209, 0.7) 0%, rgba(141, 148, 176, 0.5) 85%);
+  --badgeTextInactive: #212536;
+  --badgeBgPrimary: linear-gradient(130deg, rgba(229, 184, 207, 0.7) 33%, rgba(209, 113, 161, 0.7) 100%);
+  --badgeTextPrimary: #5C0530;
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.9);
+  --cardBorder: max;
+  --cardHoverBackground: #FFFFFF;
+  --cardHoverBorder: #FFFFFF;
+  --cardFocusBackground: #FFFFFF;
+  --cardFocusBorder: #3A6FE9;
+  --cardHeadlineColor: #000F33;
+  --cardHeadlineLinkColor: #2D60D7;
+  --cardCopyColor: rgba(0, 15, 51, 0.75);
+  --cardLinkColor: #2D60D7;
+  --cardInnerBorder: var(--border2);
+  --cardTagBg: #DBE6FF;
+  --cardTagText: #184BC3;
+  --cardTagHoverBg: #C7D8FF;
+  --cardTagHoverText: #184BC3;
+  /** Drawers **/
+  --drawerBackground: rgba(255, 255, 255, 0.3);
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.12), 0px 6px 16px rgba(0, 0, 0, 0.1);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.08), 0px 6px 20px rgba(0, 0, 0, 0.14);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.08), 0px 15px 28px rgba(0, 0, 0, 0.18);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(220, 222, 234, 0.5);
+  --gradientBase: #DCDEEA;
+  --gradientStart: rgba(220, 222, 234, 0);
+  --gradientMid: rgba(220, 222, 234, 0);
+  --gradientEnd: #DCDEEA;
+  --gradientFlat: #DCDEEA;
+}
+:root body.scheme-engage .supportive,
+:root body.scheme-engage .Supportive {
+  /** Main colors **/
+  --backgroundColor: #A12161;
+  --backgroundTransparent: transparent;
+  --headlineColor: #FFFFFF;
+  --headlineLinkColor: #FFFFFF;
+  --copyColor: #FFFFFF;
+  --linkColor: #FFFFFF;
+  --disabled: rgba(255, 255, 255, 0.73);
+  --error: #FBC6C9;
+  --border1: rgba(255, 255, 255, 0.08);
+  --border2: rgba(255, 255, 255, 0.15);
+  --border3: rgba(255, 255, 255, 0.2);
+  --accentColor: #F28D93;
+  --accentBorder: #F28D93;
+  --accentIcon: #FFFFFF;
+  --accentIconBg: rgba(255, 255, 255, 0.2);
+  /** Form inputs **/
+  --inputTextColor: #FFFFFF;
+  --inputPlaceholder: rgba(255, 255, 255, 0.64);
+  --inputBackground: rgba(40, 1, 20, 0.6);
+  --inputBorderColor: rgba(255, 255, 255, 0.53);
+  --inputError: #F28D93;
+  /** Buttons and tags **/
+  --primaryButtonBg: #80A6FF;
+  --primaryButtonBorder: #B8CDFF;
+  --primaryButtonText: #000F33;
+  --primaryButtonHoverBg: #B8CDFF;
+  --primaryButtonHoverBorder: #B8CDFF;
+  --primaryButtonHoverText: #000F33;
+  --secondaryButtonBg: #DD9BBC;
+  --secondaryButtonBorder: #F0D6E3;
+  --secondaryButtonText: #000F33;
+  --secondaryButtonHoverBg: #F0D6E3;
+  --secondaryButtonHoverBorder: #F0D6E3;
+  --secondaryButtonHoverText: #000F33;
+  --alternateButtonBg: rgba(255, 255, 255, 0.87);
+  --alternateButtonBorder: #C14E87;
+  --alternateButtonText: #A12161;
+  --alternateButtonHoverBg: #FFFFFF;
+  --alternateButtonHoverBorder: #D171A1;
+  --alternateButtonHoverText: #B12F70;
+  --tagBg: rgba(255, 255, 255, 0.15);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(255, 255, 255, 0.23);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(58, 111, 233, 0.7) 0%, rgba(24, 75, 195, 0.7) 66%, rgba(131, 12, 71, 0.7) 100%);
+  --badgeText: rgba(255, 255, 255, 0.9);
+  --badgeBgInactive: linear-gradient(130deg, rgba(131, 12, 71, 0.4) 0%, rgba(131, 12, 71, 0.85) 100%);
+  --badgeTextInactive: rgba(255, 255, 255, 0.9);
+  --badgeBgPrimary: linear-gradient(130deg, rgba(209, 113, 161, 0.5) 0%, rgba(177, 47, 112, 0.7) 100%);
+  --badgeTextPrimary: rgba(255, 255, 255, 0.9);
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.9);
+  --cardBorder: #FFFFFF;
+  --cardHoverBackground:#FFFFFF;
+  --cardHoverBorder: #FFFFFF;
+  --cardFocusBackground: #FFFFFF;
+  --cardFocusBorder: #6692FA;
+  --cardHeadlineColor: #000F33;
+  --cardHeadlineLinkColor: #184BC3;
+  --cardCopyColor: rgba(0, 15, 51, 0.75);
+  --cardLinkColor: #184BC3;
+  --cardInnerBorder: rgba(0, 15, 51, 0.13);
+  --cardTagBg: #B8CDFF;
+  --cardTagText: #184BC3;
+  --cardTagHoverBg: #9EBBFF;
+  --cardTagHoverText: #0D3491;
+  /** Drawers **/
+  --drawerBackground: rgba(255, 255, 255, 0.08);
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.2), 0px 6px 16px rgba(0, 0, 0, 0.24);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.2), 0px 6px 20px rgba(0, 0, 0, 0.32);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.32), 0px 15px 28px rgba(0, 0, 0, 0.48);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(161, 33, 97, 0.5);
+  --gradientBase: #A12161;
+  --gradientStart: rgba(161, 33, 97, 0);
+  --gradientMid: rgba(161, 33, 97, 0);
+  --gradientEnd: #A12161;
+  --gradientFlat: #A12161;
+}
+:root body.scheme-engage .innovative,
+:root body.scheme-engage .Innovative {
+  /** Main colors **/
+  --backgroundColor: #031C59;
+  --backgroundTransparent: transparent;
+  --headlineColor: #FFFFFF;
+  --headlineLinkColor: #FFFFFF;
+  --copyColor: rgba(255, 255, 255, 0.8);
+  --linkColor: #FFFFFF;
+  --disabled: rgba(255, 255, 255, 0.64);
+  --error: #F28D93;
+  --border1: rgba(255, 255, 255, 0.08);
+  --border2: rgba(255, 255, 255, 0.15);
+  --border3: rgba(255, 255, 255, 0.2);
+  --accentColor: #DF2A36;
+  --accentBorder: #ED666F;
+  /** Form inputs **/
+  --inputTextColor: #FFFFFF;
+  --inputPlaceholder: rgba(255, 255, 255, 0.64);
+  --inputBackground: rgba(0, 15, 51, 0.6);
+  --inputBorderColor: rgba(255, 255, 255, 0.36);
+  --inputError: #ED666F;
+  /** Buttons and tags **/
+  --primaryButtonBg: #3A6FE9;
+  --primaryButtonBorder: #3A6FE9;
+  --primaryButtonText: #FFFFFF;
+  --primaryButtonHoverBg: #184BC3;
+  --primaryButtonHoverBorder: #3A6FE9;
+  --primaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonBg: #B12F70;
+  --secondaryButtonBorder: #C14E87;
+  --secondaryButtonText: rgba(255, 255, 255, 0.95);
+  --secondaryButtonHoverBg: #A12161;
+  --secondaryButtonHoverBorder: #C14E87;
+  --secondaryButtonHoverText: rgba(255, 255, 255, 0.95);
+  --alternateButtonBg: rgba(255, 255, 255, 0.87);
+  --alternateButtonBorder: #A12161;
+  --alternateButtonText: #A12161;
+  --alternateButtonHoverBg: #FFFFFF;
+  --alternateButtonHoverBorder: #B12F70;
+  --alternateButtonHoverText: #B12F70;
+  --tagBg: rgba(255, 255, 255, 0.11);
+  --tagText: var(--copyColor);
+  --tagHoverBg: rgba(255, 255, 255, 0.16);
+  --tagHoverText: var(--copyColor);
+  --badgeBg: linear-gradient(130deg, rgba(58, 111, 233, 0.7) 0%, rgba(24, 75, 195, 0.7) 66%, rgba(131, 12, 71, 0.7) 100%);
+  --badgeText: rgba(255, 255, 255, 0.9);
+  --badgeBgInactive: linear-gradient(130deg, rgba(95, 103, 134, 0.7) 0%, rgba(13, 52, 145, 0.7) 100%);
+  --badgeTextInactive: rgba(255, 255, 255, 0.9);
+  --badgeBgPrimary: linear-gradient(130deg, rgba(177, 47, 112, 0) 0%, rgba(177, 47, 112, 0.7) 85%);
+  --badgeTextPrimary: rgba(255, 255, 255, 0.95);
+  /** Cards **/
+  --cardBackground: rgba(255, 255, 255, 0.9);
+  --cardBorder: #FFFFFF;
+  --cardHoverBackground:#FFFFFF;
+  --cardHoverBorder: #FFFFFF;
+  --cardFocusBackground: #FFFFFF;
+  --cardFocusBorder: #6692FA;
+  --cardHeadlineColor: #000F33;
+  --cardHeadlineLinkColor: #184BC3;
+  --cardCopyColor: rgba(0, 15, 51, 0.75);
+  --cardLinkColor: #184BC3;
+  --cardInnerBorder: linear-gradient(90deg, #D171A1 0%, #C14E87 100%);
+  --cardTagBg: #B8CDFF;
+  --cardTagText: #184BC3;
+  --cardTagHoverBg: #9EBBFF;
+  --cardTagHoverText: #0D3491;
+  /** Drawers **/
+  --drawerBackground: rgba(255, 255, 255, 0.08);
+  /** Shadows **/
+  --cardShadow: 0px 2px 4px rgba(0, 0, 0, 0.2), 0px 6px 16px rgba(0, 0, 0, 0.24);
+  --cardHoverShadow: 0px 4px 6px rgba(0, 0, 0, 0.2), 0px 6px 20px rgba(0, 0, 0, 0.32);
+  --shadowHigh: 0px 2px 4px rgba(0, 0, 0, 0.32), 0px 15px 28px rgba(0, 0, 0, 0.48);
+  /** Gradients and treatments **/
+  --textShadow: 0.125em 0.125em 0.375em rgba(3, 28, 89, 0.5);
+  --gradientBase: #031C59;
+  --gradientStart: rgba(3, 28, 89, 0);
+  --gradientMid: rgba(3, 28, 89, 0);
+  --gradientEnd: #031C59;
+  --gradientFlat: #031C59;
+}
+:root body.scheme-engage {
+  /* ************************************ */
+  /* ************************************ */
+  --headerOverlayHeadlineColor: rgba(0, 15, 51, 0.6);
+  --headerOverlayBorder2: rgba(0, 15, 51, 0.13);
+  --headerOverlayBackgroundColor: #FFFFFF;
+  --headerOverlayShadow: 0 30px 50px 0 rgba(0, 0, 0, 0.3);
+  --headerOverlayLinkColor: #000F33;
+  --headerOverlayCopyColor: rgba(0, 15, 51, 0.75);
+  --headerOverlayLinkBackground: #FFFFFF;
+  --headerOverlayLinkBorder: #FFFFFF;
+  --headerOverlayLinkShadow: none;
+  --headerOverlayLinkHoverColor: #184BC3;
+  --headerOverlayLinkHoverBackground: #DBE6FF;
+  --headerOverlayLinkHoverBorder: #DBE6FF;
+  --headerOverlayLinkHoverShadow: none;
+}
+
+body.scheme-engage {
+  --pageBodyBackground: #000F33;
+  --footerLogoColor: #FFFFFF;
+}
+body.scheme-engage [data-filters] {
+  background-color: #041C4E;
+}
+body.scheme-engage .engage-session--page .speaker-blade-container .cta-snipe {
+  margin-top: 2em;
+}
+body.scheme-engage .engage-session--page .speaker-blade-container .cta-snipe:nth-child(-n+2) {
+  margin-top: unset;
+}
+body.scheme-engage .engage-session--page .speaker-blade-container .cta-snipe .container {
+  gap: var(--xs) var(--md);
+  align-items: flex-start;
+}
+body.scheme-engage .engage-session--page .speaker-blade-container .cta-snipe > div img {
+  max-height: unset;
+}
+@media (max-width: 31.188em) {
+  body.scheme-engage .engage-session--page .speaker-blade-container .container {
+    display: block;
+  }
+}
+
+:root {
+  /* ************************************ */
+  /* ************************************ */
+  --spacing: 0.5rem;
+  --xxxl: calc(var(--spacing) * 9);
+  --xxl: calc(var(--spacing) * 6);
+  --xl: calc(var(--spacing) * 4);
+  --lg: calc(var(--spacing) * 3);
+  --md: calc(var(--spacing) * 2);
+  --sm: calc(var(--spacing) * 1.5);
+  --xs: calc(var(--spacing) * 1);
+  --xxs: calc(var(--spacing) * .5);
+  --xxxs: calc(var(--spacing) * .25);
+  --organismVerticalPadding: var(--xxl);
+  --organismHorizontalPadding: var(--lg);
+  --organismPadding: var(--xxl) var(--lg);
+  --layoutVerticalPadding: var(--xxl);
+  --layoutPadding: var(--xxl) var(--lg);
+}
+@media screen and (min-width: 31.25em) {
+  :root {
+    --organismVerticalPadding: var(--xxl);
+    --organismHorizontalPadding: var(--xxl);
+    --organismPadding: var(--xxl);
+    --layoutVerticalPadding: calc(var(--xxl) - var(--md));
+    --layoutPadding: var(--xxl) calc(var(--xxl) - var(--md));
+  }
+}
+@media screen and (min-width: 73.813em) {
+  :root {
+    --spacing: 1.1713vw;
+    --xxxl: calc(var(--spacing) * 6);
+    --xxl: calc(var(--spacing) * 4);
+    --xl: calc(var(--spacing) * 3);
+    --lg: calc(var(--spacing) * 2);
+    --md: calc(var(--spacing) * 1.5);
+    --sm: calc(var(--spacing) * 1);
+    --xs: calc(var(--spacing) * .75);
+    --xxs: calc(var(--spacing) * .5);
+    --xxxs: calc(var(--spacing) * .25);
+  }
+}
+@media screen and (min-width: 96.625em) {
+  :root {
+    --spacing: 1.125rem;
+  }
+}
+:root {
+  /* ************************************ */
+  /* ************************************ */
+}
+:root {
+  --cardRadius: var(--xs);
+  --cardGap: var(--md);
+  --borderRadiusMd: 10px;
+  --borderRadiusSm: 8px;
+  --borderRadiusXs: 6px;
+  --borderRadiusXxs: 4px;
+}
+@media screen and (max-width: 31.25em) {
+  :root {
+    --borderRadiusLg: 8px;
+    --borderRadiusMd: 6px;
+    --borderRadiusXs: 4px;
+  }
+}
+
+/* ************************************ */
+/* ************************************ */
+@media screen and (min-width: 31.25em) {
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 73.813em) {
+  .no-mobile {
+    display: none !important;
+  }
+}
+
+/* ************************************ */
+/* ************************************ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0 0 var(--xs) 0;
+}
+
+h1 {
+  font-weight: 600;
+  font-stretch: normal;
+  color: var(--headlineColor);
+  max-width: 32ch;
+  font-size: 2.75em;
+  line-height: 1;
+  letter-spacing: -0.02275em;
+  font-size: clamp(2.75em, -1.3056rem + 5.4945vw, 4em);
+  text-wrap: balance;
+}
+@media screen and (min-width: 85.375em) {
+  h1 {
+    line-height: 0.9375;
+    letter-spacing: -0.03125em;
+  }
+}
+@media print {
+  h1 {
+    font-size: 41pt;
+    line-height: 46pt;
+  }
+}
+
+h2 {
+  font-weight: 600;
+  font-stretch: normal;
+  color: var(--headlineColor);
+  max-width: 35ch;
+  font-size: 2.125em;
+  line-height: 1.0295;
+  letter-spacing: -0.0148em;
+  font-size: clamp(2.125em, -0.7139rem + 3.8462vw, 3em);
+  text-wrap: balance;
+}
+@media screen and (min-width: 85.375em) {
+  h2 {
+    line-height: 1.1;
+    letter-spacing: -0.020915em;
+  }
+}
+@media print {
+  h2 {
+    font-size: 26pt;
+    line-height: 30pt;
+  }
+}
+
+h3 {
+  font-weight: 500;
+  font-stretch: normal;
+  color: var(--headlineColor);
+  max-width: 50ch;
+  font-size: 1.5em;
+  line-height: 1.08325;
+  letter-spacing: -0.00835em;
+  font-size: clamp(1.5em, 0.2833rem + 1.6484vw, 1.875em);
+  text-wrap: balance;
+}
+@media screen and (min-width: 85.375em) {
+  h3 {
+    line-height: 1.2;
+    letter-spacing: -0.01675em;
+  }
+}
+@media print {
+  h3 {
+    font-size: 15pt;
+    line-height: 20pt;
+  }
+}
+
+h4 {
+  font-weight: 500;
+  font-stretch: normal;
+  color: var(--headlineColor);
+  max-width: 60ch;
+  font-size: 1.1875em;
+  line-height: 1.3125;
+  letter-spacing: 0;
+  font-size: clamp(1.1875em, 0.1736rem + 1.3736vw, 1.5em);
+  text-wrap: balance;
+}
+@media screen and (min-width: 85.375em) {
+  h4 {
+    line-height: 1.2;
+    letter-spacing: -0.00825em;
+  }
+}
+@media print {
+  h4 {
+    font-size: 12pt;
+    line-height: 18pt;
+  }
+}
+
+h5 {
+  font-weight: 500;
+  font-stretch: normal;
+  color: var(--headlineColor);
+  max-width: 75ch;
+  font-size: 1em;
+  font-size: clamp(1em, 0.5944rem + 0.5495vw, 1.125em);
+  line-height: 1.3125;
+  letter-spacing: 0;
+}
+@media print {
+  h5 {
+    font-size: 10pt;
+    line-height: 13pt;
+  }
+}
+
+p {
+  font-weight: 400;
+  font-stretch: normal;
+  color: var(--copyColor);
+  max-width: 75ch;
+  font-size: 1em;
+  font-size: clamp(1em, 0.5944rem + 0.5495vw, 1.125em);
+  line-height: 1.3125;
+  letter-spacing: 0;
+}
+@media print {
+  p {
+    font-size: 10pt;
+    line-height: 13pt;
+  }
+}
+
+.fine-print,
+small {
+  font-weight: 400;
+  font-stretch: normal;
+  color: var(--copyColor);
+  max-width: 82ch;
+  font-size: 0.875em;
+  line-height: 1.3575;
+  letter-spacing: 0;
+  font-size: clamp(0.875em, 0.4694rem + 0.5495vw, 1em);
+}
+@media screen and (min-width: 85.375em) {
+  .fine-print,
+  small {
+    line-height: 1.3125;
+  }
+}
+
+p.section-title {
+  font-weight: 500;
+  font-stretch: normal;
+  color: var(--headlineColor);
+  max-width: 75ch;
+  font-size: 1em;
+  font-size: clamp(1em, 0.5944rem + 0.5495vw, 1.125em);
+  line-height: 1.3125;
+  letter-spacing: 0;
+}
+@media print {
+  p.section-title {
+    font-size: 10pt;
+    line-height: 13pt;
+  }
+}
+p.section-title {
+  text-transform: uppercase;
+  margin-bottom: var(--xxxs);
+}
+
+p.subhead {
+  font-weight: 500;
+  font-stretch: normal;
+  color: var(--headlineColor);
+  max-width: 60ch;
+  font-size: 1.1875em;
+  line-height: 1.3125;
+  letter-spacing: 0;
+  font-size: clamp(1.1875em, 0.1736rem + 1.3736vw, 1.5em);
+  text-wrap: balance;
+}
+@media screen and (min-width: 85.375em) {
+  p.subhead {
+    line-height: 1.2;
+    letter-spacing: -0.00825em;
+  }
+}
+@media print {
+  p.subhead {
+    font-size: 12pt;
+    line-height: 18pt;
+  }
+}
+p.subhead {
+  font-weight: 400;
+}
+
+a,
+a:link,
+a:visited,
+a:focus {
+  color: var(--linkColor);
+  font-weight: 500;
+}
+
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/* ************************************ */
+/*************************************************** */
+/* ************************************************* */
+.global-grid-organism {
+  container-type: inline-size;
+  position: relative;
+  container-name: global-grid-default;
+}
+.global-grid-organism.even-columns {
+  container-name: global-grid-even;
+}
+.global-grid-organism.odd-columns {
+  container-name: global-grid-odd;
+}
+.global-grid-organism.single-column {
+  container-name: global-grid-single-col;
+}
+
+.global-grid-organism .global-grid-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-flow: row;
+  grid-gap: var(--cardGap);
+}
+.global-grid-organism .global-grid-container:has(.tile-container) {
+  display: block;
+}
+
+@media screen and (min-width: 31.25em) {
+  .global-grid-organism .global-grid-container {
+    grid-template-columns: repeat(auto-fit, minmax(28ch, 1fr));
+  }
+  .global-grid-organism.single-column .global-grid-container {
+    grid-template-columns: 1fr;
+  }
+}
+@supports (container-name: global-grid-default) {
+  /*  DEFAULT GRID - Trying to optimize for best content balance with no authoring setting change needed */
+  @container global-grid-default (max-width: 580px) {
+    .global-grid-organism .global-grid-container {
+      grid-template-columns: 1fr;
+    }
+  }
+  /* Smaller containers and screens, up to 2col */
+  @container global-grid-default (min-width: 580px) and (max-width: 875px) {
+    .global-grid-organism .global-grid-container {
+      grid-template-columns: repeat(auto-fit, minmax(47%, 1fr));
+    }
+  }
+  /* Medium containers and screens, up to 3col */
+  @container global-grid-default (min-width: 875px) and (max-width: 1275px) {
+    .global-grid-organism .global-grid-container {
+      grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+    }
+    .global-grid-organism .global-grid-container:has(> :last-child:nth-child(4)), .global-grid-organism .global-grid-container:has(> :last-child:nth-child(8)), .global-grid-organism .global-grid-container:has(> :last-child:nth-child(10)) {
+      grid-template-columns: repeat(auto-fit, minmax(47%, 1fr));
+    }
+  }
+  /* Kick in 4col earlier for grids that skipped the 3col stage  */
+  @container global-grid-default (min-width: 1175px) and (max-width: 1275px) {
+    .global-grid-organism .global-grid-container:has(> :last-child:nth-child(4)), .global-grid-organism .global-grid-container:has(> :last-child:nth-child(8)), .global-grid-organism .global-grid-container:has(> :last-child:nth-child(10)) {
+      grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
+    }
+  }
+  /* Larger container and screens, up to 4col */
+  @container global-grid-default (min-width: 1275px) {
+    .global-grid-organism .global-grid-container {
+      grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
+    }
+    .global-grid-organism .global-grid-container:has(> :last-child:nth-child(3)), .global-grid-organism .global-grid-container:has(> :last-child:nth-child(5)), .global-grid-organism .global-grid-container:has(> :last-child:nth-child(6)), .global-grid-organism .global-grid-container:has(> :last-child:nth-child(9)) {
+      grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+    }
+  }
+  /* FORCED GRID COLUMN BEHAVIOR */
+  /* EVEN COLUMN BEHAVIOR */
+  @container global-grid-even (max-width: 580px) {
+    .global-grid-organism.even-columns .global-grid-container {
+      grid-template-columns: 1fr;
+    }
+  }
+  @container global-grid-even (min-width: 580px) and (max-width: 1175px) {
+    .global-grid-organism.even-columns .global-grid-container {
+      grid-template-columns: repeat(auto-fit, minmax(47%, 1fr));
+    }
+  }
+  @container global-grid-even (min-width: 1175px) {
+    .global-grid-organism.even-columns .global-grid-container {
+      grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
+    }
+  }
+  /* ODD COLUMN BEHAVIOR */
+  @container global-grid-odd (max-width: 750px) {
+    .global-grid-organism.odd-columns .global-grid-container {
+      grid-template-columns: 1fr;
+    }
+  }
+  @container global-grid-odd (min-width: 750px) {
+    .global-grid-organism.odd-columns .global-grid-container {
+      grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+    }
+    .global-grid-organism.odd-columns .global-grid-container:has(> :nth-child(2):last-child) {
+      grid-template-columns: 1fr;
+    }
+    .global-grid-organism.odd-columns .global-grid-container:has(> :nth-child(2):last-child).column-max--3 {
+      grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+    }
+  }
+  /* SPECIFIC COMPONENT LEVEL EXCEPTIONS */
+  @container global-grid-default (min-width: 1470px) {
+    .event-grid .box-container:has(> :last-child:nth-child(5)), .event-grid .box-container:has(> :last-child:nth-child(10)),
+    .event-grid.default-columns .box-container:has(> :last-child:nth-child(5)),
+    .event-grid.default-columns .box-container:has(> :last-child:nth-child(10)) {
+      grid-template-columns: repeat(auto-fit, minmax(18%, 1fr));
+    }
+  }
+}
+/* In this abbreviated version of the system, we will just compile all components together */
+.teaser-item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+}
+.teaser-item a {
+  text-decoration: none;
+}
+@media screen and (min-width: 31.25em) {
+  .teaser-item {
+    height: 100%;
+  }
+}
+
+.teaser-content a {
+  text-decoration: none;
+}
+.teaser-content {
+  /* Image and content container - base styles for media-top */
+}
+.teaser-content .content-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  flex: 1;
+}
+@media screen and (min-width: 31.25em) {
+  .teaser-content .content-container {
+    padding: 0 var(--xs) 0 0;
+  }
+}
+.teaser-content .image-container div {
+  height: 100%;
+}
+.teaser-content .logo-reverse,
+.teaser-content .flag.brandfolder {
+  display: none;
+}
+.teaser-content ul li.teaser-link.field__item {
+  height: auto;
+}
+.teaser-content {
+  /* Base text styles for clickable and non-clickable tiles */
+}
+.teaser-content .teaser-link a.text,
+.teaser-content .teaser-link a.text-arrow {
+  margin: 0;
+}
+.teaser-content p,
+.teaser-content li {
+  margin: 0;
+  padding: 0 0 var(--xs);
+}
+.teaser-content p.teaser-eyebrow, .teaser-content p.teaser-metadata,
+.teaser-content li.teaser-eyebrow,
+.teaser-content li.teaser-metadata {
+  font-weight: 400;
+  font-stretch: normal;
+  color: var(--copyColor);
+  max-width: 82ch;
+  font-size: 0.875em;
+  line-height: 1.3575;
+  letter-spacing: 0;
+  font-size: clamp(0.875em, 0.4694rem + 0.5495vw, 1em);
+}
+@media screen and (min-width: 85.375em) {
+  .teaser-content p.teaser-eyebrow, .teaser-content p.teaser-metadata,
+  .teaser-content li.teaser-eyebrow,
+  .teaser-content li.teaser-metadata {
+    line-height: 1.3125;
+  }
+}
+.teaser-content p.teaser-eyebrow, .teaser-content p.teaser-metadata,
+.teaser-content li.teaser-eyebrow,
+.teaser-content li.teaser-metadata {
+  opacity: 0.6;
+  pointer-events: none;
+}
+.teaser-content p.teaser-eyebrow,
+.teaser-content li.teaser-eyebrow {
+  padding-bottom: var(--xxxs);
+  text-transform: uppercase;
+}
+.teaser-content p.teaser-eyebrow + .covoe-tile-super-title,
+.teaser-content li.teaser-eyebrow + .covoe-tile-super-title {
+  display: none;
+}
+.teaser-content p.teaser-metadata .teaser-date,
+.teaser-content li.teaser-metadata .teaser-date {
+  text-transform: uppercase;
+}
+.teaser-content p.teaser-metadata .teaser-date + .teaser-readtime:before,
+.teaser-content li.teaser-metadata .teaser-date + .teaser-readtime:before {
+  content: "• ";
+  display: inline;
+}
+.teaser-content p.teaser-metadata,
+.teaser-content li.teaser-metadata {
+  display: none;
+  margin-top: auto;
+}
+.teaser-content p a.text,
+.teaser-content li a.text {
+  position: relative;
+  text-decoration: none;
+}
+.teaser-content p a.text:before,
+.teaser-content li a.text:before {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0.125em;
+  bottom: 0;
+  left: 0;
+  background-color: var(--linkColor);
+  transition: width 0.3s ease;
+}
+.teaser-content p a.text,
+.teaser-content li a.text {
+  /* Input wrapper = :focus-within inside span */
+}
+.teaser-content p a.text:before,
+.teaser-content li a.text:before {
+  bottom: -0.125em;
+}
+@media (hover: hover) {
+  .teaser-content p a.text:hover:before, .teaser-content p a.text.active:before, .teaser-content p a.text.is-active:before, .teaser-content p a.text.js-is-actve:before,
+  .teaser-content li a.text:hover:before,
+  .teaser-content li a.text.active:before,
+  .teaser-content li a.text.is-active:before,
+  .teaser-content li a.text.js-is-actve:before {
+    width: 100%;
+    right: 0;
+    z-index: 1;
+  }
+}
+.teaser-content p a.text,
+.teaser-content li a.text {
+  display: inline-block;
+  margin-bottom: var(--xs);
+}
+.teaser-content p a.button,
+.teaser-content li a.button {
+  margin: var(--xxxs) var(--xs) 0 0;
+}
+.teaser-content p:last-child a.text,
+.teaser-content li:last-child a.text {
+  margin-bottom: 0;
+}
+.teaser-content li {
+  list-style-type: none;
+  font-weight: 400;
+  font-stretch: normal;
+  color: var(--copyColor);
+  max-width: 75ch;
+  font-size: 1em;
+  font-size: clamp(1em, 0.5944rem + 0.5495vw, 1.125em);
+  line-height: 1.3125;
+  letter-spacing: 0;
+}
+@media print {
+  .teaser-content li {
+    font-size: 10pt;
+    line-height: 13pt;
+  }
+}
+.teaser-content h3 {
+  font-weight: 500;
+  font-stretch: normal;
+  color: var(--headlineColor);
+  max-width: 60ch;
+  font-size: 1.1875em;
+  line-height: 1.3125;
+  letter-spacing: 0;
+  font-size: clamp(1.1875em, 0.1736rem + 1.3736vw, 1.5em);
+  text-wrap: balance;
+}
+@media screen and (min-width: 85.375em) {
+  .teaser-content h3 {
+    line-height: 1.2;
+    letter-spacing: -0.00825em;
+  }
+}
+@media print {
+  .teaser-content h3 {
+    font-size: 12pt;
+    line-height: 18pt;
+  }
+}
+.teaser-content h4 {
+  font-weight: 500;
+  font-stretch: normal;
+  color: var(--headlineColor);
+  max-width: 75ch;
+  font-size: 1em;
+  font-size: clamp(1em, 0.5944rem + 0.5495vw, 1.125em);
+  line-height: 1.3125;
+  letter-spacing: 0;
+}
+@media print {
+  .teaser-content h4 {
+    font-size: 10pt;
+    line-height: 13pt;
+  }
+}
+.teaser-content {
+  /* Clickable tiles (aka "card" styles) **/
+}
+.teaser-content .teaser-card-link img {
+  transition: 0.5s ease-in-out;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+.teaser-content .teaser-card-link:hover img, .teaser-content .teaser-card-link:focus img {
+  transform: scale(1.02);
+}
+.teaser-content .teaser-card-link,
+.teaser-content .teaser-card-static {
+  display: flex;
+  flex-direction: column;
+}
+.teaser-content .teaser-card-link .content-container,
+.teaser-content .teaser-card-static .content-container {
+  padding: 0 var(--lg) 0 var(--md);
+}
+.teaser-content .teaser-card-link,
+.teaser-content .teaser-card-static {
+  --headlineColor: var(--cardHeadlineColor);
+  --copyColor: var(--cardCopyColor);
+  --linkColor: var(--cardLinkColor);
+}
+.teaser-content .teaser-card-static {
+  overflow: hidden;
+  border-radius: inherit;
+}
+.teaser-content.teaser-card:not(.tile-treatment) {
+  position: relative;
+  text-decoration: none;
+}
+.teaser-content.teaser-card:not(.tile-treatment):before {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0.125em;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accentColor);
+  transition: width 0.3s ease;
+}
+.teaser-content.teaser-card:not(.tile-treatment) {
+  /* Input wrapper = :focus-within inside span */
+}
+.teaser-content.teaser-card:not(.tile-treatment):before {
+  bottom: -0.125em;
+}
+@media (hover: hover) {
+  .teaser-content.teaser-card:not(.tile-treatment):hover:before, .teaser-content.teaser-card:not(.tile-treatment).active:before, .teaser-content.teaser-card:not(.tile-treatment).is-active:before, .teaser-content.teaser-card:not(.tile-treatment).js-is-actve:before {
+    width: 100%;
+    right: 0;
+    z-index: 1;
+  }
+}
+.teaser-content.teaser-card:not(.tile-treatment) {
+  box-shadow: var(--cardHoverShadow);
+}
+@media screen and (min-width: 31.25em) {
+  .teaser-content.teaser-card:not(.tile-treatment) {
+    box-shadow: var(--cardShadow);
+  }
+}
+@media (hover: hover) {
+  .teaser-content.teaser-card:not(.tile-treatment):before {
+    border-radius: 0 0 var(--cardRadius) var(--cardRadius);
+    height: 1rem;
+    background: linear-gradient(0deg, var(--accentColor), 0.2em, transparent 0%);
+  }
+  .teaser-content.teaser-card:not(.tile-treatment):hover {
+    background: var(--cardHoverBackground);
+    box-shadow: var(--cardHoverShadow);
+    border: 0.063em solid var(--cardHoverBorder);
+  }
+  .teaser-content.teaser-card:not(.tile-treatment):active, .teaser-content.teaser-card:not(.tile-treatment):focus {
+    background-color: var(--cardFocusBackground);
+    border: 0.063em solid var(--cardFocusBorder);
+    text-decoration: none;
+  }
+}
+.teaser-content.teaser-card {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--cardBackground);
+  border: 0.063em solid var(--cardHoverBorder);
+  border-radius: var(--cardRadius);
+}
+@media screen and (min-width: 31.25em) {
+  .teaser-content.teaser-card {
+    border: 0.063em solid var(--cardBorder);
+    border-radius: var(--cardRadius);
+  }
+}
+.teaser-content.teaser-card .image-container {
+  padding: 0 var(--md);
+}
+.teaser-content.teaser-card .teaser-card-link,
+.teaser-content.teaser-card .teaser-card-static {
+  padding-top: var(--md);
+  padding-bottom: var(--xs);
+  height: 100%;
+  position: relative;
+}
+.teaser-content .teaser-card-link > svg,
+.teaser-content .teaser-card-static > svg,
+.teaser-content .content-container > svg {
+  height: 0.9rem;
+  width: 0.9rem;
+  position: absolute;
+  bottom: calc(var(--md) + var(--xxxs));
+  right: calc(var(--md) - var(--xxxs));
+  transform: rotate(270deg);
+  fill: transparent;
+  stroke: var(--accentColor);
+  stroke-width: 3px;
+  stroke-linecap: round;
+}
+.teaser-content {
+  /* Clickable tags - only exist on Entity References, Coveo results */
+}
+.teaser-content .tile-tags {
+  font-weight: 400;
+  font-stretch: normal;
+  color: var(--copyColor);
+  max-width: 82ch;
+  font-size: 0.875em;
+  line-height: 1.3575;
+  letter-spacing: 0;
+  font-size: clamp(0.875em, 0.4694rem + 0.5495vw, 1em);
+}
+@media screen and (min-width: 85.375em) {
+  .teaser-content .tile-tags {
+    line-height: 1.3125;
+  }
+}
+.teaser-content .tile-tags {
+  width: auto;
+  display: flex;
+  margin: calc(var(--xxs) * -1) var(--md) 0 var(--md);
+  padding: var(--sm) 0;
+  max-width: 100%;
+  border-top: 1px solid var(--cardInnerBorder);
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--sm) var(--xxs);
+}
+.teaser-content .tile-tags a {
+  position: relative;
+}
+.teaser-content .tile-tags a:before {
+  display: block;
+  content: "";
+  min-height: 44px;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: -40%;
+}
+.teaser-content .tile-tags:empty {
+  display: none;
+}
+.teaser-content .tile-tags.tg-tags .complexity-value {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-left: calc(24px + var(--xxs));
+}
+.teaser-content .tile-tags.tg-tags .complexity-value span {
+  display: inline-block;
+}
+.teaser-content .tile-tags.tg-tags .complexity-value [role=button].js-enabled {
+  cursor: pointer;
+}
+.teaser-content .tile-tags.tg-tags .complexity-value [role=button].js-enabled:hover {
+  color: var(--cardLinkColor);
+}
+.teaser-content .tile-tags.tg-tags .complexity-value [role=button]:before {
+  content: url("/themes/custom/valinor/images/icon-na-complexity.svg{{ CACHEBUST }}");
+  width: 24px;
+  height: 24px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  cursor: auto;
+}
+.teaser-content .tile-tags.tg-tags .complexity-value [role=button][data-level*="9882"]:before {
+  content: url("/themes/custom/valinor/images/icon-low-complexity.svg{{ CACHEBUST }}");
+}
+.teaser-content .tile-tags.tg-tags .complexity-value [role=button][data-level*="9883"]:before {
+  content: url("/themes/custom/valinor/images/icon-medium-complexity.svg{{ CACHEBUST }}");
+}
+.teaser-content .tile-tags.tg-tags .complexity-value [role=button][data-level*="9884"]:before {
+  content: url("/themes/custom/valinor/images/icon-high-complexity.svg{{ CACHEBUST }}");
+}
+.teaser-content {
+  /** Image sizing - assumes "media-top" alignment as default **/
+}
+.teaser-content.image--icon .company_logo,
+.teaser-content.image--icon .image-container {
+  display: flex;
+  align-items: flex-end;
+  box-sizing: content-box;
+  margin: 0 0 var(--sm) 0;
+  max-height: var(--xl);
+  max-width: calc(var(--xl) * 3);
+  height: var(--xl);
+}
+@media screen and (min-width: 31.25em) {
+  .teaser-content.image--icon .company_logo,
+  .teaser-content.image--icon .image-container {
+    padding: 0 var(--xs) 0 0;
+  }
+}
+.teaser-content.image--icon .company_logo picture,
+.teaser-content.image--icon .image-container picture {
+  height: 100%;
+}
+.teaser-content.image--icon .company_logo figure,
+.teaser-content.image--icon .image-container figure {
+  max-width: inherit;
+  height: inherit;
+}
+.teaser-content.image--icon .company_logo img,
+.teaser-content.image--icon .company_logo svg,
+.teaser-content.image--icon .image-container img,
+.teaser-content.image--icon .image-container svg {
+  max-height: 4em;
+  width: auto;
+  fill: var(--headlineColor);
+  max-height: 100%;
+}
+.teaser-content.image--icon .company_logo img[src$=".svg"],
+.teaser-content.image--icon .company_logo svg[src$=".svg"],
+.teaser-content.image--icon .image-container img[src$=".svg"],
+.teaser-content.image--icon .image-container svg[src$=".svg"] {
+  height: 100%;
+}
+.teaser-content.image--icon .company_logo span,
+.teaser-content.image--icon .image-container span {
+  width: 100%;
+  height: 100%;
+}
+@media screen and (min-width: 31.25em) {
+  .teaser-content.image--icon a.teaser-card-link .image-container,
+  .teaser-content.image--icon a.teaser-card-link .company_logo,
+  .teaser-content.image--icon .teaser-card-static .image-container,
+  .teaser-content.image--icon .teaser-card-static .company_logo {
+    padding: 0 var(--md);
+  }
+}
+.teaser-content.image--tile .responsive-video {
+  margin-bottom: var(--sm);
+}
+@media screen and (min-width: 31.25em) {
+  .teaser-content.image--tile .responsive-video {
+    margin: 0 var(--md) var(--sm) 0;
+  }
+}
+.teaser-content.image--tile .video {
+  margin-bottom: var(--sm);
+}
+.teaser-content.image--tile .image-container {
+  margin: 0 0 var(--sm) 0;
+  width: 100%;
+  max-width: none;
+  display: block;
+}
+@media screen and (min-width: 31.25em) {
+  .teaser-content.image--tile .image-container {
+    padding: 0 var(--md) 0 0;
+  }
+}
+.teaser-content.image--tile .image-container img {
+  width: 100%;
+}
+.teaser-content.image--tile a.teaser-card-link,
+.teaser-content.image--tile .teaser-card-static {
+  padding-top: 0;
+  position: relative;
+}
+.teaser-content.image--tile a.teaser-card-link .video,
+.teaser-content.image--tile a.teaser-card-link .image-container,
+.teaser-content.image--tile .teaser-card-static .video,
+.teaser-content.image--tile .teaser-card-static .image-container {
+  border-radius: var(--cardRadius) var(--cardRadius) 0 0;
+  padding: 0;
+  margin: 0 0 var(--sm) 0;
+  overflow: hidden;
+}
+.teaser-content.image--tile a.teaser-card-link .content-container:first-child,
+.teaser-content.image--tile .teaser-card-static .content-container:first-child {
+  padding-top: var(--md);
+}
+.teaser-content.logo-tile .image-container, .teaser-content.image--tile.media-top .node--customer-story .image-container {
+  background-color: var(--drawerBackground);
+  border-radius: var(--cardRadius) var(--cardRadius) 0 0;
+  position: relative;
+  aspect-ratio: 16/9;
+  padding: 0;
+}
+.teaser-content.logo-tile, .teaser-content.image--tile.media-top .node--customer-story {
+  /* A user can author up to 3 logo fields and a custom background color for the tile.
+    The 3 logo fields are inconsistently authored - only 1 or all 3 can be authored at any time.
+    The below tries to determine which shows for large media-top Customer tiles only.
+    The reverse logo option does not work well over our lighter default top tile background.
+
+    * preview-image = can contain a full color or reverse logo
+    * logo-color = full color logo
+    * logo-reverse = reverse/white logo
+
+    * Scenario 1: all 3 fields authored
+      a. Custom background color authored = show logo-reverse
+      b. Default background color = show logo-color
+    * Scenario 2: preview-image and logo-color authored
+      a. Custom background color authored = show preview-image (assume authored for use over color)
+      b. Default background color = show logo-color (because preview-image could be reversed)
+    * Scenario 3: preview-image and logo-reverse authored
+      a. Custom background color authored = show logo-reverse
+      b. Default background color = show preview-image (risk: could still be reversed)
+    * Scenario 4: logo-color and logo-reverse authored
+      a. Custom background color authored = show logo-reverse
+      b. Default background color = show logo-color
+    * Scenario 5: only one field authored = show that field
+  */
+}
+.teaser-content.logo-tile .preview-image,
+.teaser-content.logo-tile .logo-color,
+.teaser-content.logo-tile .image-container.background-default .logo-reverse, .teaser-content.image--tile.media-top .node--customer-story .preview-image,
+.teaser-content.image--tile.media-top .node--customer-story .logo-color,
+.teaser-content.image--tile.media-top .node--customer-story .image-container.background-default .logo-reverse {
+  display: none;
+}
+.teaser-content.logo-tile div:only-of-type,
+.teaser-content.logo-tile .preview-image:first-child,
+.teaser-content.logo-tile .logo-reverse,
+.teaser-content.logo-tile .image-container.background-default .preview-image:last-child,
+.teaser-content.logo-tile .image-container.background-default.has-color-logo .logo-color, .teaser-content.image--tile.media-top .node--customer-story div:only-of-type,
+.teaser-content.image--tile.media-top .node--customer-story .preview-image:first-child,
+.teaser-content.image--tile.media-top .node--customer-story .logo-reverse,
+.teaser-content.image--tile.media-top .node--customer-story .image-container.background-default .preview-image:last-child,
+.teaser-content.image--tile.media-top .node--customer-story .image-container.background-default.has-color-logo .logo-color {
+  display: flex;
+  margin: 0;
+  width: 100%;
+}
+.teaser-content.logo-tile div:only-of-type > picture,
+.teaser-content.logo-tile .preview-image:first-child > picture,
+.teaser-content.logo-tile .logo-reverse > picture,
+.teaser-content.logo-tile .image-container.background-default .preview-image:last-child > picture,
+.teaser-content.logo-tile .image-container.background-default.has-color-logo .logo-color > picture, .teaser-content.image--tile.media-top .node--customer-story div:only-of-type > picture,
+.teaser-content.image--tile.media-top .node--customer-story .preview-image:first-child > picture,
+.teaser-content.image--tile.media-top .node--customer-story .logo-reverse > picture,
+.teaser-content.image--tile.media-top .node--customer-story .image-container.background-default .preview-image:last-child > picture,
+.teaser-content.image--tile.media-top .node--customer-story .image-container.background-default.has-color-logo .logo-color > picture {
+  width: 70%;
+  margin: auto;
+}
+.teaser-content.logo-tile div:only-of-type img,
+.teaser-content.logo-tile .preview-image:first-child img,
+.teaser-content.logo-tile .logo-reverse img,
+.teaser-content.logo-tile .image-container.background-default .preview-image:last-child img,
+.teaser-content.logo-tile .image-container.background-default.has-color-logo .logo-color img, .teaser-content.image--tile.media-top .node--customer-story div:only-of-type img,
+.teaser-content.image--tile.media-top .node--customer-story .preview-image:first-child img,
+.teaser-content.image--tile.media-top .node--customer-story .logo-reverse img,
+.teaser-content.image--tile.media-top .node--customer-story .image-container.background-default .preview-image:last-child img,
+.teaser-content.image--tile.media-top .node--customer-story .image-container.background-default.has-color-logo .logo-color img {
+  width: auto;
+  height: auto;
+  max-height: 70%;
+  max-width: 70%;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+}
+.teaser-content {
+  /* MEDIA-LEFT alignment overrides */
+}
+.teaser-content.media-left .company_logo,
+.teaser-content.media-left .image-container {
+  padding: 0;
+  margin-bottom: var(--xs);
+}
+.teaser-content.media-left .content-container {
+  padding: 0;
+  margin: 0;
+}
+.teaser-content.media-left .content-container:first-child {
+  grid-column: 1/-1;
+}
+.teaser-content.media-left .content-container h3 {
+  font-weight: 500;
+  font-stretch: normal;
+  color: var(--headlineColor);
+  max-width: 75ch;
+  font-size: 1em;
+  font-size: clamp(1em, 0.5944rem + 0.5495vw, 1.125em);
+  line-height: 1.3125;
+  letter-spacing: 0;
+}
+@media print {
+  .teaser-content.media-left .content-container h3 {
+    font-size: 10pt;
+    line-height: 13pt;
+  }
+}
+.teaser-content.media-left a.teaser-card-link,
+.teaser-content.media-left .teaser-card-static {
+  padding: var(--sm) var(--lg) var(--xxxs) var(--sm);
+}
+.teaser-content.media-left.image--icon .company_logo > div,
+.teaser-content.media-left.image--icon .company_logo figure,
+.teaser-content.media-left.image--icon .image-container > div,
+.teaser-content.media-left.image--icon .image-container figure {
+  height: 100%;
+  width: 100%;
+}
+.teaser-content.media-left.image--icon .company_logo img,
+.teaser-content.media-left.image--icon .company_logo img[src$=".svg"],
+.teaser-content.media-left.image--icon .image-container img,
+.teaser-content.media-left.image--icon .image-container img[src$=".svg"] {
+  height: auto;
+  margin-bottom: auto;
+}
+.teaser-content.media-left.image--icon .image-container,
+.teaser-content.media-left.image--icon .company_logo,
+.teaser-content.media-left.image--icon a.teaser-card-link .image-container,
+.teaser-content.media-left.image--icon a.teaser-card-link .company_logo,
+.teaser-content.media-left.image--icon .teaser-card-static .image-container,
+.teaser-content.media-left.image--icon .teaser-card-static .company_logo {
+  padding: 0;
+}
+.teaser-content.media-left.image--icon:not(.teaser-card),
+.teaser-content.media-left.image--icon a.teaser-card-link,
+.teaser-content.media-left.image--icon .teaser-card-static {
+  display: grid;
+  gap: 0 var(--sm);
+  grid-template-columns: var(--xl) 1fr;
+}
+.teaser-content.media-left.image--icon:not(.teaser-card) + .tile-tags,
+.teaser-content.media-left.image--icon a.teaser-card-link + .tile-tags,
+.teaser-content.media-left.image--icon .teaser-card-static + .tile-tags {
+  margin: 0 var(--sm);
+}
+.teaser-content.media-left.image--tile a.teaser-card-link,
+.teaser-content.media-left.image--tile .teaser-card-static {
+  padding-top: var(--sm);
+}
+.teaser-content.media-left.image--tile a.teaser-card-link .content-container:first-child,
+.teaser-content.media-left.image--tile .teaser-card-static .content-container:first-child {
+  padding-top: 0;
+}
+.teaser-content.media-left.image--tile a.teaser-card-link .video,
+.teaser-content.media-left.image--tile a.teaser-card-link .image-container,
+.teaser-content.media-left.image--tile .teaser-card-static .video,
+.teaser-content.media-left.image--tile .teaser-card-static .image-container {
+  border-radius: 0;
+}
+.teaser-content.media-left.image--tile a.teaser-card-link .image-container,
+.teaser-content.media-left.image--tile .teaser-card-static .image-container {
+  overflow: visible;
+}
+.teaser-content.media-left.image--tile .image-container {
+  margin-bottom: var(--xs);
+}
+.teaser-content.media-left.image--tile .image-container img {
+  margin-bottom: auto;
+}
+.teaser-content.media-left.image--tile:not(.teaser-card),
+.teaser-content.media-left.image--tile a.teaser-card-link,
+.teaser-content.media-left.image--tile .teaser-card-static {
+  display: grid;
+  gap: 0 var(--sm);
+  grid-template-columns: minmax(20%, 33%) auto;
+}
+.teaser-content.media-left.image--tile:not(.teaser-card) + .tile-tags,
+.teaser-content.media-left.image--tile a.teaser-card-link + .tile-tags,
+.teaser-content.media-left.image--tile .teaser-card-static + .tile-tags {
+  margin: 0 var(--sm);
+}
+.teaser-content.media-left.image--tile:not(.teaser-card) .content-container,
+.teaser-content.media-left.image--tile a.teaser-card-link .content-container,
+.teaser-content.media-left.image--tile .teaser-card-static .content-container {
+  min-width: 17ch;
+}
+.teaser-content.media-left a.teaser-card-link > svg,
+.teaser-content.media-left .teaser-card-static > svg {
+  bottom: calc(var(--sm) + var(--xxxs));
+}
+@media screen and (min-width: 31.25em) {
+  .teaser-content.media-left:not(.teaser-card) {
+    padding: 0 var(--xs) var(--xs) 0;
+  }
+}
+.teaser-content {
+  /** End media-left overrides **/
+}
+.teaser-content.media-left .node--customer-story .preview-image, .teaser-content.image--icon .node--customer-story .preview-image, .teaser-content.media-left.logo-tile .preview-image {
+  margin-bottom: auto;
+  display: block;
+}
+.teaser-content.media-left .node--customer-story .image-container, .teaser-content.image--icon .node--customer-story .image-container, .teaser-content.media-left.logo-tile .image-container {
+  background: none;
+  height: auto;
+}
+.teaser-content.media-left .node--customer-story .logo-reverse, .teaser-content.image--icon .node--customer-story .logo-reverse, .teaser-content.media-left.logo-tile .logo-reverse {
+  display: none;
+}
+.teaser-content.media-left .node--customer-story picture, .teaser-content.image--icon .node--customer-story picture, .teaser-content.media-left.logo-tile picture {
+  width: auto;
+  margin: unset;
+}
+.teaser-content.media-left .node--customer-story img, .teaser-content.image--icon .node--customer-story img, .teaser-content.media-left.logo-tile img {
+  max-width: 100%;
+  max-height: 100%;
+  position: relative;
+}
+.teaser-content.media-left .node--customer-story, .teaser-content.image--icon .node--customer-story, .teaser-content.media-left.logo-tile {
+  /* If the logo-color field is authored, we will use that, because the
+     preview-image (Coveo) field can contain reversed images.
+  */
+}
+.teaser-content.media-left .node--customer-story .has-color-logo .preview-image,
+.teaser-content.media-left .node--customer-story .has-color-logo .logo-reverse, .teaser-content.image--icon .node--customer-story .has-color-logo .preview-image,
+.teaser-content.image--icon .node--customer-story .has-color-logo .logo-reverse, .teaser-content.media-left.logo-tile .has-color-logo .preview-image,
+.teaser-content.media-left.logo-tile .has-color-logo .logo-reverse {
+  display: none;
+}
+.teaser-content.media-left .node--customer-story .has-color-logo .logo-color, .teaser-content.image--icon .node--customer-story .has-color-logo .logo-color, .teaser-content.media-left.logo-tile .has-color-logo .logo-color {
+  display: flex;
+  margin: 0;
+  width: 100%;
+  margin-bottom: auto;
+}
+
+/** Content display logic **/
+.teaser-content a.node--press-release p.teaser-metadata,
+.teaser-content a.node--news-coverage p.teaser-metadata,
+.show-metadata p.teaser-metadata {
+  display: inline-block;
+}
+
+.hide-metadata p.teaser-metadata,
+.hide-body .teaser-content p:not([class]),
+.hide-body .teaser-content p.teaser-body,
+.hide-tags .tile-tags,
+.hide-eyebrow .teaser-content p.teaser-eyebrow {
+  display: none;
+}
+
+.grid-section {
+  flex-direction: column;
+  display: block;
+  position: relative;
+}
+.grid-section .intro-copy {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--xl);
+  position: relative;
+  z-index: 1;
+}
+@media screen and (max-width: 31.188em) {
+  .grid-section .intro-copy {
+    align-items: flex-start;
+  }
+}
+.grid-section h3,
+.grid-section .views-row h2 {
+  font-weight: 500;
+  font-stretch: normal;
+  color: var(--headlineColor);
+  max-width: 60ch;
+  font-size: 1.1875em;
+  line-height: 1.3125;
+  letter-spacing: 0;
+  font-size: clamp(1.1875em, 0.1736rem + 1.3736vw, 1.5em);
+  text-wrap: balance;
+}
+@media screen and (min-width: 85.375em) {
+  .grid-section h3,
+  .grid-section .views-row h2 {
+    line-height: 1.2;
+    letter-spacing: -0.00825em;
+  }
+}
+@media print {
+  .grid-section h3,
+  .grid-section .views-row h2 {
+    font-size: 12pt;
+    line-height: 18pt;
+  }
+}
+.grid-section h3,
+.grid-section .views-row h2 {
+  margin-bottom: var(--xxs);
+}
+.grid-section.tile--media-left .tile-container {
+  --cardGap: var(--sm);
+}
+.grid-section.featured h3,
+.grid-section.featured .views-row h2 {
+  font-weight: 500;
+  font-stretch: normal;
+  color: var(--headlineColor);
+  max-width: 50ch;
+  font-size: 1.5em;
+  line-height: 1.08325;
+  letter-spacing: -0.00835em;
+  font-size: clamp(1.5em, 0.2833rem + 1.6484vw, 1.875em);
+  text-wrap: balance;
+}
+@media screen and (min-width: 85.375em) {
+  .grid-section.featured h3,
+  .grid-section.featured .views-row h2 {
+    line-height: 1.2;
+    letter-spacing: -0.01675em;
+  }
+}
+@media print {
+  .grid-section.featured h3,
+  .grid-section.featured .views-row h2 {
+    font-size: 15pt;
+    line-height: 20pt;
+  }
+}
+.grid-section.featured .media-left h3 {
+  font-weight: 500;
+  font-stretch: normal;
+  color: var(--headlineColor);
+  max-width: 60ch;
+  font-size: 1.1875em;
+  line-height: 1.3125;
+  letter-spacing: 0;
+  font-size: clamp(1.1875em, 0.1736rem + 1.3736vw, 1.5em);
+  text-wrap: balance;
+}
+@media screen and (min-width: 85.375em) {
+  .grid-section.featured .media-left h3 {
+    line-height: 1.2;
+    letter-spacing: -0.00825em;
+  }
+}
+@media print {
+  .grid-section.featured .media-left h3 {
+    font-size: 12pt;
+    line-height: 18pt;
+  }
+}
+.grid-section .tile-container {
+  width: 100%;
+}
+@media screen and (max-width: 31.188em) {
+  .grid-section .tile-container {
+    width: 100%;
+    margin: 0;
+  }
+}
+.grid-section .tile-container + .more .tile-content {
+  border: 0.063em solid transparent;
+}
+.grid-section .tile-container + .more .tile-content:hover {
+  position: relative;
+  text-decoration: none;
+}
+.grid-section .tile-container + .more .tile-content:hover:before {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0.25em;
+  bottom: 0;
+  left: 0;
+  background-color: var(--linkColor);
+  transition: width 0.3s ease;
+}
+.grid-section .tile-container + .more .tile-content:hover {
+  /* Input wrapper = :focus-within inside span */
+}
+.grid-section .tile-container + .more .tile-content:hover:before {
+  bottom: -0.25em;
+}
+@media (hover: hover) {
+  .grid-section .tile-container + .more .tile-content:hover:hover:before, .grid-section .tile-container + .more .tile-content:hover.active:before, .grid-section .tile-container + .more .tile-content:hover.is-active:before, .grid-section .tile-container + .more .tile-content:hover.js-is-actve:before {
+    width: 100%;
+    right: 0;
+    z-index: 1;
+  }
+}
+.grid-section .tile-container + .more .tile-content:hover {
+  border: 0.063em solid var(--cardBorderHover);
+  box-shadow: 0 0.125em 0.375em 0 rgba(0, 0, 0, 0.1);
+  box-shadow: var(--cardShadow);
+}
+.grid-section .tile-container .views-row {
+  height: 100%;
+}
+.grid-section .tile-container .views-row + .more-link {
+  grid-column: 1/-1;
+}
+.grid-section .tile-container > .paragraph,
+.grid-section .tile-container .field--type-entity-reference,
+.grid-section .tile-container .field__item {
+  height: 100%;
+}
+@media screen and (min-width: 73.813em) {
+  .grid-section .tile-container > div:only-child {
+    max-width: 50ch;
+    margin: 0 auto;
+  }
+  .grid-section .tile-container > div:only-child.tile-container {
+    max-width: 100%;
+  }
+}
+.grid-section .tile-container a.teaser-content:hover {
+  background: var(--cardHoverBackground);
+}
+.grid-section .tile-container .views-element-container {
+  display: contents;
+}
+.grid-section .full-width {
+  grid-column: 1/-1;
+}
+.grid-section .full-width .more-link {
+  width: fit-content;
+  block-size: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+.grid-section .full-width .more-link a {
+  max-width: unset;
+  justify-content: center;
+}
+.grid-section .view-all-link a.text-arrow,
+.grid-section .more-link a {
+  font-weight: 500;
+  font-stretch: normal;
+  color: var(--headlineColor);
+  max-width: 75ch;
+  font-size: 1em;
+  font-size: clamp(1em, 0.5944rem + 0.5495vw, 1.125em);
+  line-height: 1.3125;
+  letter-spacing: 0;
+}
+@media print {
+  .grid-section .view-all-link a.text-arrow,
+  .grid-section .more-link a {
+    font-size: 10pt;
+    line-height: 13pt;
+  }
+}
+.grid-section .view-all-link a.text-arrow,
+.grid-section .more-link a {
+  display: flex;
+  margin-top: 0;
+  margin-bottom: 0;
+  color: var(--linkColor);
+}
+.grid-section .more-link {
+  grid-column: 1/-1;
+}
+@media screen and (min-width: 31.25em) {
+  .grid-section .more-link {
+    text-align: center;
+  }
+}
+.grid-section .more-link a {
+  position: relative;
+  text-decoration: none;
+}
+.grid-section .more-link a:before {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0.125em;
+  bottom: 0;
+  left: 0;
+  background-color: var(--linkColor);
+  transition: width 0.3s ease;
+}
+.grid-section .more-link a {
+  /* Input wrapper = :focus-within inside span */
+}
+.grid-section .more-link a:before {
+  bottom: -0.125em;
+}
+@media (hover: hover) {
+  .grid-section .more-link a:hover:before, .grid-section .more-link a.active:before, .grid-section .more-link a.is-active:before, .grid-section .more-link a.js-is-actve:before {
+    width: 100%;
+    right: 0;
+    z-index: 1;
+  }
+}
+.grid-section .more-link a {
+  margin-left: auto;
+  margin-right: auto;
+  width: fit-content;
+}

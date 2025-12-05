@@ -1,0 +1,723 @@
+@use "../../base/scss/variables" as v;
+@use "../../base/scss/mixins" as mixin;
+
+.teaser-item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+
+  a {
+    text-decoration: none;
+  }
+
+  @media screen and (min-width: v.$break1) {
+    height: 100%;
+  }
+}
+
+.teaser-content {
+  a {
+    text-decoration: none;
+  }
+
+  /* Image and content container - base styles for media-top */
+  .content-container {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    flex: 1;
+
+    @media screen and (min-width: v.$break1) {
+      padding: 0 var(--xs) 0 0;
+    }
+  }
+
+  .image-container div {
+    height: 100%;
+  }
+
+  .logo-reverse,
+  .flag.brandfolder {
+    display: none; // Default hidden, only display in some Customer Story instances
+  }
+
+  ul {
+    li.teaser-link {
+      &.field__item {
+        height: auto;
+      }
+    }
+  }
+
+  /* Base text styles for clickable and non-clickable tiles */
+  // CTA Link field
+  .teaser-link {
+
+    a.text,
+    a.text-arrow {
+      margin: 0;
+    }
+  }
+
+  p,
+  li {
+    margin: 0;
+    padding: 0 0 var(--xs);
+
+    &.teaser-eyebrow,
+    &.teaser-metadata {
+      @include mixin.fine-print();
+      opacity: .6;
+      pointer-events: none;
+    }
+
+    &.teaser-eyebrow {
+      padding-bottom: var(--xxxs);
+      text-transform: uppercase;
+
+      &+.covoe-tile-super-title {
+        display: none; // Don't display 2 "eyebrow" items if both exist
+      }
+    }
+
+    &.teaser-metadata {
+      .teaser-date {
+        text-transform: uppercase;
+
+        &+.teaser-readtime {
+          &:before {
+            content: "• ";
+            display: inline;
+          }
+        }
+      }
+    }
+
+    // By default, we hide in most instances (can unhide via class on Kevin)
+    &.teaser-metadata {
+      display: none;
+      margin-top: auto;
+    }
+
+    a {
+      &.text {
+        @include mixin.animate-underline();
+        display: inline-block;
+        margin-bottom: var(--xs);
+      }
+
+      &.button {
+        margin: var(--xxxs) var(--xs) 0 0;
+      }
+    }
+
+    &:last-child {
+      a.text {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  li {
+    list-style-type: none;
+    @include mixin.size-6();
+  }
+
+  h3 {
+    @include mixin.size-4();
+  }
+
+  h4 {
+    @include mixin.size-5();
+  }
+
+  /* Clickable tiles (aka "card" styles) **/
+  .teaser-card-link {
+
+    // Scale images inside container on hover
+    img {
+      transition: .5s ease-in-out;
+      -webkit-font-smoothing: subpixel-antialiased;
+    }
+
+    &:hover img,
+    &:focus img {
+      transform: scale(1.02);
+    }
+  }
+
+  .teaser-card-link,
+  .teaser-card-static {
+    display: flex;
+    flex-direction: column;
+
+    .content-container {
+      padding: 0 var(--lg) 0 var(--md);
+    }
+
+    // Card styles mean all inner text/links change to --card variables
+    --headlineColor: var(--cardHeadlineColor);
+    --copyColor: var(--cardCopyColor);
+    --linkColor: var(--cardLinkColor);
+  }
+
+  .teaser-card-static {
+    overflow: hidden;
+    border-radius: inherit;
+  }
+
+  &.teaser-card {
+
+    // Do this for all cards except for (non-clickable) tile treated tiles
+    &:not(.tile-treatment) {
+      @include mixin.animate-underline($color: var(--accentColor));
+      box-shadow: var(--cardHoverShadow);
+
+      @media screen and (min-width: v.$break1) {
+        box-shadow: var(--cardShadow);
+      }
+
+      @media (hover: hover) {
+
+        // Adjust animate-underline to accomodate border-radius
+        // Make the underline portion taller but crop it using a gradient - this way it gets rounded border
+        &:before {
+          border-radius: 0 0 var(--cardRadius) var(--cardRadius);
+          height: 1rem;
+          background: linear-gradient(0deg, var(--accentColor), 0.2em, transparent 0%);
+        }
+
+        &:hover {
+          background: var(--cardHoverBackground);
+          box-shadow: var(--cardHoverShadow);
+          border: 0.063em solid var(--cardHoverBorder);
+        }
+
+        &:active,
+        &:focus {
+          background-color: var(--cardFocusBackground);
+          border: 0.063em solid var(--cardFocusBorder);
+          text-decoration: none;
+        }
+      }
+    }
+
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--cardBackground);
+    border: 0.063em solid var(--cardHoverBorder);
+    border-radius: var(--cardRadius);
+
+    @media screen and (min-width: v.$break1) {
+      border: 0.063em solid var(--cardBorder);
+      border-radius: var(--cardRadius);
+    }
+
+    .image-container {
+      padding: 0 var(--md);
+    }
+
+    .teaser-card-link,
+    .teaser-card-static {
+      padding-top: var(--md);
+      padding-bottom: var(--xs); //xs + xs = md
+      height: 100%;
+      position: relative;
+    }
+  }
+
+  // Tile arrow
+  .teaser-card-link>svg,
+  .teaser-card-static>svg,
+  .content-container>svg {
+    height: .9rem;
+    width: .9rem;
+    position: absolute;
+    bottom: calc(var(--md) + var(--xxxs));
+    right: calc(var(--md) - var(--xxxs));
+    transform: rotate(270deg);
+    fill: transparent;
+    stroke: var(--accentColor);
+    stroke-width: 3px;
+    stroke-linecap: round;
+  }
+
+  /* Clickable tags - only exist on Entity References, Coveo results */
+  .tile-tags {
+    @include mixin.fine-print();
+    width: auto;
+    display: flex;
+    margin: calc(var(--xxs) * -1) var(--md) 0 var(--md); // Total vertical margin between text above tags & tags = sm
+    padding: var(--sm) 0;
+    max-width: 100%;
+    border-top: 1px solid var(--cardInnerBorder);
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--sm) var(--xxs);
+
+    a {
+      //CoveoResult tags
+      // Basic global colors and padding is in atoms/tags-badges
+      // The below is to ensure clickable area is at least 44px tall (for a11y)
+      // Vertical flex gap is slightly larger for this reason
+      position: relative;
+
+      &:before {
+        display: block;
+        content: "";
+        min-height: 44px;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        left: 0;
+        top: -40%;
+      }
+    }
+
+    &:empty {
+      display: none;
+    }
+
+    // Template Gallery complexity levels use tag region
+    // Should this be in a different file?
+    &.tg-tags {
+      .complexity-value {
+        display: flex;
+        align-items: center;
+        position: relative;
+        padding-left: calc(24px + var(--xxs));
+
+        span {
+          display: inline-block;
+        }
+
+        [role="button"] {
+          &.js-enabled {
+            cursor: pointer;
+
+            &:hover {
+              color: var(--cardLinkColor);
+            }
+          }
+
+          &:before {
+            content: url("/themes/custom/valinor/images/icon-na-complexity.svg{{ CACHEBUST }}");
+            width: 24px;
+            height: 24px;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            cursor: auto;
+          }
+
+          &[data-level*="9882"]:before {
+            content: url("/themes/custom/valinor/images/icon-low-complexity.svg{{ CACHEBUST }}");
+          }
+
+          &[data-level*="9883"]:before {
+            content: url("/themes/custom/valinor/images/icon-medium-complexity.svg{{ CACHEBUST }}");
+          }
+
+          &[data-level*="9884"]:before {
+            content: url("/themes/custom/valinor/images/icon-high-complexity.svg{{ CACHEBUST }}");
+          }
+        }
+      }
+    }
+
+  }
+
+  /** Image sizing - assumes "media-top" alignment as default **/
+  // 1. Small media size ("Icon")
+  //    This is the default image size for Kevin and similar components.
+  &.image--icon {
+
+    .company_logo,
+    //Coveo selector
+    .image-container {
+      display: flex;
+      align-items: flex-end;
+      box-sizing: content-box;
+      margin: 0 0 var(--sm) 0;
+      max-height: var(--xl);
+      max-width: calc(var(--xl) * 3);
+      height: var(--xl);
+
+      @media screen and (min-width: v.$break1) {
+        padding: 0 var(--xs) 0 0;
+      }
+
+      picture {
+        height: 100%;
+      }
+
+      figure {
+        max-width: inherit;
+        height: inherit;
+      }
+
+      img,
+      svg {
+        max-height: 4em;
+        width: auto;
+        fill: var(--headlineColor);
+        max-height: 100%;
+
+        &[src$=".svg"] {
+          height: 100%;
+        }
+      }
+
+      span {
+        // Coveo sometimes adds spans
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    a.teaser-card-link,
+    .teaser-card-static {
+
+      .image-container,
+      .company_logo {
+        @media screen and (min-width: v.$break1) {
+          padding: 0 var(--md);
+        }
+      }
+    }
+  }
+
+  // 2. Large size ("Tile")
+  &.image--tile {
+    .responsive-video {
+      margin-bottom: var(--sm);
+
+      @media screen and (min-width: v.$break1) {
+        margin: 0 var(--md) var(--sm) 0;
+        // width: calc(100% - var(--xl));
+      }
+    }
+
+    .video {
+      margin-bottom: var(--sm);
+    }
+
+    .image-container {
+      margin: 0 0 var(--sm) 0;
+      width: 100%;
+      max-width: none;
+      display: block;
+
+      @media screen and (min-width: v.$break1) {
+        padding: 0 var(--md) 0 0;
+      }
+
+      img {
+        width: 100%;
+      }
+    }
+
+    // Clickable version is a "full bleed" image with no padding
+    a.teaser-card-link,
+    .teaser-card-static {
+      padding-top: 0;
+      position: relative;
+
+      .video,
+      .image-container {
+        border-radius: var(--cardRadius) var(--cardRadius) 0 0;
+        padding: 0;
+        margin: 0 0 var(--sm) 0;
+        overflow: hidden;
+      }
+
+      // If no image in larger size tile, add padding back to top (remove "full bleed" effect)
+      .content-container:first-child {
+        padding-top: var(--md);
+      }
+    }
+  }
+
+  // 3. Large Customer Story Logo Tile - full bleed with reversed logo
+  //    Assumes Customer Story, media-top, large "Tile" size image
+  &.logo-tile,
+  &.image--tile.media-top .node--customer-story {
+    .image-container {
+      background-color: var(--drawerBackground);
+      border-radius: var(--cardRadius) var(--cardRadius) 0 0;
+      position: relative;
+      aspect-ratio: 16/9;
+      padding: 0;
+    }
+
+    /* A user can author up to 3 logo fields and a custom background color for the tile.
+      The 3 logo fields are inconsistently authored - only 1 or all 3 can be authored at any time.
+      The below tries to determine which shows for large media-top Customer tiles only.
+      The reverse logo option does not work well over our lighter default top tile background.
+
+      * preview-image = can contain a full color or reverse logo
+      * logo-color = full color logo
+      * logo-reverse = reverse/white logo
+
+      * Scenario 1: all 3 fields authored
+        a. Custom background color authored = show logo-reverse
+        b. Default background color = show logo-color
+      * Scenario 2: preview-image and logo-color authored
+        a. Custom background color authored = show preview-image (assume authored for use over color)
+        b. Default background color = show logo-color (because preview-image could be reversed)
+      * Scenario 3: preview-image and logo-reverse authored
+        a. Custom background color authored = show logo-reverse
+        b. Default background color = show preview-image (risk: could still be reversed)
+      * Scenario 4: logo-color and logo-reverse authored
+        a. Custom background color authored = show logo-reverse
+        b. Default background color = show logo-color
+      * Scenario 5: only one field authored = show that field
+    */
+
+    .preview-image,
+    .logo-color,
+    .image-container.background-default .logo-reverse {
+      display: none;
+    }
+
+    div:only-of-type,
+    .preview-image:first-child,
+    .logo-reverse,
+    .image-container.background-default .preview-image:last-child,
+    .image-container.background-default.has-color-logo .logo-color {
+      display: flex;
+      margin: 0;
+      width: 100%;
+
+      >picture {
+        width: 70%;
+        margin: auto;
+      }
+
+      img {
+        width: auto;
+        height: auto;
+        max-height: 70%;
+        max-width: 70%;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin: auto;
+      }
+    }
+  }
+
+  /* MEDIA-LEFT alignment overrides */
+  // Different orientation of image impacts font size, padding, image size, and how content is positioned within tile
+  &.media-left {
+
+    .company_logo,
+    .image-container {
+      padding: 0;
+      margin-bottom: var(--xs);
+    }
+
+    .content-container {
+      padding: 0;
+      margin: 0;
+
+      &:first-child {
+        // If no image, content should span full tile width/grid
+        grid-column: 1/-1;
+      }
+
+      h3 {
+        // Smaller size by default for media-left ("featured" Kevin will increase to size-4)
+        @include mixin.size-5();
+      }
+    }
+
+    a.teaser-card-link,
+    .teaser-card-static {
+      padding: var(--sm) var(--lg) var(--xxxs) var(--sm);
+    }
+
+    // Small image adjustments for media-left - grid rules contain image width instead
+    &.image--icon {
+
+      .company_logo,
+      .image-container {
+
+        >div,
+        figure {
+          height: 100%;
+          width: 100%;
+        }
+
+        img,
+        img[src$=".svg"] {
+          height: auto;
+          margin-bottom: auto;
+        }
+      }
+
+      &,
+      a.teaser-card-link,
+      .teaser-card-static {
+
+        .image-container,
+        .company_logo {
+          padding: 0;
+        }
+      }
+
+      // Grid rules for inside tile
+      // Using grid (not flex) to keep spacing consistent across all tiles
+      &:not(.teaser-card),
+      a.teaser-card-link,
+      .teaser-card-static {
+        display: grid;
+        gap: 0 var(--sm);
+        grid-template-columns: var(--xl) 1fr;
+
+        &+.tile-tags {
+          margin: 0 var(--sm);
+        }
+      }
+    }
+
+    // Large image adjustments for media-left - unlike media-top, image has padding and is not full bleed
+    &.image--tile {
+
+      a.teaser-card-link,
+      .teaser-card-static {
+        padding-top: var(--sm);
+
+        .content-container:first-child {
+          padding-top: 0;
+        }
+
+        .video,
+        .image-container {
+          border-radius: 0;
+        }
+
+        .image-container {
+          overflow: visible;
+        }
+      }
+
+      .image-container {
+        margin-bottom: var(--xs);
+
+        img {
+          margin-bottom: auto;
+        }
+      }
+
+      // Grid rules for inside tile
+      // Using grid (not flex) to keep spacing consistent across all tiles
+      &:not(.teaser-card),
+      a.teaser-card-link,
+      .teaser-card-static {
+        display: grid;
+        gap: 0 var(--sm);
+        grid-template-columns: minmax(20%, 33%) auto;
+
+        &+.tile-tags {
+          margin: 0 var(--sm);
+        }
+
+        .content-container {
+          min-width: 17ch;
+        }
+      }
+    }
+
+    // Arrow adjustments for media-left clickable tiles (account for less padding on tile)
+    a.teaser-card-link,
+    .teaser-card-static {
+      >svg {
+        bottom: calc(var(--sm) + var(--xxxs));
+      }
+    }
+
+    // Non-clickable tiles feel in sync with grid of linked tiles/teaser cards
+    &:not(.teaser-card) {
+      @media screen and (min-width: v.$break1) {
+        padding: 0 var(--xs) var(--xs) 0;
+      }
+    }
+  }
+
+  /** End media-left overrides **/
+
+  // Customer Story logo tiles are no longer a "full bleed" style if media-left or image--icon is chosen
+  // We use the full color logo and maintain tile padding
+  &.media-left .node--customer-story,
+  &.image--icon .node--customer-story,
+  &.media-left.logo-tile {
+    .preview-image {
+      margin-bottom: auto;
+      display: block;
+    }
+
+    .image-container {
+      background: none;
+      height: auto;
+    }
+
+    .logo-reverse {
+      display: none;
+    }
+
+    picture {
+      width: auto;
+      margin: unset;
+    }
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      position: relative;
+    }
+
+    /* If the logo-color field is authored, we will use that, because the
+       preview-image (Coveo) field can contain reversed images.
+    */
+    .has-color-logo {
+
+      .preview-image,
+      .logo-reverse {
+        display: none;
+      }
+
+      .logo-color {
+        display: flex;
+        margin: 0;
+        width: 100%;
+        margin-bottom: auto;
+      }
+    }
+  }
+}
+
+
+/** Content display logic **/
+// PR and News entity ref teasers default to showing metadata
+// Other content type teasers show when explicitly asked to by parent Kevin/Coveo class
+.teaser-content a.node--press-release p.teaser-metadata,
+.teaser-content a.node--news-coverage p.teaser-metadata,
+.show-metadata p.teaser-metadata {
+  display: inline-block;
+}
+
+// Teaser body and tags are visible by default, unless hidden by parent Kevin/Coveo class
+.hide-metadata p.teaser-metadata,
+.hide-body .teaser-content p:not([class]),
+.hide-body .teaser-content p.teaser-body,
+.hide-tags .tile-tags,
+.hide-eyebrow .teaser-content p.teaser-eyebrow {
+  display: none;
+}

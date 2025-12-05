@@ -1,0 +1,264 @@
+@use "./variables" as v;
+
+/* ************************************ */
+//
+//  All SCSS mixin, extend and function includes
+//
+/* ************************************ */
+
+@mixin headline($type: "bold") {
+    @if ($type =="bold") {
+        font-weight: v.$bold;
+    }
+
+    @else {
+        font-weight: v.$med;
+    }
+
+    font-stretch: normal;
+    color: var(--headlineColor);
+}
+
+@mixin body-copy {
+    font-weight: v.$reg;
+    font-stretch: normal;
+    color: var(--copyColor);
+}
+
+@mixin size-0 {
+    @include headline(bold);
+    max-width: 26ch;
+    font-size: 3em;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    font-size: clamp(3em, -4.3001rem + 9.8901vw, 5.25em);
+    text-wrap: balance;
+
+    // [lang="ja"] & {
+    //   word-break: keep-all;
+    // }
+    @media screen and (min-width: v.$sizing-mid) {
+        line-height: .95235;
+        letter-spacing: -0.03575em;
+    }
+}
+
+@mixin size-1 {
+    @include headline(bold);
+    max-width: 32ch;
+    font-size: 2.75em;
+    line-height: 1;
+    letter-spacing: -0.02275em;
+    font-size: clamp(2.75em, -1.3056rem + 5.4945vw, 4em);
+    text-wrap: balance;
+
+    // [lang="ja"] & {
+    //   word-break: keep-all;
+    // }
+    @media screen and (min-width: v.$sizing-mid) {
+        line-height: .9375;
+        letter-spacing: -0.03125em;
+    }
+
+    @media print {
+        font-size: 41pt;
+        line-height: 46pt;
+    }
+}
+
+@mixin size-2 {
+    @include headline(bold);
+    max-width: 35ch;
+    font-size: 2.125em;
+    line-height: 1.0295;
+    letter-spacing: -0.01480em;
+    font-size: clamp(2.125em, -0.7139rem + 3.8462vw, 3em);
+    text-wrap: balance;
+
+    // [lang="ja"] & {
+    //   word-break: keep-all;
+    // }
+    @media screen and (min-width: v.$sizing-mid) {
+        line-height: 1.1;
+        letter-spacing: -0.020915em;
+    }
+
+    @media print {
+        font-size: 26pt;
+        line-height: 30pt;
+    }
+}
+
+@mixin size-3 {
+    @include headline(med);
+    max-width: 50ch;
+    font-size: 1.5em;
+    line-height: 1.08325;
+    letter-spacing: -0.00835em;
+    font-size: clamp(1.5em, 0.2833rem + 1.6484vw, 1.875em);
+    text-wrap: balance;
+
+    // [lang="ja"] & {
+    //   word-break: keep-all;
+    // }
+    @media screen and (min-width: v.$sizing-mid) {
+        line-height: 1.2;
+        letter-spacing: -0.01675em;
+    }
+
+    @media print {
+        font-size: 15pt;
+        line-height: 20pt;
+    }
+}
+
+@mixin size-4 {
+    @include headline(med);
+    max-width: 60ch;
+    font-size: 1.1875em;
+    line-height: 1.3125;
+    letter-spacing: 0;
+    font-size: clamp(1.1875em, 0.1736rem + 1.3736vw, 1.5em);
+    text-wrap: balance;
+
+    // [lang="ja"] & {
+    //   word-break: keep-all;
+    // }
+    @media screen and (min-width: v.$sizing-mid) {
+        line-height: 1.2;
+        letter-spacing: -0.00825em;
+    }
+
+    @media print {
+        font-size: 12pt;
+        line-height: 18pt;
+    }
+}
+
+@mixin size-5 {
+    @include headline(med);
+    max-width: 75ch;
+    font-size: 1em;
+    font-size: clamp(1em, 0.5944rem + 0.5495vw, 1.125em);
+    line-height: 1.3125;
+    letter-spacing: 0;
+
+    @media print {
+        font-size: 10pt;
+        line-height: 13pt;
+    }
+}
+
+@mixin size-6 {
+    //bodycopy
+    @include body-copy();
+    max-width: 75ch;
+    font-size: 1em;
+    font-size: clamp(1em, 0.5944rem + 0.5495vw, 1.125em);
+    line-height: 1.3125;
+    letter-spacing: 0;
+
+    @media print {
+        font-size: 10pt;
+        line-height: 13pt;
+    }
+}
+
+@mixin fine-print {
+    @include body-copy();
+    max-width: 82ch;
+    font-size: 0.875em;
+    line-height: 1.3575;
+    letter-spacing: 0;
+    font-size: clamp(0.875em, 0.4694rem + 0.5495vw, 1em);
+
+    @media screen and (min-width: v.$sizing-mid) {
+        line-height: 1.3125;
+    }
+}
+
+
+// Animate underline
+/// Creates animating underline effect on hover or on input focus
+///
+/// $height - height of underline in pixels
+/// $color - underline color
+/// $type - acceptable values: link, input
+/// $position - acceptable value: top, bottom (defaults to top)
+/// $hover - only show underline effect on non-touch devices (defaults to true)
+///
+/// Notes:
+/// For links, you can jQuery toggle the ".is-active" class after including this
+/// and have the animating underline stay on click (example case would be
+/// selected nav or tab)
+/// For inputs, make sure to place this inside the outer wrapper level (span),
+/// not input/select/textarea level since inputs do not support the right
+/// pseduo-classes
+///
+/// @example scss-
+///   span {
+///     input {
+///       /*default input underline fallbacks here*/
+///     }
+///     @include animate-underline(3pixel, var(--cardLinkColor), input);
+///   }
+
+@mixin animate-underline($height: 0.125em, $color: var(--linkColor), $type: link, $position: false, $hover: true) {
+    position: relative;
+    text-decoration: none;
+
+    @if ($hover: true) {
+        @media (hover: hover) {}
+
+        &:before {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: $height;
+            bottom: 0;
+            left: 0;
+            background-color: $color;
+            transition: width .3s ease;
+
+            @if $position {
+                bottom: unset;
+                top: 0;
+            }
+        }
+
+        @if ($hover: true) {}
+    }
+
+    /* Input wrapper = :focus-within inside span */
+    @if $type ==input {
+
+        // (:focus-within not currently supported in Edge & IE)
+        &:focus-within {
+            &:before {
+                width: 100%;
+                right: 0;
+                z-index: 1;
+                border-radius: 0 0 $height $height;
+            }
+        }
+
+        /* Link = :hover state or toggled .is-active class */
+    }
+
+    @else {
+        &:before {
+            bottom: -#{$height};
+        }
+
+        &:hover:before,
+        &.active:before,
+        &.is-active:before,
+        &.js-is-actve:before {
+            @media (hover: hover) {
+                width: 100%;
+                right: 0;
+                z-index: 1;
+            }
+        }
+    }
+}
