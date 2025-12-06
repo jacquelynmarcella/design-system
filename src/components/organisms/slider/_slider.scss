@@ -1,4 +1,7 @@
-.hotsheet-slider {
+@use "../../base/scss/variables" as v;
+@use "../../base/scss/mixins" as mixin;
+
+.slider {
 
     container-type: inline-size;
     container-name: floyd;
@@ -17,7 +20,7 @@
     .intro-copy {
         flex-direction: column;
         align-items: flex-start;
-        @include organism-header();
+        // @include organism-header();
         margin-bottom: var(--xl);
 
         // Leaving text alignment breakpoint based for now, since mixin uses breakpoints
@@ -33,7 +36,7 @@
         .slide-content .copy-container,
         .teaser-content {
             h3 {
-                @include size-3();
+                @include mixin.size-3();
             }
         }
 

@@ -1,0 +1,40 @@
+@use "../../base/scss/variables" as v;
+@use "../../base/scss/mixins" as mixin;
+
+// Regular tags outside tiles
+
+.tags {}
+
+// Tags inside tiles
+.tile-tags {
+    a {
+        @include mixin.fine-print();
+        font-weight: v.$med;
+        position: relative;
+        text-decoration: none;
+        color: var(--cardTagText);
+        background: var(--cardTagBg);
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 2px var(--xxs);
+        display: inline-block;
+
+        &:hover {
+            background: var(--cardTagHoverBg);
+            color: var(--cardTagHoverText);
+        }
+
+        // The below is to ensure clickable area is at least 44px tall (for a11y)
+        // Vertical flex gap is slightly larger for this reason
+        &:before {
+            display: block;
+            content: "";
+            min-height: 44px;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            left: 0;
+            top: -40%;
+        }
+    }
+}

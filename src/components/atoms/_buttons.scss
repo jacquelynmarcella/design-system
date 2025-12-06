@@ -1,0 +1,131 @@
+@use "../../base/scss/variables" as v;
+@use "../../base/scss/mixins" as mixin;
+@use "../../base/scss/helpers";
+
+/* ************************************ */
+//
+//  Button style mixins and classes
+//
+/* ************************************ */
+
+%button {
+    @include mixin.size-5();
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+    transition: all .15s ease;
+    -webkit-appearance: none;
+    background-color: var(--buttonBg);
+    color: var(--buttonText);
+    border: 1px solid var(--buttonBorder);
+    border-radius: 10px;
+
+    &:link,
+    &:visited {
+        color: var(--buttonText);
+    }
+
+    &:hover,
+    &:link:hover,
+    &:focus,
+    &:active {
+        cursor: pointer;
+        background-color: var(--buttonHoverBg);
+        color: var(--buttonHoverText);
+        border: 1px solid var(--buttonHoverBorder);
+        text-decoration: none;
+    }
+
+    @media only print {
+        display: none !important;
+    }
+
+    @media screen and (max-width: v.$break1) {
+        border-radius: 8px;
+    }
+}
+
+%button-default {
+    padding: var(--xs) var(--sm);
+}
+
+%button-compact {
+    padding: var(--xxs) var(--xs);
+}
+
+%button-primary {
+    --buttonBg: var(--primaryButtonBg);
+    --buttonBorder: var(--primaryButtonBorder);
+    --buttonText: var(--primaryButtonText);
+    --buttonHoverBg: var(--primaryButtonHoverBg);
+    --buttonHoverText: var(--primaryButtonHoverText);
+    --buttonHoverBorder: var(--primaryButtonHoverBorder);
+}
+
+%button-secondary {
+    --buttonBg: var(--secondaryButtonBg);
+    --buttonBorder: var(--secondaryButtonBorder);
+    --buttonText: var(--secondaryButtonText);
+    --buttonHoverBg: var(--secondaryButtonHoverBg);
+    --buttonHoverText: var(--secondaryButtonHoverText);
+    --buttonHoverBorder: var(--secondaryButtonHoverBorder);
+}
+
+%button-alternate {
+    --buttonBg: var(--alternateButtonBg);
+    --buttonBorder: var(--alternateButtonBorder);
+    --buttonText: var(--alternateButtonText);
+    --buttonHoverBg: var(--alternateButtonHoverBg);
+    --buttonHoverText: var(--alternateButtonHoverText);
+    --buttonHoverBorder: var(--alternateButtonHoverBorder);
+}
+
+
+@mixin button($type: primary, $padding: default) {
+
+    // Set color
+    @if $type !='none' {
+        @extend %button;
+
+        @if $type =='primary' {
+            @extend %button-primary;
+        }
+
+        @else if $type =='secondary' {
+            @extend %button-secondary;
+        }
+
+        @else if $type =='alternate' {
+            @extend %button-alternate;
+        }
+
+        @else {
+            @extend %button-primary;
+        }
+    }
+
+    // Set padding
+    @if $padding =='compact' {
+        @extend %button-compact;
+    }
+
+    @else {
+        @extend %button-default;
+    }
+}
+
+.button {
+    @include button();
+
+    &.primary {
+        @extend %button-primary;
+    }
+
+    &.secondary {
+        @extend %button-secondary;
+    }
+
+    &.alternate {
+        @extend %button-alternate;
+    }
+}

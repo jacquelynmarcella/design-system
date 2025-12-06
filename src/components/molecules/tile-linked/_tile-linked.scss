@@ -96,7 +96,7 @@
 
     // By default, we hide in most instances (can unhide via class on Kevin)
     &.teaser-metadata {
-      display: none;
+      // display: none;
       margin-top: auto;
     }
 
@@ -233,21 +233,20 @@
   .teaser-card-link>svg,
   .teaser-card-static>svg,
   .content-container>svg {
-    height: .9rem;
-    width: .9rem;
+    height: 26px;
+    width: 26px;
     position: absolute;
     bottom: calc(var(--md) + var(--xxxs));
     right: calc(var(--md) - var(--xxxs));
-    transform: rotate(270deg);
+    transform: rotate(180deg);
     fill: transparent;
-    stroke: var(--accentColor);
-    stroke-width: 3px;
+    // stroke: var(--accentColor);
+    // stroke-width: 1px;
     stroke-linecap: round;
   }
 
   /* Clickable tags - only exist on Entity References, Coveo results */
   .tile-tags {
-    @include mixin.fine-print();
     width: auto;
     display: flex;
     margin: calc(var(--xxs) * -1) var(--md) 0 var(--md); // Total vertical margin between text above tags & tags = sm
@@ -258,77 +257,6 @@
     align-items: flex-start;
     flex-wrap: wrap;
     gap: var(--sm) var(--xxs);
-
-    a {
-      //CoveoResult tags
-      // Basic global colors and padding is in atoms/tags-badges
-      // The below is to ensure clickable area is at least 44px tall (for a11y)
-      // Vertical flex gap is slightly larger for this reason
-      position: relative;
-
-      &:before {
-        display: block;
-        content: "";
-        min-height: 44px;
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        left: 0;
-        top: -40%;
-      }
-    }
-
-    &:empty {
-      display: none;
-    }
-
-    // Template Gallery complexity levels use tag region
-    // Should this be in a different file?
-    &.tg-tags {
-      .complexity-value {
-        display: flex;
-        align-items: center;
-        position: relative;
-        padding-left: calc(24px + var(--xxs));
-
-        span {
-          display: inline-block;
-        }
-
-        [role="button"] {
-          &.js-enabled {
-            cursor: pointer;
-
-            &:hover {
-              color: var(--cardLinkColor);
-            }
-          }
-
-          &:before {
-            content: url("/themes/custom/valinor/images/icon-na-complexity.svg{{ CACHEBUST }}");
-            width: 24px;
-            height: 24px;
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            cursor: auto;
-          }
-
-          &[data-level*="9882"]:before {
-            content: url("/themes/custom/valinor/images/icon-low-complexity.svg{{ CACHEBUST }}");
-          }
-
-          &[data-level*="9883"]:before {
-            content: url("/themes/custom/valinor/images/icon-medium-complexity.svg{{ CACHEBUST }}");
-          }
-
-          &[data-level*="9884"]:before {
-            content: url("/themes/custom/valinor/images/icon-high-complexity.svg{{ CACHEBUST }}");
-          }
-        }
-      }
-    }
-
   }
 
   /** Image sizing - assumes "media-top" alignment as default **/
@@ -336,8 +264,6 @@
   //    This is the default image size for Kevin and similar components.
   &.image--icon {
 
-    .company_logo,
-    //Coveo selector
     .image-container {
       display: flex;
       align-items: flex-end;
@@ -364,12 +290,16 @@
       svg {
         max-height: 4em;
         width: auto;
-        fill: var(--headlineColor);
         max-height: 100%;
 
         &[src$=".svg"] {
           height: 100%;
         }
+      }
+
+      svg {
+        height: 4em;
+        width: 4em;
       }
 
       span {
@@ -379,11 +309,9 @@
       }
     }
 
-    a.teaser-card-link,
-    .teaser-card-static {
+    a.teaser-card-link {
 
-      .image-container,
-      .company_logo {
+      .image-container {
         @media screen and (min-width: v.$break1) {
           padding: 0 var(--md);
         }
@@ -704,20 +632,11 @@
 }
 
 
-/** Content display logic **/
-// PR and News entity ref teasers default to showing metadata
-// Other content type teasers show when explicitly asked to by parent Kevin/Coveo class
-.teaser-content a.node--press-release p.teaser-metadata,
-.teaser-content a.node--news-coverage p.teaser-metadata,
-.show-metadata p.teaser-metadata {
-  display: inline-block;
-}
-
-// Teaser body and tags are visible by default, unless hidden by parent Kevin/Coveo class
-.hide-metadata p.teaser-metadata,
-.hide-body .teaser-content p:not([class]),
-.hide-body .teaser-content p.teaser-body,
-.hide-tags .tile-tags,
-.hide-eyebrow .teaser-content p.teaser-eyebrow {
-  display: none;
-}
+// // Teaser body and tags are visible by default, unless hidden by parent Kevin/Coveo class
+// .hide-metadata p.teaser-metadata,
+// .hide-body .teaser-content p:not([class]),
+// .hide-body .teaser-content p.teaser-body,
+// .hide-tags .tile-tags,
+// .hide-eyebrow .teaser-content p.teaser-eyebrow {
+//   display: none;
+// }

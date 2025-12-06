@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",function(){var e=document.querySelectorAll('input[name="scheme"]');let t=document.body;e.forEach(e=>{e.addEventListener("change",function(){this.checked&&(t.classList.forEach(e=>{e.startsWith("scheme-")&&t.classList.remove(e)}),t.classList.add(this.value))})})});

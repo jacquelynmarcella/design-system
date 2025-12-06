@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESIGN SYSTEM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="scheme-default">
+    <header class="organism">
+        <div class="container">
+            <p class="section-title">Demo</p>
+            <h1>Design System</h1>
+            <fieldset>
+                <legend class="size-4">Scheme selection:</legend>
+                <div>
+                    <input type="radio" id="scheme-default" name="scheme" value="scheme-default" checked />
+                    <label for="scheme-default">Default (Light)</label>
+                </div>
+                <div>
+                    <input type="radio" id="scheme-dark" name="scheme" value="scheme-dark" />
+                    <label for="scheme-dark">Dark</label>
+                </div>
+                <div>
+                    <input type="radio" id="scheme-engage" name="scheme" value="scheme-engage" />
+                    <label for="scheme-engage">Events</label>
+                </div>
+            </fieldset>
+        </div>
+    </header>
+
+    <section class="organism global-grid-organism grid-section">
+        <div class="section-header container">
+            <h2>Information</h2>
+            <p><a class="button primary">Primary button atom</a>
+                <a class="button secondary">Secondary button atom</a>
+                <a class="button alternate">Alternate button atom</a>
+            </p>
+        </div>
+        <div class="container">
+            <div class="tile-container global-grid-container">
+                @@include('./components/molecules/tile-linked/tile-linked--icon--left.html')
+                @@include('./components/molecules/tile-linked/tile-linked--icon--left.html')
+                @@include('./components/molecules/tile-linked/tile-linked--icon--left.html')
+                @@include('./components/molecules/tile-linked/tile-linked--icon--left.html')
+            </div>
+        </div>
+    </section>
+
+    <!-- Slider -->
+    <section class="slider organism transparent" role="region" aria-roledescription="Carousel">
+        <!-- <div class="organism">
+                    <div class="section-header">
+                        <h2>Information</h2>
+                    </div>
+                </div> -->
+        <div class="featured-slider carousel slide-size--md">
+            <div class="slides" id="slide-container--1" role="group" aria-roledescription="Slides">
+                @@include('./components/molecules/tile-linked/tile-linked.html')
+                @@include('./components/molecules/tile-linked/tile-linked.html')
+                @@include('./components/molecules/tile-linked/tile-linked.html')
+                @@include('./components/molecules/tile-linked/tile-linked.html')
+                @@include('./components/molecules/tile-linked/tile-linked.html')
+                @@include('./components/molecules/tile-linked/tile-linked.html')
+                @@include('./components/molecules/tile-linked/tile-linked.html')
+                @@include('./components/molecules/tile-linked/tile-linked.html')
+                @@include('./components/molecules/tile-linked/tile-linked.html')
+                @@include('./components/molecules/tile-linked/tile-linked.html')
+                @@include('./components/molecules/tile-linked/tile-linked.html')
+            </div>
+            <div class="flex-direction-nav" role="group" aria-roledescription="Slide controls">
+                <button class="primary button slider-nav slider-nav--prev" data-direction="left" aria-hidden="true" aria-controls="slide-container--1">
+                    @@include('./svg/arrow.svg')
+                    <span class="visually-hidden">Show previous slide</span>
+                </button>
+                <button class="primary button slider-nav slider-nav--next js-enabled" data-direction="right" aria-controls="slide-container--1">
+                    @@include('./svg/arrow.svg')
+                    <span class="visually-hidden">Show next slide</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="layout layout--two-column ratio--33-66 width-contained">
+        <div class="container">
+            <section class="organism gray">
+                <div class="section-header">
+                    <h2>Layout</h2>
+                </div>
+                <div class="container">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
+                </div>
+            </section>
+            <section class="organism gray global-grid-organism grid-section">
+                <div class="container">
+                    <div class="tile-container global-grid-container">
+                        @@include('./components/molecules/tile-linked/tile-linked--icon.html')
+                        @@include('./components/molecules/tile-linked/tile-linked--icon.html')
+                        @@include('./components/molecules/tile-linked/tile-linked--icon.html')
+                        @@include('./components/molecules/tile-linked/tile-linked--icon.html')
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="layout layout--two-column ratio--33-66">
+        <div class="container">
+            <section class="organism gray">
+                <div class="section-header">
+                    <h2>Layout</h2>
+                </div>
+                <div class="container">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
+                </div>
+            </section>
+            <section class="slider organism transparent" role="region" aria-roledescription="Carousel">
+                <div class="featured-slider carousel slide-size--md">
+                    <div class="slides" id="slide-container--1" role="group" aria-roledescription="Slides">
+                        @@include('./components/molecules/tile-linked/tile-linked.html')
+                        @@include('./components/molecules/tile-linked/tile-linked.html')
+                        @@include('./components/molecules/tile-linked/tile-linked.html')
+                        @@include('./components/molecules/tile-linked/tile-linked.html')
+                        @@include('./components/molecules/tile-linked/tile-linked.html')
+                        @@include('./components/molecules/tile-linked/tile-linked.html')
+                        @@include('./components/molecules/tile-linked/tile-linked.html')
+                        @@include('./components/molecules/tile-linked/tile-linked.html')
+                    </div>
+                    <div class="flex-direction-nav" role="group" aria-roledescription="Slide controls">
+                        <button class="primary button slider-nav slider-nav--prev" data-direction="left" aria-hidden="true" aria-controls="slide-container--1">
+                            @@include('./svg/arrow.svg')
+                            <span class="visually-hidden">Show previous slide</span>
+                        </button>
+                        <button class="primary button slider-nav slider-nav--next js-enabled" data-direction="right" aria-controls="slide-container--1">
+                            @@include('./svg/arrow.svg')
+                            <span class="visually-hidden">Show next slide</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+
+</body>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/slider.js"></script>
+<script src="js/index.js"></script>
+
+</html>

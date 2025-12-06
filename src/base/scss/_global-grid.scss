@@ -1,5 +1,4 @@
 @use "./variables" as v;
-@use "sass:list";
 
 /*************************************************** */
 //
@@ -7,35 +6,14 @@
 //
 /* ************************************************* */
 
-// Format: $key = .organism-level selector, $value = .container selector where grid lives
-$grid-components: (
-  // More components could get added here if needed
-  ".global-grid-organism": ".global-grid-container" // Standard global classes used
-);
 
-// Build out full selector list so we can consolidate compiled CSS instead of repeating massive chunk of styles for each component
-// Build out full selector list so we can consolidate compiled CSS instead of repeating massive chunk of styles for each component
-$organisms: (
-);
-$grid-containers: (
-);
-$default-grids: (
-);
-$even-grids: (
-);
-$odd-grids: (
-);
-$single-col-grids: (
-);
+$organisms: ".global-grid-organism";
+$grid-containers: ".global-grid-organism .global-grid-container";
+$default-grids: ".global-grid-organism .global-grid-container";
+$even-grids: ".global-grid-organism.even-columns .global-grid-container";
+$odd-grids: ".global-grid-organism.odd-columns .global-grid-container";
+$single-col-grids: ".global-grid-organism.single-column .global-grid-container";
 
-@each $organism, $grid-container in $grid-components {
-  $organisms: list.append($organisms, #{$organism}, comma);
-  $grid-containers: list.append($grid-containers, #{$organism} #{$grid-container}, comma);
-  $default-grids: list.append($default-grids, #{$organism} #{$grid-container}, comma);
-  $even-grids: list.append($even-grids, #{$organism}.even-columns #{$grid-container}, comma);
-  $odd-grids: list.append($odd-grids, #{$organism}.odd-columns #{$grid-container}, comma);
-  $single-col-grids: list.append($single-col-grids, #{$organism}.single-column #{$grid-container}, comma);
-}
 
 // Baseline styles for all grid variations - set container name and define smallest grid size behavior
 #{$organisms} {

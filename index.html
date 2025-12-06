@@ -11,159 +11,1182 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
-    <h1>Test</h1>
-
-    <p>Test</p>
-    <div class="organism dark">
+<body class="scheme-default">
+    <header class="organism">
         <div class="container">
-            <h2>Test</h2>
-            <h3>Test</h3>
-            <h4>Test</h4>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia eum ipsa quaerat dolor unde veritatis deserunt veniam atque ipsum, porro ab, similique praesentium ducimus rerum soluta nisi suscipit, voluptatum impedit?</p>
+            <p class="section-title">Demo</p>
+            <h1>Design System</h1>
+            <fieldset>
+                <legend class="size-4">Scheme selection:</legend>
+                <div>
+                    <input type="radio" id="scheme-default" name="scheme" value="scheme-default" checked />
+                    <label for="scheme-default">Default (Light)</label>
+                </div>
+                <div>
+                    <input type="radio" id="scheme-dark" name="scheme" value="scheme-dark" />
+                    <label for="scheme-dark">Dark</label>
+                </div>
+                <div>
+                    <input type="radio" id="scheme-engage" name="scheme" value="scheme-engage" />
+                    <label for="scheme-engage">Events</label>
+                </div>
+            </fieldset>
         </div>
-    </div>
+    </header>
 
-
-    <section class="organism honest global-grid-organism grid-section">
+    <section class="organism global-grid-organism grid-section">
+        <div class="section-header container">
+            <h2>Information</h2>
+            <p><a class="button primary">Primary button atom</a>
+                <a class="button secondary">Secondary button atom</a>
+                <a class="button alternate">Alternate button atom</a>
+            </p>
+        </div>
         <div class="container">
             <div class="tile-container global-grid-container">
+                <div class="teaser-item">
+    <div class="teaser-content teaser-card image--icon media-left" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 19.5108V18.7569C1 16.5477 2.79086 14.7569 5 14.7569H10.475C12.6841 14.7569 14.475 16.5477 14.475 18.7569V19.5108M7.74646 4.8866C5.71989 4.8866 4.07979 6.5267 4.07979 8.55327C4.07979 10.5798 5.71989 12.2199 7.74646 12.2199C9.77302 12.2199 11.4131 10.5798 11.4131 8.55327C11.4131 6.5267 9.77302 4.8866 7.74646 4.8866Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M23 19.5108V18.4099C23 16.7531 21.6568 15.4099 20 15.4099H16.4M17.4449 6.93997C15.773 6.93997 14.4199 8.29306 14.4199 9.96497C14.4199 11.6369 15.773 12.99 17.4449 12.99C19.1168 12.99 20.4699 11.6369 20.4699 9.96497C20.4699 8.29306 19.1168 6.93997 17.4449 6.93997Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
 
+                </figure>
+            </div>
+            <div class="content-container">
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p>Tile with icon size media, left aligned</p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+    </div>
+</div>
+                <div class="teaser-item">
+    <div class="teaser-content teaser-card image--icon media-left" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 19.5108V18.7569C1 16.5477 2.79086 14.7569 5 14.7569H10.475C12.6841 14.7569 14.475 16.5477 14.475 18.7569V19.5108M7.74646 4.8866C5.71989 4.8866 4.07979 6.5267 4.07979 8.55327C4.07979 10.5798 5.71989 12.2199 7.74646 12.2199C9.77302 12.2199 11.4131 10.5798 11.4131 8.55327C11.4131 6.5267 9.77302 4.8866 7.74646 4.8866Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M23 19.5108V18.4099C23 16.7531 21.6568 15.4099 20 15.4099H16.4M17.4449 6.93997C15.773 6.93997 14.4199 8.29306 14.4199 9.96497C14.4199 11.6369 15.773 12.99 17.4449 12.99C19.1168 12.99 20.4699 11.6369 20.4699 9.96497C20.4699 8.29306 19.1168 6.93997 17.4449 6.93997Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
 
-                <div class="teaser-item" id="p-id-769755">
-                    <div class="teaser-content teaser-card image--icon media-top" href="/customers/ADP">
-                        <a class=" teaser-card-link" href="/customers/ADP">
+                </figure>
+            </div>
+            <div class="content-container">
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p>Tile with icon size media, left aligned</p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+    </div>
+</div>
+                <div class="teaser-item">
+    <div class="teaser-content teaser-card image--icon media-left" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 19.5108V18.7569C1 16.5477 2.79086 14.7569 5 14.7569H10.475C12.6841 14.7569 14.475 16.5477 14.475 18.7569V19.5108M7.74646 4.8866C5.71989 4.8866 4.07979 6.5267 4.07979 8.55327C4.07979 10.5798 5.71989 12.2199 7.74646 12.2199C9.77302 12.2199 11.4131 10.5798 11.4131 8.55327C11.4131 6.5267 9.77302 4.8866 7.74646 4.8866Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M23 19.5108V18.4099C23 16.7531 21.6568 15.4099 20 15.4099H16.4M17.4449 6.93997C15.773 6.93997 14.4199 8.29306 14.4199 9.96497C14.4199 11.6369 15.773 12.99 17.4449 12.99C19.1168 12.99 20.4699 11.6369 20.4699 9.96497C20.4699 8.29306 19.1168 6.93997 17.4449 6.93997Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
 
-                            <div class="image-container">
+                </figure>
+            </div>
+            <div class="content-container">
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p>Tile with icon size media, left aligned</p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+    </div>
+</div>
+                <div class="teaser-item">
+    <div class="teaser-content teaser-card image--icon media-left" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 19.5108V18.7569C1 16.5477 2.79086 14.7569 5 14.7569H10.475C12.6841 14.7569 14.475 16.5477 14.475 18.7569V19.5108M7.74646 4.8866C5.71989 4.8866 4.07979 6.5267 4.07979 8.55327C4.07979 10.5798 5.71989 12.2199 7.74646 12.2199C9.77302 12.2199 11.4131 10.5798 11.4131 8.55327C11.4131 6.5267 9.77302 4.8866 7.74646 4.8866Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M23 19.5108V18.4099C23 16.7531 21.6568 15.4099 20 15.4099H16.4M17.4449 6.93997C15.773 6.93997 14.4199 8.29306 14.4199 9.96497C14.4199 11.6369 15.773 12.99 17.4449 12.99C19.1168 12.99 20.4699 11.6369 20.4699 9.96497C20.4699 8.29306 19.1168 6.93997 17.4449 6.93997Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
 
+                </figure>
+            </div>
+            <div class="content-container">
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p>Tile with icon size media, left aligned</p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+    </div>
+</div>
+            </div>
+        </div>
+    </section>
 
-
-
-                                <figure class="image media-foreground paragraph">
-
-
-                                    <picture>
-                                        <source srcset="/sites/default/files/styles/900px/public/2024-10/adp_logo_tagline_digital_color.webp?itok=uqatKbDZ 393w" type="image/webp" sizes="(min-width: 39.5em) 75vw, 50vw" width="393" height="280">
-                                        <source srcset="/sites/default/files/styles/900px/public/2024-10/adp_logo_tagline_digital_color.png?itok=uqatKbDZ 393w" type="image/png" sizes="(min-width: 39.5em) 75vw, 50vw" width="393" height="280">
-                                        <img loading="lazy" width="393" height="280" srcset="/sites/default/files/styles/900px/public/2024-10/adp_logo_tagline_digital_color.png?itok=uqatKbDZ 393w" sizes="(min-width: 39.5em) 75vw, 50vw" src="/sites/default/files/2024-10/adp_logo_tagline_digital_color.png" alt="" aria-hidden="true">
-
-                                    </picture>
-
-
-
-
-                                </figure>
-
-
-                            </div>
-                            <div class="content-container">
-
-
-                                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">ADP
-                                </h3>
-                                <p>By leveraging Smartsheet, ADP commercial operations and national accounts teams get deeper visibility into projects and fast access to real-time data, saving time and helping employees take on more projects to support innovation.</p>
-                            </div>
-                            <svg>
-                                <use xlink:href="/themes/custom/valinor/images/svgsprites/socials_sprite.svg?v=12894#arrow"></use>
-                            </svg>
-                        </a>
+    <!-- Slider -->
+    <section class="slider organism transparent" role="region" aria-roledescription="Carousel">
+        <!-- <div class="organism">
+                    <div class="section-header">
+                        <h2>Information</h2>
                     </div>
-                </div>
-
-
-
-
-
-                <div class="teaser-item" id="p-id-769756">
-                    <div class="teaser-content teaser-card image--icon media-top" href="/customers/securitas">
-                        <a class=" teaser-card-link" href="/customers/securitas">
-
-                            <div class="image-container">
-
-
-
-
-                                <figure class="image media-foreground paragraph">
-
-
-                                    <picture>
-                                        <source srcset="/sites/default/files/styles/500px/public/2025-02/securitas_logotype_rednavyblue_rgb.webp?itok=tZT5i1AZ 500w, /sites/default/files/styles/900px/public/2025-02/securitas_logotype_rednavyblue_rgb.webp?itok=PbM-Klzg 900w, /sites/default/files/styles/1300px/public/2025-02/securitas_logotype_rednavyblue_rgb.webp?itok=Luv4WLZt 1267w" type="image/webp" sizes="(min-width: 39.5em) 75vw, 50vw" width="1267" height="684">
-                                        <source srcset="/sites/default/files/styles/500px/public/2025-02/securitas_logotype_rednavyblue_rgb.png?itok=tZT5i1AZ 500w, /sites/default/files/styles/900px/public/2025-02/securitas_logotype_rednavyblue_rgb.png?itok=PbM-Klzg 900w, /sites/default/files/styles/1300px/public/2025-02/securitas_logotype_rednavyblue_rgb.png?itok=Luv4WLZt 1267w" type="image/png" sizes="(min-width: 39.5em) 75vw, 50vw" width="1267" height="684">
-                                        <img loading="lazy" width="1267" height="684" srcset="/sites/default/files/styles/500px/public/2025-02/securitas_logotype_rednavyblue_rgb.png?itok=tZT5i1AZ 500w, /sites/default/files/styles/900px/public/2025-02/securitas_logotype_rednavyblue_rgb.png?itok=PbM-Klzg 900w, /sites/default/files/styles/1300px/public/2025-02/securitas_logotype_rednavyblue_rgb.png?itok=Luv4WLZt 1267w" sizes="(min-width: 39.5em) 75vw, 50vw" src="/sites/default/files/2025-02/securitas_logotype_rednavyblue_rgb.png" alt="" aria-hidden="true">
-
-                                    </picture>
-
-
-
-
-                                </figure>
-
-
-                            </div>
-                            <div class="content-container">
-
-
-                                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Securitas
-                                </h3>
-                                <p><span>Securitas enhances workforce management and operational efficiency with Smartsheet, enabling real-time visibility into projects and streamlined reporting.&nbsp;</span></p>
-                            </div>
-                            <svg>
-                                <use xlink:href="/themes/custom/valinor/images/svgsprites/socials_sprite.svg?v=12894#arrow"></use>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-
-
-
-
-                <div class="teaser-item" id="p-id-769757">
-                    <div class="teaser-content teaser-card image--icon media-top" href="/customers/norwegian-cruise-line-holdings" "="">
-                          <a class=" teaser-card-link" href="/customers/norwegian-cruise-line-holdings">
-
-                        <div class="image-container">
-
-
-
-
-                            <figure class="image media-foreground paragraph">
-
-
-                                <picture>
-                                    <source srcset="/sites/default/files/styles/500px/public/2025-09/nclh_primary_logo_rgb.webp?itok=_Kr7MdYr 500w, /sites/default/files/styles/900px/public/2025-09/nclh_primary_logo_rgb.webp?itok=zy8ZDDLl 600w" type="image/webp" sizes="(min-width: 39.5em) 75vw, 50vw" width="600" height="245">
-                                    <source srcset="/sites/default/files/styles/500px/public/2025-09/nclh_primary_logo_rgb.png?itok=_Kr7MdYr 500w, /sites/default/files/styles/900px/public/2025-09/nclh_primary_logo_rgb.png?itok=zy8ZDDLl 600w" type="image/png" sizes="(min-width: 39.5em) 75vw, 50vw" width="600" height="245">
-                                    <img loading="lazy" width="600" height="245" srcset="/sites/default/files/styles/500px/public/2025-09/nclh_primary_logo_rgb.png?itok=_Kr7MdYr 500w, /sites/default/files/styles/900px/public/2025-09/nclh_primary_logo_rgb.png?itok=zy8ZDDLl 600w" sizes="(min-width: 39.5em) 75vw, 50vw" src="/sites/default/files/2025-09/nclh_primary_logo_rgb.png" alt="" aria-hidden="true">
-
-                                </picture>
-
-
-
-
-                            </figure>
-
-
-                        </div>
-                        <div class="content-container">
-
-
-                            <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Norwegian Cruise Line Holdings
-                            </h3>
-                            <p>With Smartsheet, Norwegian Cruise Line Holdings turned fragmented processes into a connected IT PMO framework—powering 70+ use cases enterprise-wide, improving governance, and bringing new guest innovations to market faster.</p>
-                        </div>
-                        <svg>
-                            <use xlink:href="/themes/custom/valinor/images/svgsprites/socials_sprite.svg?v=12894#arrow"></use>
-                        </svg>
-                        </a>
-                    </div>
-                </div>
-
-
+                </div> -->
+        <div class="featured-slider carousel slide-size--md">
+            <div class="slides" id="slide-container--1" role="group" aria-roledescription="Slides">
+                <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+            </div>
+            <div class="flex-direction-nav" role="group" aria-roledescription="Slide controls">
+                <button class="primary button slider-nav slider-nav--prev" data-direction="left" aria-hidden="true" aria-controls="slide-container--1">
+                    <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+                    <span class="visually-hidden">Show previous slide</span>
+                </button>
+                <button class="primary button slider-nav slider-nav--next js-enabled" data-direction="right" aria-controls="slide-container--1">
+                    <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+                    <span class="visually-hidden">Show next slide</span>
+                </button>
             </div>
         </div>
     </section>
 
 
+    <div class="layout layout--two-column ratio--33-66 width-contained">
+        <div class="container">
+            <section class="organism gray">
+                <div class="section-header">
+                    <h2>Layout</h2>
+                </div>
+                <div class="container">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
+                </div>
+            </section>
+            <section class="organism gray global-grid-organism grid-section">
+                <div class="container">
+                    <div class="tile-container global-grid-container">
+                        <div class="teaser-item">
+	<div class="teaser-content teaser-card image--icon media-top" href="#">
+		<a class="teaser-card-link" href="#">
+			<div class="image-container">
+				<figure class="image media-foreground paragraph">
+					<!-- Decorative image -->
+					<svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M1 19.5108V18.7569C1 16.5477 2.79086 14.7569 5 14.7569H10.475C12.6841 14.7569 14.475 16.5477 14.475 18.7569V19.5108M7.74646 4.8866C5.71989 4.8866 4.07979 6.5267 4.07979 8.55327C4.07979 10.5798 5.71989 12.2199 7.74646 12.2199C9.77302 12.2199 11.4131 10.5798 11.4131 8.55327C11.4131 6.5267 9.77302 4.8866 7.74646 4.8866Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+						<path d="M23 19.5108V18.4099C23 16.7531 21.6568 15.4099 20 15.4099H16.4M17.4449 6.93997C15.773 6.93997 14.4199 8.29306 14.4199 9.96497C14.4199 11.6369 15.773 12.99 17.4449 12.99C19.1168 12.99 20.4699 11.6369 20.4699 9.96497C20.4699 8.29306 19.1168 6.93997 17.4449 6.93997Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+
+				</figure>
+			</div>
+			<div class="content-container">
+				<h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+				</h3>
+				<p>Tile with icon size media, top aligned.</p>
+			</div>
+			<svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+		</a>
+	</div>
+</div>
+                        <div class="teaser-item">
+	<div class="teaser-content teaser-card image--icon media-top" href="#">
+		<a class="teaser-card-link" href="#">
+			<div class="image-container">
+				<figure class="image media-foreground paragraph">
+					<!-- Decorative image -->
+					<svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M1 19.5108V18.7569C1 16.5477 2.79086 14.7569 5 14.7569H10.475C12.6841 14.7569 14.475 16.5477 14.475 18.7569V19.5108M7.74646 4.8866C5.71989 4.8866 4.07979 6.5267 4.07979 8.55327C4.07979 10.5798 5.71989 12.2199 7.74646 12.2199C9.77302 12.2199 11.4131 10.5798 11.4131 8.55327C11.4131 6.5267 9.77302 4.8866 7.74646 4.8866Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+						<path d="M23 19.5108V18.4099C23 16.7531 21.6568 15.4099 20 15.4099H16.4M17.4449 6.93997C15.773 6.93997 14.4199 8.29306 14.4199 9.96497C14.4199 11.6369 15.773 12.99 17.4449 12.99C19.1168 12.99 20.4699 11.6369 20.4699 9.96497C20.4699 8.29306 19.1168 6.93997 17.4449 6.93997Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+
+				</figure>
+			</div>
+			<div class="content-container">
+				<h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+				</h3>
+				<p>Tile with icon size media, top aligned.</p>
+			</div>
+			<svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+		</a>
+	</div>
+</div>
+                        <div class="teaser-item">
+	<div class="teaser-content teaser-card image--icon media-top" href="#">
+		<a class="teaser-card-link" href="#">
+			<div class="image-container">
+				<figure class="image media-foreground paragraph">
+					<!-- Decorative image -->
+					<svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M1 19.5108V18.7569C1 16.5477 2.79086 14.7569 5 14.7569H10.475C12.6841 14.7569 14.475 16.5477 14.475 18.7569V19.5108M7.74646 4.8866C5.71989 4.8866 4.07979 6.5267 4.07979 8.55327C4.07979 10.5798 5.71989 12.2199 7.74646 12.2199C9.77302 12.2199 11.4131 10.5798 11.4131 8.55327C11.4131 6.5267 9.77302 4.8866 7.74646 4.8866Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+						<path d="M23 19.5108V18.4099C23 16.7531 21.6568 15.4099 20 15.4099H16.4M17.4449 6.93997C15.773 6.93997 14.4199 8.29306 14.4199 9.96497C14.4199 11.6369 15.773 12.99 17.4449 12.99C19.1168 12.99 20.4699 11.6369 20.4699 9.96497C20.4699 8.29306 19.1168 6.93997 17.4449 6.93997Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+
+				</figure>
+			</div>
+			<div class="content-container">
+				<h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+				</h3>
+				<p>Tile with icon size media, top aligned.</p>
+			</div>
+			<svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+		</a>
+	</div>
+</div>
+                        <div class="teaser-item">
+	<div class="teaser-content teaser-card image--icon media-top" href="#">
+		<a class="teaser-card-link" href="#">
+			<div class="image-container">
+				<figure class="image media-foreground paragraph">
+					<!-- Decorative image -->
+					<svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M1 19.5108V18.7569C1 16.5477 2.79086 14.7569 5 14.7569H10.475C12.6841 14.7569 14.475 16.5477 14.475 18.7569V19.5108M7.74646 4.8866C5.71989 4.8866 4.07979 6.5267 4.07979 8.55327C4.07979 10.5798 5.71989 12.2199 7.74646 12.2199C9.77302 12.2199 11.4131 10.5798 11.4131 8.55327C11.4131 6.5267 9.77302 4.8866 7.74646 4.8866Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+						<path d="M23 19.5108V18.4099C23 16.7531 21.6568 15.4099 20 15.4099H16.4M17.4449 6.93997C15.773 6.93997 14.4199 8.29306 14.4199 9.96497C14.4199 11.6369 15.773 12.99 17.4449 12.99C19.1168 12.99 20.4699 11.6369 20.4699 9.96497C20.4699 8.29306 19.1168 6.93997 17.4449 6.93997Z" stroke="var(--linkColor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+
+				</figure>
+			</div>
+			<div class="content-container">
+				<h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+				</h3>
+				<p>Tile with icon size media, top aligned.</p>
+			</div>
+			<svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+		</a>
+	</div>
+</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="layout layout--two-column ratio--33-66">
+        <div class="container">
+            <section class="organism gray">
+                <div class="section-header">
+                    <h2>Layout</h2>
+                </div>
+                <div class="container">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
+                </div>
+            </section>
+            <section class="slider organism transparent" role="region" aria-roledescription="Carousel">
+                <div class="featured-slider carousel slide-size--md">
+                    <div class="slides" id="slide-container--1" role="group" aria-roledescription="Slides">
+                        <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                        <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                        <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                        <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                        <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                        <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                        <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                        <div class="teaser-item">
+    <div class="teaser-content teaser-card image--tile media-top" href="#">
+        <a class="teaser-card-link" href="#">
+            <div class="image-container">
+                <figure class="image media-foreground paragraph">
+                    <!-- Decorative image -->
+                    <img src="src/img/tile-image.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="245">
+                </figure>
+            </div>
+            <div class="content-container">
+                <p class="teaser-eyebrow">Executive center</p>
+                <h3 class="field field--name-headline field--type-text field--label-hidden field__items">Tile molecule
+                </h3>
+                <p class="teaser-body">Tile with large size media, top aligned, and with metadata and tags.</p>
+                <p class="teaser-metadata">
+                    <span class="teaser-date">
+                        <script>document.write(new Date().getFullYear())</script>
+                    </span>
+                    <span class="teaser-readtime">
+                        <script>document.write(Math.floor(Math.random() * 10) + 1)</script> min read
+                    </span>
+                </p>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+        </a>
+        <div class="tile-tags">
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+            <a href="#" hreflang="en">Tag atom</a>
+        </div>
+    </div>
+</div>
+                    </div>
+                    <div class="flex-direction-nav" role="group" aria-roledescription="Slide controls">
+                        <button class="primary button slider-nav slider-nav--prev" data-direction="left" aria-hidden="true" aria-controls="slide-container--1">
+                            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+                            <span class="visually-hidden">Show previous slide</span>
+                        </button>
+                        <button class="primary button slider-nav slider-nav--next js-enabled" data-direction="right" aria-controls="slide-container--1">
+                            <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_1599_53375)">
+        <path d="M7.24689 10.406L12.4069 5.24599C12.5644 5.08832 12.7782 4.99968 13.001 4.99959C13.2239 4.9995 13.4377 5.08795 13.5954 5.24549C13.7531 5.40303 13.8417 5.61675 13.8418 5.83963C13.8419 6.06252 13.7534 6.27632 13.5959 6.43399L9.0289 11L13.5939 15.566C13.6719 15.644 13.7338 15.7366 13.776 15.8385C13.8182 15.9404 13.8399 16.0497 13.8399 16.16C13.8399 16.2703 13.8182 16.3795 13.776 16.4815C13.7338 16.5834 13.6719 16.676 13.5939 16.754C13.5159 16.832 13.4233 16.8939 13.3214 16.9361C13.2194 16.9783 13.1102 17 12.9999 17C12.8896 17 12.7803 16.9783 12.6784 16.9361C12.5765 16.8939 12.4839 16.832 12.4059 16.754L7.2459 11.594C7.16789 11.516 7.10601 11.4234 7.06379 11.3215C7.02157 11.2195 6.99984 11.1103 6.99984 11C6.99984 10.8897 7.02157 10.7804 7.06379 10.6785C7.10601 10.5766 7.16888 10.484 7.24689 10.406Z" fill="currentColor" />
+    </g>
+    <defs>
+        <clipPath id="clip0_1599_53375">
+            <rect width="21" height="21" fill="white" />
+        </clipPath>
+    </defs>
+</svg>
+                            <span class="visually-hidden">Show next slide</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+
 </body>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/slider.js"></script>
+<script src="js/index.js"></script>
 
 </html>

@@ -2,18 +2,25 @@
 
 @use "./reset";
 @use "./root";
-// @use "./type";
+
+@use "./schemes/default";
+@use "./schemes/dark";
+@use "./schemes/engage";
 
 // // layout
-// @use "./layout";
+@use "./layouts";
 @use "./global-grid";
 
 /* In this abbreviated version of the system, we will just compile all components together */
 
 // // // components
-@use "../../components/molecules/tile-linked/_tile-linked";
-@use "../../components/organisms/grid-section/_grid-section";
+@use "../../components/atoms/_tags";
+@use "../../components/atoms/_buttons";
 
+@use "../../components/molecules/tile-linked/_tile-linked";
+
+@use "../../components/organisms/grid-section/_grid-section";
+@use "../../components/organisms/slider/_slider";
 
 
 // // pages

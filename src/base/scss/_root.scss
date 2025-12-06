@@ -9,9 +9,8 @@
 @use "./mixins" as mixin;
 @use "./helpers";
 
-@use "schemes/default";
-@use "schemes/dark";
-@use "schemes/engage";
+
+@layer base, atoms, molecules, organisms, layouts, utilities;
 
 :root {
 
@@ -123,26 +122,32 @@ p {
 	margin: 0 0 var(--xs) 0;
 }
 
+.size-1,
 h1 {
 	@include mixin.size-1();
 }
 
+.size-2,
 h2 {
 	@include mixin.size-2();
 }
 
+.size-3,
 h3 {
 	@include mixin.size-3();
 }
 
+.size-4,
 h4 {
 	@include mixin.size-4();
 }
 
+.size-5,
 h5 {
 	@include mixin.size-5();
 }
 
+.size-6,
 p {
 	@include mixin.size-6();
 }
@@ -152,6 +157,7 @@ small {
 	@include mixin.fine-print();
 }
 
+.eyebrow,
 p.section-title {
 	@include mixin.size-5();
 
@@ -179,29 +185,7 @@ a:focus {
 }
 
 
-/* ************************************ */
-//
-//  Buttons extended to classes
-//
-/* ************************************ */
-/* ************************************ */
-// .button {
-// 	@include mixin.button();
 
-// 	// HELP TODO - Bring over buttons
-// 	&.primary {
-// 		@extend %primary;
-// 	}
-
-// 	&.secondary,
-// 	&.green {
-// 		@extend %secondary;
-// 	}
-
-// 	&.alternate {
-// 		@extend %alternate;
-// 	}
-// }
 
 /* ************************************ */
 //

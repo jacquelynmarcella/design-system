@@ -10,7 +10,9 @@
 				<a
 					class="teaser-card-link" href="{{ link }}" {% if "On" in content.link_target_blank.0 %} target="_blank" {% endif %}>
 					{# Custom media logic allows this variable to have mobile only/no mobile wrappers for mulitple media, so we render it separate from regular content#}
-					{{ media_foreground }}
+					<div class="image-container">
+						{{ media_foreground }}
+					</div>
 					<div
 						class="content-container">
 						{# Render the rest of the text conrent authored in the CMS #}
